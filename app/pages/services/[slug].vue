@@ -51,8 +51,7 @@ const siteUrl = config.public.siteUrl || "https://esys.pro";
 const apiOrigin = config.public.apiUrl ? new URL(config.public.apiUrl).origin : "";
 
 // Backend may return a relative storage path - social crawlers need an absolute URL.
-const absoluteOgImage = (image) =>
-  image ? (image.startsWith("http") ? image : `${apiOrigin}${image}`) : undefined;
+const absoluteOgImage = (image) => publicMediaUrl(image, { apiOrigin, siteUrl });
 
 // SEO meta. `seo.resolved` is computed by the backend resolver (the same one
 // the MCP get_page_seo/inspect tools report), so SSR renders exactly what the
@@ -63,7 +62,7 @@ const resolved = computed(() => seo.value?.resolved ?? null);
 const defaultOgImage = `${siteUrl}/og-image.png`;
 const ogImageCandidate = computed(
   () =>
-    resolved.value?.og_image ||
+    absoluteOgImage(resolved.value?.og_image) ||
     absoluteOgImage(seo.value?.og_image || service.value?.image)
 );
 const ogImage = computed(() =>
@@ -253,6 +252,16 @@ const similarTitle = computed(() => {
             <p v-if="leadText" class="service__lead">
               {{ leadText }}
             </p>
+
+            <!-- Above-the-fold CTA on phones; the long CMS text pushes the
+                 bottom CTA several screens down. -->
+            <button
+              type="button"
+              class="service__cta service__cta--top"
+              @click="openContact"
+            >
+              {{ $t("services.cta") }}
+            </button>
 
             <!-- Rich text from the CMS - render as-is. -->
             <div
@@ -446,6 +455,14 @@ const similarTitle = computed(() => {
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
 }
 
+.service__cta--top {
+  display: none;
+}
+@media (max-width: 640px) {
+  .service__cta--top {
+    display: inline-block;
+  }
+}
 .service__cta:focus-visible {
   outline: 2px solid #46e6e1;
   outline-offset: 3px;

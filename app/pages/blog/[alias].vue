@@ -65,8 +65,7 @@ const shareUrl = computed(() => `${siteUrl}${route.path}`);
 const apiOrigin = config.public.apiUrl ? new URL(config.public.apiUrl).origin : "";
 
 // Backend may return a relative storage path - social crawlers need an absolute URL.
-const absoluteOgImage = (image) =>
-  image ? (image.startsWith("http") ? image : `${apiOrigin}${image}`) : undefined;
+const absoluteOgImage = (image) => publicMediaUrl(image, { apiOrigin, siteUrl });
 
 // `short_text` arrives from the CMS wrapped in editor markup on some posts, so
 // it is stripped before it reaches the lead paragraph, the meta description,
@@ -79,7 +78,7 @@ const summary = computed(() => plainText(blog.value?.short_text));
 const resolved = computed(() => data.value?.seo?.resolved ?? null);
 const defaultOgImage = `${siteUrl}/og-image.png`;
 const ogImageCandidate = computed(
-  () => resolved.value?.og_image || absoluteOgImage(blog.value?.image)
+  () => absoluteOgImage(resolved.value?.og_image) || absoluteOgImage(blog.value?.image)
 );
 const ogImage = computed(() =>
   resolveOgImage(ogImageCandidate.value, defaultOgImage)
@@ -276,16 +275,17 @@ onBeforeUnmount(() => {
       </UiPageHeader>
 
       <div class="article__inner">
-        <UiReveal tag="figure" class="article__media">
+        <!-- LCP image: no UiReveal - its post-hydration fade-in delays LCP. -->
+        <figure class="article__media">
           <NuxtImg
             :src="blog.image"
             :alt="blog.title"
             format="webp"
-            sizes="100vw lg:1200px"
+            sizes="sm:100vw md:760px"
             fetchpriority="high"
             class="article__hero-img"
           />
-        </UiReveal>
+        </figure>
 
         <div class="article__reading-layout">
           <UiArticleToc :items="article.toc" class="article__toc" />
@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
                 :alt="blog.title"
                 loading="lazy"
                 format="webp"
-                sizes="100vw lg:1200px"
+                sizes="sm:100vw md:760px"
               />
             </figure>
 

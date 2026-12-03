@@ -56,3 +56,15 @@ export const organizationNode = (siteUrl) => ({
   },
   sameAs: ["https://t.me/esys_pro", "https://www.instagram.com/esysuz"],
 });
+
+// CMS media lives on the admin host. For og:image and JSON-LD, serve
+// /storage/** through the public site (server/routes/storage, whitelisted) so
+// the panel hostname never shows up in social previews or crawled markup.
+export const publicMediaUrl = (image, { apiOrigin, siteUrl }) => {
+  if (!image) return undefined;
+  const absolute = image.startsWith("http") ? image : `${apiOrigin}${image}`;
+  if (apiOrigin && absolute.startsWith(`${apiOrigin}/storage/`)) {
+    return `${siteUrl.replace(/\/$/, "")}${absolute.slice(apiOrigin.length)}`;
+  }
+  return absolute;
+};
