@@ -92,7 +92,7 @@ onBeforeUnmount(() => {
   <header ref="nav" class="navbar" :class="{ 'is-scrolled': scrolled }">
     <div class="navbar__inner" :class="{ 'is-compact': scrolled }">
       <NuxtLink :to="localePath('/')" class="navbar__logo">
-        <img src="/images/logo.webp" alt="Evolution Systems" />
+        <img src="/images/logo.webp" alt="Evolution Systems" width="294" height="94" />
       </NuxtLink>
 
       <div class="navbar__right">

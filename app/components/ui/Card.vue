@@ -42,7 +42,7 @@ const dateLine = computed(() =>
         :alt="item.title"
         loading="lazy"
         format="webp"
-        sizes="100vw md:50vw lg:33vw"
+        sizes="sm:100vw md:50vw lg:33vw"
         class="ucard__img"
       />
       <div class="ucard__overlay" aria-hidden="true" />

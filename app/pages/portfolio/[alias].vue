@@ -83,8 +83,7 @@ const siteUrl = config.public.siteUrl || "https://esys.pro";
 const apiOrigin = config.public.apiUrl ? new URL(config.public.apiUrl).origin : "";
 
 // Backend may return a relative storage path - social crawlers need an absolute URL.
-const absoluteOgImage = (image) =>
-  image ? (image.startsWith("http") ? image : `${apiOrigin}${image}`) : undefined;
+const absoluteOgImage = (image) => publicMediaUrl(image, { apiOrigin, siteUrl });
 
 // `seo.resolved` comes from the backend resolver (same values the MCP tools
 // report). It carries the complete title, so the global titleTemplate is
@@ -92,7 +91,7 @@ const absoluteOgImage = (image) =>
 const resolved = computed(() => data.value?.seo?.resolved ?? null);
 const defaultOgImage = `${siteUrl}/og-image.png`;
 const ogImageCandidate = computed(
-  () => resolved.value?.og_image || absoluteOgImage(portfolio.value?.image)
+  () => absoluteOgImage(resolved.value?.og_image) || absoluteOgImage(portfolio.value?.image)
 );
 const ogImage = computed(() =>
   resolveOgImage(ogImageCandidate.value, defaultOgImage)
@@ -201,16 +200,17 @@ useHead(() => ({
       </UiPageHeader>
 
       <div class="case__inner">
-        <UiReveal tag="figure" class="case__media">
+        <!-- LCP image: no UiReveal - its post-hydration fade-in delays LCP. -->
+        <figure class="case__media">
           <NuxtImg
             :src="portfolio.image"
             :alt="portfolio.title"
             format="webp"
-            sizes="100vw lg:1200px"
+            sizes="sm:100vw lg:1200px"
             fetchpriority="high"
             class="case__hero-img"
           />
-        </UiReveal>
+        </figure>
 
         <UiReveal tag="div" class="case__body">
           <p v-if="portfolio.short_text" class="case__lead">
@@ -262,7 +262,7 @@ useHead(() => ({
                   :alt="portfolio.title"
                   loading="lazy"
                   format="webp"
-                  sizes="100vw md:50vw"
+                  sizes="sm:100vw md:50vw"
                 />
               </figure>
             </button>

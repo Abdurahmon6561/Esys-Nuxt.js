@@ -59,7 +59,7 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
                 width="960"
                 height="720"
                 format="webp"
-                sizes="100vw md:66vw lg:800px"
+                sizes="sm:100vw md:66vw lg:800px"
                 @error="imageFailed(item.alias)"
                 class="card__img"
               />

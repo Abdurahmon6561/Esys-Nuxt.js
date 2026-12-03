@@ -48,7 +48,7 @@ const isExternalLink = computed(() => {
             :alt="payload.image_alt || ''"
             loading="lazy"
             format="webp"
-            sizes="100vw lg:1200px"
+            sizes="sm:100vw lg:1200px"
             class="hero__img"
           />
         </div>
