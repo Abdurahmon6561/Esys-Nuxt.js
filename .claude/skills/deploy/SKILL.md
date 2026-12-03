@@ -28,6 +28,7 @@ All logic lives in `./deploy.sh` (gitignored, repo root). Run ONE command — do
 - Admin repo (`../admin.esys`) pushes to Bitbucket; frontend to GitHub. Push whichever target(s) you're deploying.
 - Script is quiet by design (token economy): success prints `✓ ... deployed`; on failure it prints last 30 log lines. Full log path printed at end — read it only if debugging.
 - Do NOT run build steps locally as part of deploy; the server builds.
+- `frontend` target runs `npm test` + `npm run smoke` (live esys.pro: real `mailto:` links, no Cloudflare `/cdn-cgi/l/email-protection` / `data-cfemail`) before deploying, and `npm run smoke` again after. `SKIP_SMOKE=1 ./deploy.sh frontend` skips only the pre-check — use it when the deploy itself fixes a failing prod. Keep both checks in any recreated script.
 - If `deploy.sh` is missing (fresh clone), recreate it from this skill's spec or ask the user — it is intentionally not committed.
 - `admin` target also runs `sudo -u www-data php artisan queue:restart` so the demo-platform queue worker (systemd unit `admin-esys-queue`, not pm2 — www-data has no nvm) picks up new code — keep that in any recreated script.
 - `admin` target runs `chmod -R ug=rwX storage`, which leaves the dev-runner SSH key `0660`; ssh refuses it. The script re-tightens `storage/app/dev-runner` with `find -type d → 700`, `find -type f → 600` — keep that in any recreated script. Never `chmod 600 <dir>` there: a directory without the `x` bit breaks `mkdir` in `DevRepos::issueDeployKey` (agent run dies with `mkdir(): Permission denied`).
