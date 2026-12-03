@@ -16,7 +16,7 @@
     "footer": "Building digital worlds. Even here."
   },
   "hero": {
-    "title": "Websites, apps and CRM for your business",
+    "title": "Websites, apps and CRM for businesses in Tashkent",
     "subtitle": "A web studio in Tashkent. From structure and design to launch and support. We start with your task and a free estimate.",
     "cta_projects": "Our projects",
     "cta_contact": "Discuss your project"
@@ -83,14 +83,15 @@
         "text": "After launch we stay in touch: updates, improvements and help with growing the project."
       }
     },
-    "timeline_title": "Timelines by project type",
+    "timeline_title": "Prices and timelines by project type",
     "timeline": {
-      "t1": { "label": "Business card website or landing page", "value": "from 2 weeks" },
+      "t1": { "label": "Business card website or landing page", "value": "7–14 working days" },
       "t2": { "label": "Corporate website", "value": "3–6 weeks" },
       "t3": { "label": "Online store", "value": "6–10 weeks" },
-      "t4": { "label": "Mobile app or CRM", "value": "from 2-3 months" }
+      "t4": { "label": "Mobile app or CRM", "value": "8–16 weeks" }
     },
-    "price_note": "The price is set by estimate: the calculation is free after a short brief, with no hidden extras.",
+    "price_note": "Starting package prices. We prepare a detailed estimate free of charge after a short brief, with no hidden extras.",
+    "pricing_link": "All prices and package scope",
     "cta": "Discuss the project"
   },
   "portfolio": {
@@ -545,7 +546,7 @@
     },
     "q2": {
       "question": "How long does a project take?",
-      "answer": "A landing page from 2 weeks, a corporate website 3–6 weeks, a mobile app or CRM from 2–3 months. Exact timelines are fixed once the requirements are agreed."
+      "answer": "A landing page 7–14 working days, a corporate website 3–6 weeks, an online store 6–10 weeks, a mobile app or CRM 8–16 weeks. Exact timelines are fixed once the requirements are agreed."
     },
     "q3": {
       "question": "What do you need from us to start?",

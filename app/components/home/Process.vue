@@ -1,11 +1,33 @@
 <script setup>
-// Homepage process section: 5 work stages + a timeline of typical project
-// durations. Deliberately contains no prices - cost is communicated as
-// "by estimate, free calculation" per the owner's decision.
+// Homepage process section: 5 work stages + starting prices and timelines.
+// Rows come from the published pricing page (same cache key as /pricing), so
+// home never contradicts it; the i18n timeline is only a fallback when the
+// pricing API is unavailable. Owner approved prices on home on 2026-12-03.
+import { pricingCopy } from "../pricing/copy.js";
+
+const { locale, t } = useI18n();
+const localePath = useLocalePath();
+const { api } = useApiService();
 const { open: openContact } = useContactModal();
 
 const STEPS = ["s1", "s2", "s3", "s4", "s5"];
-const TIMELINE = ["t1", "t2", "t3", "t4"];
+const FALLBACK_TIMELINE = ["t1", "t2", "t3", "t4"];
+
+const { data: pricing } = await useAsyncData(
+  `pricing-live-${locale.value}`,
+  () => api.get("pricing"),
+);
+
+const timelineRows = computed(() => {
+  const rows = homeTimelineRows(pricing.value?.data?.items, pricingCopy[locale.value]);
+  if (rows.length) return rows;
+  return FALLBACK_TIMELINE.map((key) => ({
+    key,
+    label: t(`homeProcess.timeline.${key}.label`),
+    timeline: t(`homeProcess.timeline.${key}.value`),
+    price: "",
+  }));
+});
 </script>
 
 <template>
@@ -34,19 +56,23 @@ const TIMELINE = ["t1", "t2", "t3", "t4"];
         </h3>
         <ul class="hprocess__timeline">
           <li
-            v-for="key in TIMELINE"
-            :key="key"
+            v-for="row in timelineRows"
+            :key="row.key"
             class="hprocess__timeline-item"
           >
-            <span class="hprocess__timeline-label">
-              {{ $t(`homeProcess.timeline.${key}.label`) }}
-            </span>
+            <span class="hprocess__timeline-label">{{ row.label }}</span>
             <span class="hprocess__timeline-value">
-              {{ $t(`homeProcess.timeline.${key}.value`) }}
+              <span v-if="row.price" class="hprocess__timeline-price">{{ row.price }}</span>
+              <span class="hprocess__timeline-term">{{ row.timeline }}</span>
             </span>
           </li>
         </ul>
-        <p class="hprocess__price-note">{{ $t("homeProcess.price_note") }}</p>
+        <p class="hprocess__price-note">
+          {{ $t("homeProcess.price_note") }}
+          <NuxtLink :to="localePath('/pricing')" class="hprocess__pricing-link">
+            {{ $t("homeProcess.pricing_link") }}
+          </NuxtLink>
+        </p>
       </UiReveal>
 
       <UiReveal class="hprocess__cta-wrap">
@@ -193,6 +219,23 @@ const TIMELINE = ["t1", "t2", "t3", "t4"];
   white-space: nowrap;
 }
 
+.hprocess__timeline-price {
+  margin-right: 0.75rem;
+  color: #eef1f7;
+}
+
+.hprocess__pricing-link {
+  color: #46e6e1;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.hprocess__pricing-link:hover {
+  color: #eef1f7;
+}
+
 .hprocess__price-note {
   margin: 1.5rem 0 0;
   font-size: 0.9375rem;
@@ -247,6 +290,13 @@ const TIMELINE = ["t1", "t2", "t3", "t4"];
   .hprocess__timeline-item {
     flex-direction: column;
     gap: 0.25rem;
+  }
+  .hprocess__timeline-value {
+    white-space: normal;
+  }
+  .hprocess__timeline-price,
+  .hprocess__timeline-term {
+    white-space: nowrap;
   }
   .hprocess__timeline-wrap {
     padding: 1.5rem;

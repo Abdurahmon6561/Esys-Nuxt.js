@@ -126,6 +126,22 @@ export const buildServicePricingOffer = (pricing, siteUrl) => {
   };
 };
 
+// Homepage timeline rows come from the published pricing page, so home never
+// contradicts /pricing. Only one-off project packages with a price and timeline.
+export const homeTimelineRows = (items, copy, limit = 5) =>
+  [...(Array.isArray(items) ? items : [])]
+    .filter((item) => item?.billing_period === "project"
+      && Number.isFinite(item.price_from)
+      && typeof item.timeline === "string" && item.timeline.trim() !== "")
+    .sort((a, b) => a.sort_order - b.sort_order)
+    .slice(0, limit)
+    .map((item) => ({
+      key: item.service_key,
+      label: item.title,
+      timeline: item.timeline,
+      price: formatServicePrice(item, copy, { fromOnly: true }),
+    }));
+
 export const serviceContentBlocks = (blocks, pricing) => {
   if (!Array.isArray(blocks)) return [];
   return pricing ? blocks.filter((block) => block?.type !== "pricing") : blocks;

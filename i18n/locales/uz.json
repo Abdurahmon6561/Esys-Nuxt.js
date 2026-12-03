@@ -16,7 +16,7 @@
     "footer": "Raqamli olamlar yaratamiz. Hatto bu yerda ham."
   },
   "hero": {
-    "title": "Biznesingiz uçun saytlar, ilovalar va CRM",
+    "title": "Toşkentda biznes uçun saytlar, ilovalar va CRM",
     "subtitle": "Toşkentdagi veb-studiya. Tuzilma va dizayndan işga tuşiriş va qöllab-quvvatlaşgaça. Vazifangiz va bepul smetadan boşlaymiz.",
     "cta_projects": "Bizning loyihalar",
     "cta_contact": "Loyihani muhokama qiliş"
@@ -83,14 +83,15 @@
         "text": "Işga tuşirgandan keyin ham aloqadamiz: yangilanişlar, yaxşilaşlar va loyihani rivojlantirişda yordam."
       }
     },
-    "timeline_title": "Loyiha turlari böyiça muddatlar",
+    "timeline_title": "Loyiha turlari böyiça narx va muddatlar",
     "timeline": {
-      "t1": { "label": "Vizitka sayt yoki landing", "value": "2 haftadan" },
+      "t1": { "label": "Vizitka sayt yoki landing", "value": "7–14 iş kuni" },
       "t2": { "label": "Korporativ sayt", "value": "3–6 hafta" },
       "t3": { "label": "Internet-dökon", "value": "6–10 hafta" },
-      "t4": { "label": "Mobil ilova yoki CRM", "value": "2-3 oydan" }
+      "t4": { "label": "Mobil ilova yoki CRM", "value": "8–16 hafta" }
     },
-    "price_note": "Narx smeta böyiça: qisqa brifdan keyin hisob-kitob bepul, yaşirin tölovlarsiz.",
+    "price_note": "Paketlarning boşlanğiç narxlari körsatilgan. Aniq smetani qisqa brifdan keyin bepul hisoblaymiz, yaşirin tölovlarsiz.",
+    "pricing_link": "Barça narxlar va paketlar tarkibi",
     "cta": "Loyihani muhokama qiliş"
   },
   "portfolio": {
@@ -545,7 +546,7 @@
     },
     "q2": {
       "question": "Loyiha qança vaqt oladi?",
-      "answer": "Lending - 2 haftadan, korporativ sayt - 3–6 hafta, mobil ilova yoki CRM - 2–3 oydan boşlanadi. Aniq muddatlar talablar kelişilgaç belgilanadi."
+      "answer": "Lending - 7–14 iş kuni, korporativ sayt - 3–6 hafta, internet-dökon - 6–10 hafta, mobil ilova yoki CRM - 8–16 hafta. Aniq muddatlar talablar kelişilgaç belgilanadi."
     },
     "q3": {
       "question": "Boşlaş uçun bizdan nima kerak?",
