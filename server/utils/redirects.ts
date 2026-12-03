@@ -20,6 +20,10 @@ export const STATIC_REDIRECTS: RedirectMap = {
   "/portfolio/v-united": { to: "/portfolio", code: 301 },
   "/uz/portfolio/v-united": { to: "/uz/portfolio", code: 301 },
   "/en/portfolio/v-united": { to: "/en/portfolio", code: 301 },
+  // Directories and agents guess the plural; the page is /contact.
+  "/contacts": { to: "/contact", code: 301 },
+  "/uz/contacts": { to: "/uz/contact", code: 301 },
+  "/en/contacts": { to: "/en/contact", code: 301 },
 };
 
 export const buildRedirectMap = (

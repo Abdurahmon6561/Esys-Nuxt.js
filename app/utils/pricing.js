@@ -62,7 +62,10 @@ export const buildPricingPageSchema = ({ page, items, locale, siteUrl, navLabel,
         provider: { "@id": `${siteUrl}/#org` },
         ...(Object.hasOwn(PRICING_SERVICE_TYPES, item.service_key) ? { serviceType: PRICING_SERVICE_TYPES[item.service_key] } : {}),
         areaServed: { "@type": "City", name: "Tashkent" },
-        ...(item.service_url ? { "@id": `${siteUrl}${item.service_url}#service` } : {}),
+        // Several packages can share one service page, so each package gets its
+        // own pricing-page @id and only links to the service page's node.
+        "@id": `${siteUrl}${pathFor(locale)}#${item.service_key}`,
+        ...(item.service_url ? { isRelatedTo: { "@id": `${siteUrl}${item.service_url}#service` } } : {}),
         url: `${siteUrl}${item.service_url || pathFor(locale) + "#" + item.service_key}`,
         ...(page.published ? {
           offers: {

@@ -67,3 +67,10 @@ test("redirect map keeps the static fallback under CMS rows", () => {
     code: 302,
   });
 });
+
+test("the plural /contacts guess redirects to /contact in every locale", () => {
+  const map = buildRedirectMap([]);
+  assert.deepEqual(map["/contacts"], { to: "/contact", code: 301 });
+  assert.deepEqual(map["/uz/contacts"], { to: "/uz/contact", code: 301 });
+  assert.deepEqual(map["/en/contacts"], { to: "/en/contact", code: 301 });
+});

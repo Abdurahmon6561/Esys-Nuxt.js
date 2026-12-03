@@ -125,7 +125,8 @@ test("extraction preserves every existing graph field and graph ordering", () =>
         name: item.title,
         description: item.short_text,
         provider: { "@id": `${siteUrl}/#org` },
-        ...(item.service_url ? { "@id": `${siteUrl}${item.service_url}#service` } : {}),
+        "@id": `${siteUrl}${pathFor(locale)}#${item.service_key}`,
+        ...(item.service_url ? { isRelatedTo: { "@id": `${siteUrl}${item.service_url}#service` } } : {}),
         url: `${siteUrl}${item.service_url || `${pathFor(locale)}#${item.service_key}`}`,
         offers: {
           "@type": "Offer", name: item.title, price: item.price_from,
@@ -141,6 +142,24 @@ test("extraction preserves every existing graph field and graph ordering", () =>
       })),
     ]);
     assert.equal(schema["@context"], "https://schema.org");
+  }
+});
+
+test("packages sharing one service page get unique @ids on the pricing page", () => {
+  const shared = ["landing", "corporate", "store"].map((service_key, index) => ({
+    ...items[index],
+    service_key,
+    service_url: "/services/websites",
+  }));
+  for (const locale of page.locales) {
+    const schema = buildPricingPageSchema({ page, items: shared, locale, siteUrl, navLabel: pricingCopy[locale].nav, pathFor });
+    const services = schema["@graph"].filter((entry) => entry["@type"] === "Service");
+    const ids = services.map((entry) => entry["@id"]);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const id of ids) assert.ok(id.startsWith(`${siteUrl}${pathFor(locale)}#`));
+    for (const entry of services) {
+      assert.deepEqual(entry.isRelatedTo, { "@id": `${siteUrl}/services/websites#service` });
+    }
   }
 });
 

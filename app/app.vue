@@ -57,41 +57,7 @@ const headLinks = computed(() => [
 const organizationJsonLd = computed(() => ({
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": orgId(siteUrl),
-      name: "Evolution Systems",
-      alternateName: ["ESYS"],
-      url: siteUrl,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteUrl}/images/logo.webp`,
-        contentUrl: `${siteUrl}/images/logo.webp`,
-        width: 294,
-        height: 94,
-      },
-      description:
-        "Веб-студия в Ташкенте: разработка сайтов, мобильных приложений, CRM-систем, веб-приложений и брендинг.",
-      email: "hi@esys.pro",
-      telephone: "+998712001133",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Tashkent",
-        addressCountry: "UZ",
-      },
-      areaServed: [
-        { "@type": "City", name: "Tashkent" },
-        { "@type": "Country", name: "Uzbekistan" },
-      ],
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: "+998712001133",
-        email: "hi@esys.pro",
-        contactType: "sales",
-        availableLanguage: ["ru", "uz", "en"],
-      },
-      sameAs: ["https://t.me/esys_pro", "https://www.instagram.com/esysuz"],
-    },
+    organizationNode(siteUrl),
     {
       "@type": "WebSite",
       "@id": websiteId(siteUrl),

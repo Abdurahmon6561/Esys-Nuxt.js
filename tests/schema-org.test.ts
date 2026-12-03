@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   breadcrumbList,
   orgId,
+  organizationNode,
   schemaImage,
   websiteId,
 } from "../app/utils/schemaOrg.js";
@@ -52,4 +53,21 @@ test("schemaImage replaces empty and SVG image URLs", () => {
   assert.equal(schemaImage(undefined, fallback), fallback);
   assert.equal(schemaImage("https://esys.pro/image.svg", fallback), fallback);
   assert.equal(schemaImage("https://esys.pro/image.SVG?width=1200", fallback), fallback);
+});
+
+test("organizationNode is a ProfessionalService with a stable @id and no invented address", () => {
+  const node = organizationNode("https://esys.pro");
+  assert.deepEqual(node["@type"], ["Organization", "ProfessionalService"]);
+  assert.equal(node["@id"], "https://esys.pro/#org");
+  assert.equal(node.telephone, "+998712001133");
+  assert.deepEqual(node.address, {
+    "@type": "PostalAddress",
+    addressLocality: "Tashkent",
+    addressCountry: "UZ",
+  });
+  assert.deepEqual(node.areaServed[0], {
+    "@type": "City",
+    name: "Tashkent",
+    alternateName: ["Ташкент", "Toshkent"],
+  });
 });
