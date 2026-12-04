@@ -30,10 +30,10 @@ export default defineNuxtPlugin(() => {
   window.gtag("js", new Date());
   window.gtag("config", gtagId);
 
-  // Defer the actual gtag.js download until idle or first interaction —
-  // its evaluation is a long main-thread task (TBT). All calls above are
-  // queued in dataLayer and replay once the script loads, so nothing is lost.
-  onIdleOrInteraction(() => {
+  // Defer the actual gtag.js download until the first interaction, or 6s
+  // after load - its evaluation is a long main-thread task (TBT). All calls
+  // above are queued in dataLayer and replay once the script loads.
+  onInteractionOrAfterLoad(() => {
     const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${gtagId}`;

@@ -13,9 +13,10 @@ export default defineNuxtPlugin((nuxtApp) => {
     };
   window.ym.l = 1 * new Date();
 
-  // Defer the tag.js download until idle or first interaction — its
-  // evaluation is a long main-thread task (TBT).
-  onIdleOrInteraction(() => {
+  // Defer the tag.js download until the first interaction, or 6s after
+  // load - its evaluation is a long main-thread task (TBT). Calls made
+  // before then are queued by the stub above and replay on load.
+  onInteractionOrAfterLoad(() => {
     const script = document.createElement("script");
     script.async = true;
     script.src = "https://mc.yandex.ru/metrika/tag.js";

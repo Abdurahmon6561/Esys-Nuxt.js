@@ -56,6 +56,38 @@ export function onIdleOrInteraction(callback, { timeout = 3000 } = {}) {
   };
 }
 
+// Analytics loader: runs `callback` once, on the first user interaction or
+// `delay` ms after the `load` event, whichever comes first. The delay keeps
+// tag evaluation out of the load/TBT window; the fallback still counts
+// visitors who read without touching the page. Returns a cancel function.
+export function onInteractionOrAfterLoad(callback, { delay = 6000 } = {}) {
+  if (typeof window === "undefined") return () => {};
+
+  let fired = false;
+  let timer;
+
+  function stop() {
+    fired = true;
+    stopInteraction();
+    clearTimeout(timer);
+    window.removeEventListener("load", arm);
+  }
+  function fire() {
+    if (fired) return;
+    stop();
+    callback();
+  }
+  function arm() {
+    if (!fired) timer = setTimeout(fire, delay);
+  }
+
+  const stopInteraction = onInteraction(fire);
+  if (document.readyState === "complete") arm();
+  else window.addEventListener("load", arm, { once: true });
+
+  return stop;
+}
+
 // Resolves when the page's `load` event has fired (or `readyState` is
 // already "complete"). Heavy optional work started after this point no
 // longer counts against Lighthouse's load/TBT window.
