@@ -231,7 +231,11 @@ const acceptAll = () => {
     bottom: 0;
     width: 100%;
     max-width: none;
-    padding: 10px 16px env(safe-area-inset-bottom);
+    /* One row: text left, button right - the stacked layout used ~96px. */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 16px;
     border-radius: 14px 14px 0 0;
     box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.45),
       inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -242,8 +246,10 @@ const acceptAll = () => {
   }
 
   .cookie__text {
-    margin: 0 0 8px;
-    font-size: 13px;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-size: 12px;
     line-height: 1.35;
   }
 
@@ -252,7 +258,7 @@ const acceptAll = () => {
   }
 
   .cookie__actions {
-    justify-content: flex-end;
+    flex-shrink: 0;
   }
 
   .cookie__btn {

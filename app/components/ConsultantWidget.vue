@@ -815,8 +815,10 @@ const newSession = () => {
 }
 
 @media (max-width: 639px) {
-  .consultant__toggle:not(.is-open) { width: 88px; height: 104px; }
-  .consultant__invitation { bottom: 112px; }
+  /* Smaller mascot, closer to the corner: at 88x104 it covered body text. */
+  .consultant { bottom: 0.75rem; right: 0.5rem; }
+  .consultant__toggle:not(.is-open) { width: 64px; height: 76px; }
+  .consultant__invitation { bottom: 84px; }
   .consultant {
     transition: bottom 0.2s ease;
   }
