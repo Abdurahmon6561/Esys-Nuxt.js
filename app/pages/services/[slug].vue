@@ -248,7 +248,9 @@ const similarTitle = computed(() => {
 
       <div class="service__hero">
         <div class="service__hero-inner">
-          <UiReveal tag="div" class="service__body">
+          <!-- Above the fold and the LCP element: no UiReveal - its
+               post-hydration fade-in pushed LCP back ~1s. -->
+          <div class="service__body">
             <p v-if="leadText" class="service__lead">
               {{ leadText }}
             </p>
@@ -277,7 +279,7 @@ const similarTitle = computed(() => {
             >
               {{ $t("services.cta") }}
             </button>
-          </UiReveal>
+          </div>
         </div>
       </div>
 

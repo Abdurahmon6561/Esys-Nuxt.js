@@ -154,9 +154,10 @@ export default defineNuxtConfig({
 
   routeRules: {
     // Blog is open to AI crawlers: drop the global noai opt-out here.
-    "/blog/**": { headers: { "X-Robots-Tag": "all" } },
-    "/en/blog/**": { headers: { "X-Robots-Tag": "all" } },
-    "/uz/blog/**": { headers: { "X-Robots-Tag": "all" } },
+    // Posts are also cached SSR (purged by the admin on edits, see swr below).
+    "/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
+    "/en/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
+    "/uz/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
     "/**": {
       headers: {
         "X-Content-Type-Options": "nosniff",
@@ -189,11 +190,33 @@ export default defineNuxtConfig({
     // prerendered HTML is served as a public asset *before* server middleware,
     // which would let AI crawlers past block-ai-crawlers.ts.
     "/about": { swr: 86400 },
+    "/en/about": { swr: 86400 },
+    "/uz/about": { swr: 86400 },
     "/privacy": { swr: 86400 },
-    // Backend-driven lists - cache briefly instead of hitting the API every request.
+    "/en/privacy": { swr: 86400 },
+    "/uz/privacy": { swr: 86400 },
+    // Backend-driven pages - cache briefly instead of hitting the API every
+    // request. Every locale prefix needs its own rule: "/services/**" never
+    // matched /en/... or /uz/..., which rendered uncached (TTFB 1.2-1.8s).
+    // Home has no purge path, so CMS changes show up within 5 minutes.
+    "/": { swr: 300 },
+    "/en": { swr: 300 },
+    "/uz": { swr: 300 },
     "/blog": { swr: 300 },
+    "/en/blog": { swr: 300 },
+    "/uz/blog": { swr: 300 },
     "/portfolio": { swr: 300 },
+    "/en/portfolio": { swr: 300 },
+    "/uz/portfolio": { swr: 300 },
+    "/portfolio/**": { swr: 300 },
+    "/en/portfolio/**": { swr: 300 },
+    "/uz/portfolio/**": { swr: 300 },
+    "/services": { swr: 300 },
+    "/en/services": { swr: 300 },
+    "/uz/services": { swr: 300 },
     "/services/**": { swr: 300 },
+    "/en/services/**": { swr: 300 },
+    "/uz/services/**": { swr: 300 },
     // Purged by admin on publish/rollback/recovery. Errors (unpublished
     // locale -> 404) are never cached by Nitro. Preview stays uncached.
     "/pricing": { swr: 300 },
