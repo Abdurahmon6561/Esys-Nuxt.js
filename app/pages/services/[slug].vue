@@ -269,7 +269,7 @@ const similarTitle = computed(() => {
             <div
               v-if="service.text"
               class="service__text"
-              v-html="service.text"
+              v-cms-html="service.text"
             />
 
             <button

@@ -296,7 +296,7 @@ onBeforeUnmount(() => {
             </p>
 
             <!-- Rich text from the CMS, enhanced with SSR-safe heading anchors. -->
-            <div ref="articleText" class="article__text" v-html="article.html" />
+            <div ref="articleText" class="article__text" v-cms-html="article.html" />
 
             <figure v-if="blog.inner_image" class="article__inner-media">
               <NuxtImg

@@ -217,7 +217,7 @@ useHead(() => ({
             {{ portfolio.short_text }}
           </p>
 
-          <div class="case__text" v-html="portfolio.text" />
+          <div class="case__text" v-cms-html="portfolio.text" />
 
           <div class="case__actions">
             <a
