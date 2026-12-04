@@ -38,11 +38,11 @@ const activeIndustry = computed(() => {
 const MIN_INDEXABLE = 2;
 const filterIndexable = computed(() => (activeIndustry.value?.count ?? 0) >= MIN_INDEXABLE);
 
-// Featured (is_main) cases first in the unfiltered catalogue; order kept otherwise.
+// The admin `order` (as returned by the API) is the catalogue order; a filter only narrows it.
 const items = computed(() => {
   const slug = activeIndustry.value?.slug;
-  if (slug) return allItems.value.filter((item) => item.industries?.some((i) => i.slug === slug));
-  return [...allItems.value.filter((i) => i.is_main), ...allItems.value.filter((i) => !i.is_main)];
+  if (!slug) return allItems.value;
+  return allItems.value.filter((item) => item.industries?.some((i) => i.slug === slug));
 });
 
 const industryLink = (slug) => (slug ? { path: route.path, query: { industry: slug } } : { path: route.path });
