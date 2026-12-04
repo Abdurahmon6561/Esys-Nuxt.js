@@ -39,7 +39,7 @@ const dateLine = computed(() =>
     <div class="ucard__media">
       <NuxtImg
         :src="item.image"
-        :alt="item.title"
+        :alt="item.image_alt || item.title"
         loading="lazy"
         format="webp"
         sizes="sm:100vw md:50vw lg:33vw"

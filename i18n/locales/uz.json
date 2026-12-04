@@ -95,6 +95,11 @@
     "cta": "Loyihani muhokama qiliş"
   },
   "portfolio": {
+    "featured": "Tanlangan keyslar",
+    "featuredSubtitle": "Eng faxrlanadigan loyihalarimiz",
+    "filter": {"label": "Soha", "all": "Barça sohalar"},
+    "filtered": "Keyslar: {industry}",
+    "filteredDescription": "Evolution Systems keyslari «{industry}» sohasida: Toşkentdagi biznes uçun saytlar va veb-tizimlar.",
     "openCase": "Loyihani oçiş",
     "eyebrow": "Portfolio",
     "title": "Bizning işlarimiz",
@@ -186,6 +191,14 @@
     }
   },
   "portfolioDetail": {
+    "industry": "Soha",
+    "year": "Yil",
+    "duration": "Muddat",
+    "scope": "Nima qildik",
+    "stack": "Stek",
+    "results": "Natijalar",
+    "review": "Mijoz fikri",
+    "features": "Loyihada nimalar bor",
     "back": "Portfolioga qaytiş",
     "services": "Xizmatlar",
     "client": "Mijoz",

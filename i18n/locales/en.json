@@ -95,6 +95,11 @@
     "cta": "Discuss the project"
   },
   "portfolio": {
+    "featured": "Featured cases",
+    "featuredSubtitle": "The projects we are proudest of",
+    "filter": {"label": "Industry", "all": "All industries"},
+    "filtered": "Cases: {industry}",
+    "filteredDescription": "Evolution Systems cases in {industry}: websites and web systems for businesses in Tashkent.",
     "openCase": "View project",
     "eyebrow": "Portfolio",
     "title": "Our work",
@@ -186,6 +191,14 @@
     }
   },
   "portfolioDetail": {
+    "industry": "Industry",
+    "year": "Year",
+    "duration": "Timeline",
+    "scope": "What we did",
+    "stack": "Stack",
+    "results": "Results",
+    "review": "Client review",
+    "features": "What the project includes",
     "back": "Back to portfolio",
     "services": "Services",
     "client": "Client",

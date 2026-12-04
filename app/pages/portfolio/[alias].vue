@@ -43,22 +43,51 @@ const servicesText = computed(() =>
     : portfolio.value?.services ?? []
   ).join(" · ")
 );
-const techText = computed(() => portfolio.value?.technologies?.join(" · ") || "");
+// Stack = tech-typed tags only. Responses cached before the tag types existed
+// have no `stack`; they fall back to the legacy all-tags list.
+const stack = computed(() => portfolio.value?.stack ?? portfolio.value?.technologies ?? []);
+const techText = computed(() => stack.value.join(" · "));
 const summary = computed(() => plainText(portfolio.value?.short_text));
 
+// Industry entries link to the filtered catalogue (internal linking).
+const industryLinks = computed(() =>
+  (portfolio.value?.industries ?? [])
+    .filter((i) => i?.slug && i?.label)
+    .map((i) => ({ label: i.label, to: `${localePath("/portfolio")}?industry=${encodeURIComponent(i.slug)}` }))
+);
+const scopeText = computed(() => (portfolio.value?.scope ?? []).map((s) => s.label).join(" · "));
+const features = computed(() => portfolio.value?.features ?? []);
+const results = computed(() => (portfolio.value?.results ?? []).filter((r) => r?.value && r?.label));
+const review = computed(() => (portfolio.value?.review?.text ? portfolio.value.review : null));
+
+// Header row: Client · Industry · Year · Timeline · Services · What we did · Stack.
 const meta = computed(() => {
+  const p = portfolio.value;
   const m = [];
+  if (p?.client) m.push({ label: t("portfolioDetail.client"), value: p.client });
+  if (industryLinks.value.length) {
+    m.push({
+      label: t("portfolioDetail.industry"),
+      value: industryLinks.value.map((l) => l.label).join(" · "),
+      links: industryLinks.value,
+    });
+  }
+  if (p?.year) m.push({ label: t("portfolioDetail.year"), value: String(p.year) });
+  if (p?.duration) m.push({ label: t("portfolioDetail.duration"), value: p.duration });
   if (servicesText.value) {
     m.push({ label: t("portfolioDetail.services"), value: servicesText.value, links: serviceLinks.value });
   }
-  if (portfolio.value?.client) m.push({ label: t("portfolioDetail.client"), value: portfolio.value.client });
+  if (scopeText.value) m.push({ label: t("portfolioDetail.scope"), value: scopeText.value });
   if (techText.value) m.push({ label: t("portfolioDetail.technologies"), value: techText.value });
   return m;
 });
 
+// Gallery frame alt: its own, else the case title.
+const frameAlt = (img) => img?.alt || portfolio.value?.title || "";
+
 const lightboxIndex = ref(-1);
 const lightboxImages = computed(() =>
-  portfolio.value?.images?.map((img) => ({ src: img.image, alt: portfolio.value.title })) ?? []
+  portfolio.value?.images?.map((img) => ({ src: img.image, alt: frameAlt(img) })) ?? []
 );
 const isLightboxOpen = computed(() => lightboxIndex.value >= 0);
 const openLightbox = (index) => {
@@ -138,8 +167,9 @@ const portfolioJsonLd = computed(() => {
         ogImage.value,
         defaultOgImage
       ),
-      creator: { "@id": orgId(siteUrl) },
+      creator: { "@type": "Organization", "@id": orgId(siteUrl), name: "Evolution Systems" },
       inLanguage: locale.value,
+      ...(portfolio.value.year ? { dateCreated: String(portfolio.value.year) } : {}),
       ...(portfolio.value.client
         ? {
             about: {
@@ -148,9 +178,7 @@ const portfolioJsonLd = computed(() => {
             },
           }
         : {}),
-      keywords: portfolio.value.technologies?.length
-        ? portfolio.value.technologies.join(", ")
-        : undefined,
+      keywords: stack.value.length ? stack.value.join(", ") : undefined,
     },
     {
       "@context": "https://schema.org",
@@ -204,7 +232,7 @@ useHead(() => ({
         <figure class="case__media">
           <NuxtImg
             :src="portfolio.image"
-            :alt="portfolio.title"
+            :alt="portfolio.image_alt || portfolio.title"
             format="webp"
             sizes="sm:100vw lg:1200px"
             fetchpriority="high"
@@ -212,10 +240,24 @@ useHead(() => ({
           />
         </figure>
 
+        <!-- Key figures -->
+        <section v-if="results.length" class="case__results" :aria-label="$t('portfolioDetail.results')">
+          <dl class="results__grid">
+            <div v-for="(r, i) in results" :key="i" class="results__item">
+              <dt class="results__label">{{ r.label }}</dt>
+              <dd class="results__value">{{ r.value }}</dd>
+            </div>
+          </dl>
+        </section>
+
         <UiReveal tag="div" class="case__body">
           <p v-if="portfolio.short_text" class="case__lead">
             {{ portfolio.short_text }}
           </p>
+
+          <ul v-if="features.length" class="case__features" :aria-label="$t('portfolioDetail.features')">
+            <li v-for="f in features" :key="f" class="case__feature">{{ f }}</li>
+          </ul>
 
           <div class="case__text" v-cms-html="portfolio.text" />
 
@@ -242,6 +284,28 @@ useHead(() => ({
           </div>
         </UiReveal>
 
+        <!-- Client review: after the text, before the gallery -->
+        <figure v-if="review" class="case__review">
+          <figcaption class="case__section-title review__title">{{ $t("portfolioDetail.review") }}</figcaption>
+          <blockquote class="review__text">{{ review.text }}</blockquote>
+          <div class="review__author">
+            <NuxtImg
+              v-if="review.image"
+              :src="review.image"
+              alt=""
+              width="48"
+              height="48"
+              format="webp"
+              loading="lazy"
+              class="review__avatar"
+            />
+            <div>
+              <p class="review__name">{{ review.name }}</p>
+              <p v-if="review.company" class="review__company">{{ review.company }}</p>
+            </div>
+          </div>
+        </figure>
+
         <!-- Gallery -->
         <section v-if="portfolio.images?.length" class="case__gallery">
           <h2 class="case__section-title">
@@ -259,11 +323,12 @@ useHead(() => ({
               <figure class="gallery__figure">
                 <NuxtImg
                   :src="img.image"
-                  :alt="portfolio.title"
+                  :alt="frameAlt(img)"
                   loading="lazy"
                   format="webp"
                   sizes="sm:100vw md:50vw"
                 />
+                <figcaption v-if="img.caption" class="gallery__caption">{{ img.caption }}</figcaption>
               </figure>
             </button>
           </UiReveal>
@@ -337,6 +402,112 @@ useHead(() => ({
   object-fit: cover;
   border-radius: 1.25rem;
   background: #0a0a2e;
+}
+
+.case__results {
+  margin: 0 0 3rem;
+}
+
+.results__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.results__item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.375rem;
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 1px solid rgba(238, 241, 247, 0.1);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.results__value {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #46e6e1;
+  font-variant-numeric: tabular-nums;
+}
+
+.results__label {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #c3cad8;
+}
+
+.case__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case__feature {
+  padding: 0.375rem 0.875rem;
+  border: 1px solid rgba(70, 230, 225, 0.3);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: #d9f9f8;
+}
+
+.case__review {
+  margin: 4rem 0 0;
+  padding: 2rem;
+  border-left: 3px solid #46e6e1;
+  border-radius: 0 1rem 1rem 0;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.review__title {
+  display: block;
+}
+
+.review__text {
+  margin: 0 0 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #eef1f7;
+  white-space: pre-line;
+}
+
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.review__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.review__name {
+  margin: 0;
+  font-weight: 600;
+  color: #eef1f7;
+}
+
+.review__company {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: #9aa3b5;
+}
+
+.gallery__caption {
+  padding: 0.75rem 0.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #9aa3b5;
+  text-align: left;
 }
 
 .case__body {

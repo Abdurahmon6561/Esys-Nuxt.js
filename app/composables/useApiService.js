@@ -33,6 +33,8 @@ export function useApiService() {
 
   const portfolioApi = {
     getPortfolios: () => makeRequest("portfolio/all"),
+    // Featured (is_main) cases, by order, max 6.
+    getFeaturedPortfolios: () => makeRequest("portfolio"),
 
     getPortfolio: (id) => makeRequest(`portfolio/${id}`),
 

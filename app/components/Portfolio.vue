@@ -2,11 +2,27 @@
 const { portfolioApi } = useApiService();
 const { locale } = useI18n();
 const localePath = useLocalePath();
+// Featured cases (is_main, max 6) first. With fewer than 3 featured the block
+// is topped up from the full catalogue so the bento grid never looks empty.
+const MIN_ITEMS = 3;
 const { data, pending, error } = await useAsyncData(
-  "portfolios", () => portfolioApi.getPortfolios(), { watch: [locale] },
+  "portfolios-featured",
+  async () => {
+    const featured = (await portfolioApi.getFeaturedPortfolios())?.data ?? [];
+    if (featured.length >= MIN_ITEMS) return { featured, rest: [] };
+    const all = (await portfolioApi.getPortfolios())?.data ?? [];
+    const seen = new Set(featured.map((i) => i.alias));
+    return { featured, rest: all.filter((i) => !seen.has(i.alias)) };
+  },
+  { watch: [locale] },
 );
-// A short homepage selection; the complete catalogue stays on /portfolio.
-const items = computed(() => (data.value?.data ?? []).slice(0, 3));
+const hasFeatured = computed(() => (data.value?.featured?.length ?? 0) > 0);
+const items = computed(() => {
+  const featured = data.value?.featured ?? [];
+  return featured.length >= MIN_ITEMS
+    ? featured
+    : [...featured, ...(data.value?.rest ?? [])].slice(0, MIN_ITEMS);
+});
 const failedImages = ref(new Set());
 const imageFailed = (alias) => { failedImages.value = new Set([...failedImages.value, alias]); };
 watch(locale, () => { failedImages.value = new Set(); });
@@ -18,8 +34,8 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
   <section class="portfolio" id="portfolio">
     <div class="portfolio__inner">
       <UiSectionHead
-        :title="$t('portfolio.title')"
-        :subtitle="$t('portfolio.subtitle')"
+        :title="hasFeatured ? $t('portfolio.featured') : $t('portfolio.title')"
+        :subtitle="hasFeatured ? $t('portfolio.featuredSubtitle') : $t('portfolio.subtitle')"
       />
 
       <p v-if="error" class="portfolio__error">{{ $t("portfolio.error") }}</p>
@@ -54,7 +70,7 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
               <NuxtImg
                 v-if="item.image && !failedImages.has(item.alias)"
                 :src="item.image"
-                :alt="item.title"
+                :alt="item.image_alt || item.title"
                 loading="eager"
                 width="960"
                 height="720"

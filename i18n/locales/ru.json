@@ -95,6 +95,11 @@
     "cta": "Обсудить проект"
   },
   "portfolio": {
+    "featured": "Избранные кейсы",
+    "featuredSubtitle": "Проекты, которыми мы гордимся больше всего",
+    "filter": {"label": "Отрасль", "all": "Все отрасли"},
+    "filtered": "Кейсы: {industry}",
+    "filteredDescription": "Кейсы Evolution Systems в отрасли «{industry}»: сайты и веб-системы для бизнеса в Ташкенте.",
     "openCase": "Открыть проект",
     "eyebrow": "Портфолио",
     "title": "Наши работы",
@@ -186,6 +191,14 @@
     }
   },
   "portfolioDetail": {
+    "industry": "Отрасль",
+    "year": "Год",
+    "duration": "Срок",
+    "scope": "Что делали",
+    "stack": "Стек",
+    "results": "Результаты",
+    "review": "Отзыв клиента",
+    "features": "Что есть в проекте",
     "back": "Назад в портфолио",
     "services": "Услуги",
     "client": "Клиент",
