@@ -48,7 +48,7 @@ const IP_RE = /^[0-9a-f.:]{3,45}$/i;
 // the client and can be rotated at will, so prefer what our own edge wrote:
 // Cloudflare's CF-Connecting-IP, then nginx's X-Real-IP, then the LAST
 // X-Forwarded-For hop (appended by the proxy in front of Node).
-export function clientIp(
+export function resolveClientIp(
   headers: Record<string, string | string[] | undefined>,
   socketIp?: string,
 ): string {

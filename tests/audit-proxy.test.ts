@@ -30,7 +30,7 @@ test("rate limiter blocks past the max within the window", () => {
 });
 
 test("client ip ignores the spoofable first X-Forwarded-For entry", async () => {
-  const { clientIp } = await import("../server/utils/audit-proxy.ts");
+  const { resolveClientIp: clientIp } = await import("../server/utils/audit-proxy.ts");
   assert.equal(clientIp({ "cf-connecting-ip": "203.0.113.7", "x-forwarded-for": "1.1.1.1, 203.0.113.7" }), "203.0.113.7");
   assert.equal(clientIp({ "x-real-ip": "198.51.100.2", "x-forwarded-for": "6.6.6.6" }), "198.51.100.2");
   assert.equal(clientIp({ "x-forwarded-for": "6.6.6.6, 198.51.100.9" }), "198.51.100.9");

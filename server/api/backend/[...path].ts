@@ -68,7 +68,7 @@ export default defineEventHandler(async (event) => {
   let feedbackBody: Record<string, unknown> | undefined;
   let clientIp: string | undefined;
   if (method === "POST") {
-    const ip = clientIp(getRequestHeaders(event), getRequestIP(event));
+    const ip = resolveClientIp(getRequestHeaders(event), getRequestIP(event));
     clientIp = ip;
     const limited = LEAD_POST_PATHS.has(path)
       ? isFeedbackRateLimited(ip)
