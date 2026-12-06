@@ -979,7 +979,9 @@
         "sent": "Ariza yuborildi. Iş kuni davomida siz bilan boğlanamiz.",
         "error": "Yuborib bölmadi. Bizga Telegramda yozing yoki qönğiroq qiling.",
         "privacy": "Tugmani bosiş orqali siz rozilik bildirasiz:",
-        "privacyLink": "maxfiylik siyosati"
+        "privacyLink": "maxfiylik siyosati",
+        "focusTitle": "{host} saytida birinçi navbatda körib çiqamiz:",
+        "focusMore": "va yana {n} ta — töliq tahlilda"
       },
       "groupsInfo": {
         "eyebrow": "Nimani tekşiramiz",

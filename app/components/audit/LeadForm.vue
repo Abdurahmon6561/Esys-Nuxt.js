@@ -1,7 +1,18 @@
 <script setup lang="ts">
-import { reactive, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 
-const props = defineProps<{ url: string; score: number | null; problems: string[] }>();
+const props = withDefaults(
+  defineProps<{
+    url: string;
+    score: number | null;
+    problems: string[];
+    host?: string;
+    /** Top issues of this site (fail before warn), shown as what we will work on. */
+    focus?: { id: string; status: string }[];
+  }>(),
+  { host: "", focus: () => [] },
+);
+const focusRest = computed(() => Math.max(0, props.problems.length - props.focus.length));
 const emit = defineEmits<{ submit: [payload: Record<string, unknown>] }>();
 const { locale } = useI18n();
 const localePath = useLocalePath();
@@ -56,6 +67,15 @@ async function submit(event: Event) {
     <div class="lead__copy">
       <h3 id="audit-lead-title" class="lead__title">{{ $t("tools.audit.lead.title") }}</h3>
       <p class="lead__text">{{ $t("tools.audit.lead.text") }}</p>
+      <div v-if="focus.length" class="lead__focus">
+        <p class="lead__focus-title">{{ $t("tools.audit.lead.focusTitle", { host }) }}</p>
+        <ul class="lead__focus-list">
+          <li v-for="item in focus" :key="item.id" :class="`lead__focus-item--${item.status}`">
+            {{ $t(`tools.audit.checks.${item.id}.name`) }}
+          </li>
+        </ul>
+        <p v-if="focusRest" class="lead__focus-more">{{ $t("tools.audit.lead.focusMore", { n: focusRest }) }}</p>
+      </div>
     </div>
     <p v-if="state === 'sent'" class="lead__sent" role="status">{{ $t("tools.audit.lead.sent") }}</p>
     <form v-else class="lead__form" @submit.prevent="submit" @focusin="start">
@@ -110,6 +130,55 @@ async function submit(event: Event) {
   font-weight: 700;
   line-height: 1.15;
   color: #ffffff;
+}
+
+.lead__focus {
+  margin-top: 1.5rem;
+}
+
+.lead__focus-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+.lead__focus-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lead__focus-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: #d5dce8;
+}
+
+.lead__focus-list li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--audit-warn, #f5c26b);
+  transform: translateY(-0.05rem);
+}
+
+.lead__focus-list .lead__focus-item--fail::before {
+  background: var(--audit-fail, #ff8f8f);
+}
+
+.lead__focus-more {
+  margin: 0.65rem 0 0;
+  font-size: 0.8125rem;
+  color: rgba(238, 241, 247, 0.62);
 }
 
 .lead__text {

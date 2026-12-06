@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, nextTick, watch, onMounted, onBeforeUnmount } from "vue";
 import { buildConsultantContext, estimateAnalyticsParams } from "../utils/estimate.js";
+import { shouldShowConsultantInvite } from "../utils/consultantInvite.ts";
 
 const { t, locale } = useI18n();
 const { isOpen: contactOpen, open: openContact } = useContactModal();
@@ -73,6 +74,13 @@ onMounted(() => {
   try { if (sessionStorage.getItem(INVITATION_KEY)) return; } catch { /* optional storage */ }
   invitationTimer = setTimeout(() => {
     if (isOpen.value || contactOpen.value || document.hidden) return;
+    const focused = document.activeElement;
+    // Not "seen" when skipped: the next page may still show it.
+    if (!shouldShowConsultantInvite({
+      path: route.path,
+      focusedTag: focused?.tagName,
+      focusedEditable: focused?.isContentEditable,
+    })) return;
     invitation.value = true;
     try { sessionStorage.setItem(INVITATION_KEY, "1"); } catch { /* optional storage */ }
     hideTimer = setTimeout(dismissInvitation, 8000);

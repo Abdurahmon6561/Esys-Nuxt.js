@@ -244,7 +244,13 @@ onBeforeUnmount(() => {
       </template>
     </section>
 
-    <AuditLeadForm :url="page.url" :score="score" :problems="problems" />
+    <AuditLeadForm
+      :url="page.url"
+      :score="score"
+      :problems="problems"
+      :host="host"
+      :focus="fixes.map((check) => ({ id: check.id, status: check.status }))"
+    />
 
     <div class="report__actions">
       <button type="button" class="action" @click="copyLink">

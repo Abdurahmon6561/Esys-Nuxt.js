@@ -979,7 +979,9 @@
         "sent": "Request sent. We will contact you within one business day.",
         "error": "Could not send. Message us on Telegram or call.",
         "privacy": "By clicking the button you agree to the",
-        "privacyLink": "privacy policy"
+        "privacyLink": "privacy policy",
+        "focusTitle": "First on our list for {host}:",
+        "focusMore": "plus {n} more in the full review"
       },
       "groupsInfo": {
         "eyebrow": "What we check",

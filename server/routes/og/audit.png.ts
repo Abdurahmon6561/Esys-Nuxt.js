@@ -17,7 +17,7 @@ const MESSAGES = { ru, en, uz } as const;
 type OgLocale = keyof typeof MESSAGES;
 const TTL_SECONDS = 1800;
 const PAGE_TIMEOUT_MS = 8000;
-// PageSpeed is only worth waiting for when the backend has it cached.
+// Cache-only lookup on the backend: answers fast or not at all.
 const SPEED_TIMEOUT_MS = 3000;
 // Link-preview crawlers fetch once per share; this caps forged-URL floods.
 const isOgRateLimited = createRateLimiter(60_000, 10);
@@ -72,7 +72,8 @@ async function renderAuditOg(url: string, locale: OgLocale, clientIp: string): P
 
   const [page, speed] = await Promise.all([
     post<{ final_url?: string; checks?: unknown[]; error?: string }>("audit/page", { url }, PAGE_TIMEOUT_MS),
-    post<{ lab?: unknown; field?: unknown; error?: string }>("audit/speed", { url, locale }, SPEED_TIMEOUT_MS),
+    // cached_only: a preview must never start (and pay for) a PageSpeed run.
+    post<{ lab?: unknown; field?: unknown; error?: string }>("audit/speed", { url, locale, cached_only: true }, SPEED_TIMEOUT_MS),
   ]);
   if (!page || page.error || !page.final_url || !Array.isArray(page.checks)) return null;
 
