@@ -226,3 +226,22 @@ html.theme-switching *::after {
     transition: none !important;
   }
 }
+
+/* Light theme: one sand-grain layer over the whole page, the same texture
+   the footer uses. Fixed + normal blending (the PNG carries its own alpha)
+   so scrolling composites a static layer instead of re-blending the page.
+   Hero and footer drop their own grain in light to avoid doubling it. */
+html[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background-image: url("/images/noise-bg.png");
+  background-size: 200px;
+  background-repeat: repeat;
+  opacity: 0.1;
+}
+@media print {
+  html[data-theme="light"] body::after { display: none; }
+}

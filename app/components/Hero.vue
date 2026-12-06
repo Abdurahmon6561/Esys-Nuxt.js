@@ -343,11 +343,9 @@ html[data-theme="light"] .hero {
       #f3f5f9 100%
     );
 }
+/* Light theme grain comes from the page-wide sand layer in theme.css */
 html[data-theme="light"] .hero__grain-drift {
-  mix-blend-mode: soft-light;
-}
-html[data-theme="light"] .hero__grain {
-  opacity: 0.16;
+  display: none;
 }
 /* Dawn light: warm bloom where the sun sits behind the limb, cool air at the flanks */
 html[data-theme="light"] .hero__glow {
