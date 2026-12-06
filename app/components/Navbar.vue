@@ -315,9 +315,9 @@ onBeforeUnmount(() => {
 
 /* Scrolled: compact centered pill - Portfolio/Blog hidden, rest stay put */
 .navbar__inner.is-compact {
-  max-width: 540px;
+  max-width: 600px;
   margin: 10px auto 0;
-  padding: 8px 16px;
+  padding: 8px 10px 8px 18px;
   gap: 16px;
   border-radius: 999px;
   background: rgba(var(--c-card-rgb), calc(0.5 + var(--c-card-boost)));
@@ -336,7 +336,17 @@ onBeforeUnmount(() => {
 }
 
 .navbar__inner.is-compact .navbar__right {
-  gap: 16px;
+  gap: 10px;
+}
+
+/* Compact pill: CTA matches the 36px icon pills, never wraps */
+.navbar__inner.is-compact .navbar__cta {
+  height: 36px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+.navbar__inner.is-compact .lang__toggle {
+  height: 36px;
 }
 
 .navbar__logo {
@@ -457,6 +467,7 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -592,6 +603,7 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   padding: 10px 22px;
   border: none;
   border-radius: 999px;
+  white-space: nowrap;
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
