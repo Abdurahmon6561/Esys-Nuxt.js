@@ -787,31 +787,58 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   transform: translateY(-8px);
 }
 
-@media (max-width: 768px) {
+/* Below 1280px the full row (links + phone + CTA + theme + language) no longer
+   fits (uz labels are the longest): phone and language collapse to icon pills */
+@media (max-width: 1280px) {
+  .navbar__nav,
+  .navbar__right {
+    gap: 20px;
+  }
+  .navbar__phone {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+  .navbar__phone-label,
+  .lang__current {
+    display: none;
+  }
+  .lang__toggle {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+}
+
+/* Below 1024px the links move into the burger menu */
+@media (max-width: 1024px) {
   .navbar__nav {
     display: none;
   }
   .navbar__burger {
     display: flex;
   }
-  /* Icon-only phone button with a 44x44 tap target */
-  .navbar__phone {
-    justify-content: center;
+  .navbar__right {
+    gap: 16px;
+  }
+  /* 44x44 tap targets */
+  .navbar__phone,
+  .theme-toggle,
+  .lang__toggle {
     width: 44px;
     height: 44px;
-    padding: 0;
   }
-  .navbar__phone-label {
-    display: none;
-  }
-  /* Compact pill on narrow screens: inset from the edges, icon-only language,
-     40px icon buttons so logo + actions + burger always fit */
+  /* Compact pill: inset from the edges, 40px buttons so logo + actions + burger fit */
   .navbar__inner.is-compact {
     max-width: min(600px, calc(100% - 20px));
     padding: 6px 6px 6px 16px;
   }
   .navbar__inner.is-compact .navbar__phone,
-  .navbar__inner.is-compact .navbar__burger {
+  .navbar__inner.is-compact .navbar__burger,
+  .navbar__inner.is-compact .theme-toggle,
+  .navbar__inner.is-compact .lang__toggle {
     width: 40px;
     height: 40px;
     padding: 0;
@@ -819,18 +846,6 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   .navbar__inner.is-compact .navbar__cta {
     height: 40px;
     padding: 0 16px;
-  }
-  .navbar__inner.is-compact .theme-toggle,
-  .navbar__inner.is-compact .lang__toggle {
-    width: 40px;
-    height: 40px;
-  }
-  .navbar__inner.is-compact .lang__toggle {
-    justify-content: center;
-    padding: 0;
-  }
-  .navbar__inner.is-compact .lang__current {
-    display: none;
   }
 }
 
@@ -847,7 +862,9 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   }
 }
 
-@media (max-width: 480px) {
+/* The CTA can't sit next to 4 icon buttons below ~600px (uz label);
+   it stays reachable in the burger menu */
+@media (max-width: 600px) {
   .navbar__cta {
     display: none;
   }
@@ -859,5 +876,12 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   .navbar__right,
   .navbar__inner.is-compact .navbar__right { gap: 8px; }
   .navbar__logo img { height: 28px; }
+  .navbar__phone,
+  .navbar__burger,
+  .theme-toggle,
+  .lang__toggle {
+    width: 40px;
+    height: 40px;
+  }
 }
 </style>
