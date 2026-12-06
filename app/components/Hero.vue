@@ -69,6 +69,9 @@ onBeforeUnmount(() => {
     <!-- Top darkening - fades into near-black at the top -->
     <div class="hero__scrim" aria-hidden="true" />
 
+    <!-- Light theme only: planet limb at dawn; its surface is the page ground -->
+    <div class="hero__horizon" aria-hidden="true" />
+
     <!-- Three.js cosmos: realistic starfield + rocket with logo -->
     <ClientOnly>
       <UiCosmosScene class="hero__cosmos" />
@@ -319,37 +322,101 @@ onBeforeUnmount(() => {
   );
 }
 
-/* ---------- Light theme: daylight sky, same layers ---------- */
+/* Planet limb: hidden in dark theme, where the hero is deep space. */
+.hero__horizon {
+  display: none;
+}
+
+/* ---------- Light theme: dawn over the planet limb ----------
+   Not "space on white paper": a high-altitude sky that deepens upward,
+   a pearl band of air above a curved horizon, and the planet surface
+   that becomes the page ground the next section sits on. */
 html[data-theme="light"] .hero {
   background:
-    radial-gradient(120% 80% at 50% 120%, #e4eef2 0%, #eef2f7 60%, #eef2f7 100%),
-    #eef2f7;
+    linear-gradient(
+      to bottom,
+      #b9cde6 0%,
+      #cbdaee 22%,
+      #dde7f3 46%,
+      #ebf0f6 66%,
+      #f4f1ec 80%,
+      #f3f5f9 100%
+    );
 }
 html[data-theme="light"] .hero__grain-drift {
-  mix-blend-mode: multiply;
+  mix-blend-mode: soft-light;
 }
 html[data-theme="light"] .hero__grain {
-  opacity: 0.07;
+  opacity: 0.16;
 }
-/* Screen blending cannot lighten paper: multiply a soft teal haze instead */
+/* Dawn light: warm bloom where the sun sits behind the limb, cool air at the flanks */
 html[data-theme="light"] .hero__glow {
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
+  animation: none;
   background:
-    radial-gradient(70% 55% at 4% 104%, rgba(70, 200, 195, 0.32) 0%, rgba(120, 205, 215, 0.16) 34%, rgba(255, 255, 255, 0) 76%),
-    radial-gradient(70% 55% at 96% 104%, rgba(70, 200, 195, 0.32) 0%, rgba(120, 205, 215, 0.16) 34%, rgba(255, 255, 255, 0) 76%);
+    radial-gradient(30% 22% at 50% 80%, rgba(255, 205, 150, 0.6) 0%, rgba(255, 220, 186, 0.26) 45%, rgba(255, 232, 210, 0) 78%),
+    radial-gradient(70% 30% at 50% 79%, rgba(140, 222, 218, 0.4) 0%, rgba(140, 222, 218, 0) 70%);
 }
-/* Upper atmosphere: a cool blue deepening toward the top edge */
+/* Upper atmosphere: thin navy dusk only at the very top edge */
 html[data-theme="light"] .hero__scrim {
   background: linear-gradient(
     to bottom,
-    #d6e2ee 0%,
-    rgba(214, 226, 238, 0.7) 18%,
-    rgba(214, 226, 238, 0.25) 45%,
-    rgba(214, 226, 238, 0) 72%
+    rgba(120, 148, 196, 0.38) 0%,
+    rgba(150, 175, 214, 0.14) 16%,
+    rgba(150, 175, 214, 0) 40%
   );
 }
+/* CSS stars (mobile + pre-WebGL): pale blue glints, never dark specks */
 html[data-theme="light"] .hero__stars {
-  opacity: 0.3;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(1px 1px at 17px 31px, rgba(255, 255, 255, 0.95) 65%, transparent),
+    radial-gradient(1.5px 1.5px at 113px 157px, rgba(255, 255, 255, 0.85) 60%, transparent),
+    radial-gradient(1px 1px at 211px 73px, rgba(70, 104, 160, 0.45) 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 40%, transparent 72%);
+}
+
+/* The limb: an enormous ellipse whose top edge is the horizon curve.
+   Rim = bright air line + teal atmosphere; inset shade gives curvature. */
+html[data-theme="light"] .hero__horizon {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 80%;
+  width: max(240vw, 2400px);
+  aspect-ratio: 3 / 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    var(--c-ground) 97%,
+    #e6eef4 99.2%,
+    #dbe8ef 100%
+  );
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.95),
+    0 -3px 2px rgba(120, 214, 208, 0.55),
+    0 -18px 40px rgba(120, 206, 212, 0.38),
+    0 -70px 120px rgba(170, 214, 236, 0.45),
+    inset 0 26px 46px -18px rgba(98, 170, 190, 0.32);
+}
+@media (max-width: 640px) {
+  html[data-theme="light"] .hero__horizon {
+    top: 86%;
+    width: 460vw;
+  }
+  /* Narrow sky: a 30%-wide bloom collapses into a spot; spread it along the limb */
+  html[data-theme="light"] .hero__glow {
+    background:
+      radial-gradient(90% 16% at 50% 86%, rgba(255, 210, 160, 0.42) 0%, rgba(255, 226, 196, 0.16) 50%, rgba(255, 232, 210, 0) 80%),
+      radial-gradient(120% 22% at 50% 85%, rgba(140, 222, 218, 0.38) 0%, rgba(140, 222, 218, 0) 70%);
+  }
+}
+/* The limb surface already is the page ground: no extra fade needed. */
+html[data-theme="light"] .hero__fade {
+  display: none;
 }
 
 /* Respect reduced-motion: keep background visible, freeze animation.

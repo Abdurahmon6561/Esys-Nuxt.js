@@ -37,12 +37,13 @@ const STAR_VERTEX = `
   attribute vec3 aColor;
   uniform float uTime;
   uniform float uPixelRatio;
+  uniform float uAlpha;
   varying float vAlpha;
   varying vec3 vColor;
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     float tw = 0.62 + 0.38 * sin(uTime * aSpeed + aPhase);
-    vAlpha = tw;
+    vAlpha = tw * uAlpha;
     vColor = aColor;
     gl_PointSize = aSize * uPixelRatio * (140.0 / -mv.z) * (0.85 + 0.3 * tw);
     gl_Position = projectionMatrix * mv;
@@ -633,6 +634,7 @@ async function initScene(container) {
   const starUniforms = {
     uTime: { value: 0 },
     uPixelRatio: { value: pixelRatio },
+    uAlpha: { value: 1 },
   };
   const starMat = new THREE.ShaderMaterial({
     uniforms: starUniforms,
@@ -1070,16 +1072,17 @@ async function initScene(container) {
   hero?.querySelectorAll(".hero__text, .hero__actions").forEach((el) => resizeObserver.observe(el));
 
   // ---------- Theme ----------
-  // Additive glow vanishes on the light sky, so light mode draws ink-colored
-  // stars, a teal exhaust and a navy meteor with normal blending instead.
+  // Additive glow vanishes on the light sky, so light mode switches to
+  // normal blending: stars become white and pale-blue glints (dark specks
+  // read as dust on a daylight sky), a teal exhaust and a navy meteor.
   const darkStarColors = colors.slice();
   const LIGHT_PALETTE = [
-    [0.12, 0.17, 0.3], // navy ink
-    [0.12, 0.17, 0.3],
-    [0.2, 0.27, 0.42],
-    [0.14, 0.31, 0.52], // deep blue
-    [0.52, 0.4, 0.2], // warm
-    [0.04, 0.5, 0.48], // brand teal
+    [1, 1, 1], // white glint
+    [1, 1, 1],
+    [0.96, 0.98, 1],
+    [0.42, 0.56, 0.78], // soft sky blue
+    [0.3, 0.44, 0.68],
+    [0.2, 0.62, 0.6], // brand teal
   ];
   const lightStarColors = new Float32Array(STAR_COUNT * 3);
   for (let i = 0; i < STAR_COUNT; i++) {
@@ -1090,6 +1093,7 @@ async function initScene(container) {
     const light = theme === "light";
     starGeo.attributes.aColor.array.set(light ? lightStarColors : darkStarColors);
     starGeo.attributes.aColor.needsUpdate = true;
+    starUniforms.uAlpha.value = light ? 0.6 : 1;
     for (const m of glowMats) {
       m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
       m.needsUpdate = true;
