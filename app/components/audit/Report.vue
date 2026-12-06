@@ -32,6 +32,10 @@ const root = ref<HTMLElement | null>(null);
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 const host = computed(() => displayHost(props.page.final_url));
+const shot = computed(() => {
+  const src = props.speed?.screenshot;
+  return typeof src === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(src) ? src : null;
+});
 const band = computed(() => (props.score === null ? null : scoreBand(props.score)));
 const fixes = computed(() => priorityFixes(props.checks, 5));
 const problems = computed(() =>
@@ -161,6 +165,13 @@ onBeforeUnmount(() => {
           </dd>
         </div>
       </dl>
+      <AuditPhoneShot
+        v-if="shot || speedPhase === 'pending'"
+        class="report__phone"
+        :src="shot"
+        :host="host"
+        :pending="speedPhase === 'pending'"
+      />
       <p class="report__weights">{{ $t("tools.audit.report.weights") }}</p>
     </header>
 

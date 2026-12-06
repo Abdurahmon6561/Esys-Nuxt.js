@@ -32,6 +32,8 @@ export interface SpeedResult {
   field: SpeedField | null;
   field_scope: "url" | "origin" | null;
   opportunities: Opportunity[];
+  /** Lighthouse mobile viewport screenshot (data URI), null when absent. */
+  screenshot?: string | null;
   checked_at: string;
 }
 

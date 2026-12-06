@@ -670,7 +670,10 @@
         "nudge": {
           "text": "Issues on {host}: {n}. A specialist will review them and suggest a fix plan, free.",
           "cta": "Get a review"
-        }
+        },
+        "shotCaption": "How Google sees the site on a phone",
+        "shotPending": "Taking a snapshot…",
+        "shotAlt": "{host} on a phone, captured by Google PageSpeed"
       },
       "groups": {
         "availability": "Availability",

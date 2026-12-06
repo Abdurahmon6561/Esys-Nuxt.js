@@ -670,7 +670,10 @@
         "nudge": {
           "text": "{host} saytida muammolar: {n}. Mutaxassis ularni tahlil qilib, tuzatiş rejasini taklif qiladi — bepul.",
           "cta": "Tahlil oliş"
-        }
+        },
+        "shotCaption": "Google saytni telefonda şunday köradi",
+        "shotPending": "Sayt surati olinmoqda…",
+        "shotAlt": "{host} sayti telefonda, Google PageSpeed surati"
       },
       "groups": {
         "availability": "Mavjudlik",

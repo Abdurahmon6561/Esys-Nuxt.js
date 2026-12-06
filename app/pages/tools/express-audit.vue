@@ -16,22 +16,16 @@ const ALTERNATE_PATHS = {
   en: "/en/tools/website-seo-checker",
 };
 const SERVICE_LINKS = ["support", "websites"] as const;
-// Hero preview: a real run of this tool on esys.pro (2026-12-06: checks 99,
-// PageSpeed 100/100, LCP 1.1 s, title 61 chars). Re-run before changing.
+// Hero preview: real runs of this tool on esys.pro per locale (2026-12-06:
+// PageSpeed 100/100, LCP 1.1 s; title ru 61 / en 64 chars = warn, uz 60 = good).
+// Re-run the audit and recapture the screenshots before changing.
+type SampleStatus = "good" | "warn";
+const SAMPLES: Record<string, { titleLength: number; titleStatus: SampleStatus; lcp: string; h1: { left: string; width: string } }> = {
+  ru: { titleLength: 61, titleStatus: "warn", lcp: "1,1 сек", h1: { left: "17.5%", width: "65%" } },
+  en: { titleLength: 64, titleStatus: "warn", lcp: "1.1 s", h1: { left: "19.5%", width: "61%" } },
+  uz: { titleLength: 60, titleStatus: "good", lcp: "1,1 s", h1: { left: "22.5%", width: "55%" } },
+};
 const SAMPLE_SCORE = 100;
-const SAMPLE_ROWS = [
-  { id: "h1", status: "good" },
-  { id: "title_length", status: "warn" },
-  { id: "sitemap", status: "good" },
-  { id: "og_image", status: "good" },
-  { id: "lcp", status: "good" },
-] as const;
-// Pins sit over the screenshot; positions are % of the 16:10 screen.
-const SAMPLE_PINS = [
-  { key: "title", label: "title · 61", status: "warn", style: { left: "4%", top: "13%" } },
-  { key: "h1", label: "h1", status: "good", style: { left: "17.5%", top: "31.5%", width: "65%", height: "17%" }, box: true },
-  { key: "lcp", label: "LCP 1.1 s", status: "good", style: { left: "61%", top: "70%" } },
-] as const;
 
 const { t, tm, rt, locale } = useI18n();
 const route = useRoute();
@@ -43,6 +37,21 @@ const siteUrl = config.public.siteUrl || "https://esys.pro";
 usePageAlternates(() => ALTERNATE_PATHS);
 
 const tool = findTool("audit");
+const sample = computed(() => SAMPLES[locale.value] ?? SAMPLES.ru);
+const sampleLocale = computed(() => (locale.value in SAMPLES ? locale.value : "ru"));
+const sampleRows = computed(() => [
+  { id: "h1", status: "good" },
+  { id: "title_length", status: sample.value.titleStatus },
+  { id: "sitemap", status: "good" },
+  { id: "og_image", status: "good" },
+  { id: "lcp", status: "good" },
+]);
+// Pins sit over the screenshot; positions are % of the 16:10 screen.
+const samplePins = computed(() => [
+  { key: "title", label: `title · ${sample.value.titleLength}`, status: sample.value.titleStatus, box: false, style: { left: "4%", top: "13%" } },
+  { key: "h1", label: "h1", status: "good", box: true, style: { ...sample.value.h1, top: "31.5%", height: "17%" } },
+  { key: "lcp", label: `LCP ${sample.value.lcp}`, status: "good", box: false, style: { left: "61%", top: "70%" } },
+]);
 const updatedLabel = computed(() => formatBlogDate(tool.updatedAt, locale.value));
 const audit = useExpressAudit();
 const input = ref(typeof route.query.url === "string" ? route.query.url.slice(0, 2048) : "");
@@ -186,8 +195,8 @@ useHead(() => ({
             <div class="device__screen">
               <img
                 class="device__shot"
-                src="/images/tools/audit-screen-1280.webp"
-                srcset="/images/tools/audit-screen-720.webp 720w, /images/tools/audit-screen-1280.webp 1280w"
+                :src="`/images/tools/audit-screen-${sampleLocale}-1280.webp`"
+                :srcset="`/images/tools/audit-screen-${sampleLocale}-720.webp 720w, /images/tools/audit-screen-${sampleLocale}-1280.webp 1280w`"
                 sizes="(max-width: 960px) 92vw, 600px"
                 width="1280"
                 height="800"
@@ -197,10 +206,10 @@ useHead(() => ({
               >
               <span class="device__beam" aria-hidden="true" />
               <span
-                v-for="(pin, index) in SAMPLE_PINS"
+                v-for="(pin, index) in samplePins"
                 :key="pin.key"
                 class="pin"
-                :class="[`pin--${pin.status}`, { 'pin--box': 'box' in pin }]"
+                :class="[`pin--${pin.status}`, { 'pin--box': pin.box }]"
                 :style="{ ...pin.style, '--pin-delay': `${0.35 + index * 0.35}s` }"
                 aria-hidden="true"
               >
@@ -220,7 +229,7 @@ useHead(() => ({
             </span>
           </div>
           <ul class="sample__rows">
-            <li v-for="row in SAMPLE_ROWS" :key="row.id" :class="`sample__row--${row.status}`">
+            <li v-for="row in sampleRows" :key="row.id" :class="`sample__row--${row.status}`">
               <span class="sample__mark" />
               <span class="sample__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
               <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>

@@ -79,8 +79,6 @@ const acceptAll = () => {
       :aria-label="t('cookie.ariaLabel')"
       aria-live="polite"
     >
-      <span class="cookie__icon" aria-hidden="true">🍪</span>
-
       <i18n-t keypath="cookie.text" tag="p" class="cookie__text cookie__text--full" scope="global">
         <template #privacy>
           <NuxtLink :to="localePath('/privacy')" class="cookie__link">
@@ -119,33 +117,35 @@ const acceptAll = () => {
 </template>
 
 <style scoped>
+/* Desktop: one slim row along the bottom edge. Centred in the space left
+   of the consultant mascot (right: 140px) so it never covers hero forms
+   or the mascot. Was a 300x260 card over the bottom-left of every hero. */
 .cookie {
   position: fixed;
   left: 20px;
-  bottom: 20px;
+  right: 140px;
+  bottom: 16px;
   z-index: 1000;
-  width: 300px;
-  max-width: calc(100vw - 32px);
-  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 10px 10px 10px 20px;
   background: #14161d;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5),
+  border-radius: 14px;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
   font-family: inherit;
 }
 
-.cookie__icon {
-  display: block;
-  font-size: 22px;
-  line-height: 1;
-  margin-bottom: 14px;
-}
-
 .cookie__text {
-  margin: 0 0 18px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.45;
   color: #9ca3af;
 }
 
@@ -162,6 +162,7 @@ const acceptAll = () => {
 
 .cookie__actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 10px;
 }
@@ -199,7 +200,7 @@ const acceptAll = () => {
 }
 .cookie-enter-from {
   opacity: 0;
-  transform: translateY(16px) scale(0.96);
+  transform: translateY(16px);
 }
 .cookie-leave-to {
   opacity: 0;
@@ -223,17 +224,14 @@ const acceptAll = () => {
    On small screens the floating card covered both hero CTA buttons, so
    below 640px it becomes a full-width bar of at most ~96px (a shorter
    cookie copy keeps the privacy/terms links inside the visible text
-   instead of clamping them away). Desktop styling is untouched. */
+   instead of clamping them away). */
 @media (max-width: 639px) {
   .cookie {
     left: 0;
     right: 0;
     bottom: 0;
-    width: 100%;
     max-width: none;
-    /* One row: text left, button right - the stacked layout used ~96px. */
-    display: flex;
-    align-items: center;
+    margin: 0;
     gap: 12px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 16px;
     border-radius: 14px 14px 0 0;
@@ -241,24 +239,13 @@ const acceptAll = () => {
       inset 0 1px 0 rgba(255, 255, 255, 0.04);
   }
 
-  .cookie__icon {
-    display: none;
-  }
-
   .cookie__text {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
     font-size: 12px;
     line-height: 1.35;
   }
 
   .cookie__text--full {
     display: none;
-  }
-
-  .cookie__actions {
-    flex-shrink: 0;
   }
 
   .cookie__btn {

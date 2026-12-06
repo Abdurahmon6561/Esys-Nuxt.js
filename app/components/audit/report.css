@@ -186,6 +186,21 @@
   color: var(--color-text-secondary, #aab2c4);
 }
 
+/* The visitor's site on a phone: 4th column, spans the weights row too. */
+.report__head:has(.report__phone) {
+  grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 0.7fr) auto;
+}
+
+.report__phone {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.report__head:has(.report__phone) .report__weights {
+  grid-column: 1 / 4;
+}
+
 .report__weights {
   grid-column: 1 / -1;
   margin: -0.5rem 0 0;
@@ -385,8 +400,19 @@
 }
 
 @media (max-width: 960px) {
-  .report__head {
+  .report__head,
+  .report__head:has(.report__phone) {
     grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .report__phone {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: center;
+  }
+
+  .report__head:has(.report__phone) .report__weights {
+    grid-column: 1 / -1;
   }
 
   .report__parts {
@@ -415,6 +441,10 @@
 
   .report__band-text {
     grid-column: 1 / -1;
+  }
+
+  .report__phone {
+    width: 7rem;
   }
 
   .report__parts {
