@@ -5,9 +5,9 @@ import {
   staticPageEntries,
 } from "../server/utils/static-page-lastmod.ts";
 
-test("covers all 12 static pages across the 3 locales", () => {
-  assert.equal(staticPageEntries().length, 12);
-  assert.equal(Object.keys(STATIC_PAGE_LASTMOD).length, 12);
+test("covers all 15 static pages across the 3 locales", () => {
+  assert.equal(staticPageEntries().length, 15);
+  assert.equal(Object.keys(STATIC_PAGE_LASTMOD).length, 15);
 });
 
 test("every loc starts with a slash and has no trailing slash", () => {
@@ -35,4 +35,5 @@ test("includes the about page and the uz alphabet converter", () => {
   const locs = staticPageEntries().map((entry) => entry.loc);
   assert.ok(locs.includes("/about"));
   assert.ok(locs.includes("/uz/tools/yangi-alifbo-konvertor"));
+  assert.ok(locs.includes("/tools/proverka-sayta"));
 });

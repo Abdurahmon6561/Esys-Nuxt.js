@@ -1,0 +1,311 @@
+<script setup lang="ts">
+import { computed, nextTick, onMounted, ref } from "vue";
+import { GROUP_ORDER, displayHost } from "../../utils/audit/score.ts";
+
+defineI18nRoute({
+  paths: {
+    ru: "/tools/proverka-sayta",
+    uz: "/tools/saytni-tekshirish",
+    en: "/tools/website-seo-checker",
+  },
+});
+
+const ALTERNATE_PATHS = {
+  ru: "/tools/proverka-sayta",
+  uz: "/uz/tools/saytni-tekshirish",
+  en: "/en/tools/website-seo-checker",
+};
+const SERVICE_LINKS = ["support", "websites"] as const;
+// Hero preview: real report rows, so the visitor sees what they will get.
+const SAMPLE_ROWS = [
+  { id: "sitemap", status: "fail" },
+  { id: "og_image", status: "warn" },
+  { id: "noindex", status: "good" },
+  { id: "viewport", status: "good" },
+  { id: "lcp", status: "warn" },
+] as const;
+
+const { t, tm, rt, locale } = useI18n();
+const route = useRoute();
+const router = useRouter();
+const localePath = useLocalePath();
+const config = useRuntimeConfig();
+const siteUrl = config.public.siteUrl || "https://esys.pro";
+
+usePageAlternates(() => ALTERNATE_PATHS);
+
+const tool = findTool("audit");
+const updatedLabel = computed(() => formatBlogDate(tool.updatedAt, locale.value));
+const audit = useExpressAudit();
+const input = ref(typeof route.query.url === "string" ? route.query.url.slice(0, 2048) : "");
+const resultsEl = ref<HTMLElement | null>(null);
+const formEl = ref<HTMLElement | null>(null);
+
+const running = computed(() => audit.phase.value === "running");
+const progressHost = computed(() => displayHost(/^https?:\/\//i.test(audit.target.value) ? audit.target.value : `https://${audit.target.value}`));
+const faqItems = computed(() =>
+  (tm("tools.audit.faq.items") as { q: unknown; a: unknown }[]).map((item) => ({
+    q: rt(item.q as string),
+    a: rt(item.a as string),
+  })),
+);
+const scoringItems = computed(() =>
+  (tm("tools.audit.scoring.items") as { title: unknown; text: unknown }[]).map((item) => ({
+    title: rt(item.title as string),
+    text: rt(item.text as string),
+  })),
+);
+
+async function start() {
+  const value = input.value.trim();
+  const ok = audit.run(value);
+  if (audit.phase.value === "running") {
+    router.replace({ query: { ...route.query, url: value } });
+    await nextTick();
+    resultsEl.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  await ok;
+}
+
+function again() {
+  audit.reset();
+  input.value = "";
+  const { url: _url, ...query } = route.query;
+  router.replace({ query });
+  formEl.value?.scrollIntoView({ behavior: "smooth", block: "center" });
+  nextTick(() => document.getElementById("audit-url")?.focus());
+}
+
+function scrollToForm() {
+  formEl.value?.scrollIntoView({ behavior: "smooth", block: "center" });
+  nextTick(() => document.getElementById("audit-url")?.focus({ preventScroll: true }));
+}
+
+function scrollToLead() {
+  if (audit.page.value) {
+    document.getElementById("audit-lead-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else {
+    useContactModal().open();
+  }
+}
+
+// Shared report links (?url=) re-run the audit; results are cached server-side.
+onMounted(() => {
+  if (input.value) start();
+});
+
+useSeoMeta({
+  title: () => t("tools.audit.seo.title"),
+  description: () => t("tools.audit.seo.description"),
+  ogTitle: () => t("tools.audit.seo.title"),
+  ogDescription: () => t("tools.audit.seo.description"),
+  ogUrl: () => `${siteUrl}${route.path}`,
+});
+
+const pageJsonLd = computed(() => {
+  const pageUrl = `${siteUrl}${route.path}`;
+  const homePath = localePath("/");
+  return JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: t("tools.audit.title"),
+      description: t("tools.audit.seo.description"),
+      url: pageUrl,
+      applicationCategory: "BusinessApplication",
+      applicationSubCategory: "SEO",
+      operatingSystem: "Any",
+      inLanguage: locale.value,
+      dateModified: tool.updatedAt,
+      featureList: GROUP_ORDER.map((group) => t(`tools.audit.groups.${group}`)),
+      isPartOf: { "@id": websiteId(siteUrl) },
+      provider: { "@id": orgId(siteUrl) },
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "UZS",
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: locale.value,
+      mainEntity: faqItems.value.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+    breadcrumbList([
+      { name: "Evolution Systems", url: `${siteUrl}${homePath === "/" ? "" : homePath}` },
+      { name: t("footer.links.tools"), url: `${siteUrl}${localePath("/tools")}` },
+      { name: t("tools.audit.breadcrumb"), url: pageUrl },
+    ]),
+  ]);
+});
+
+useHead(() => ({
+  script: [{ key: "audit-schema", type: "application/ld+json", innerHTML: pageJsonLd.value }],
+}));
+</script>
+
+<template>
+  <main class="audit page--dark">
+    <section class="hero">
+      <div class="hero__copy">
+        <nav class="crumbs" :aria-label="$t('tools.audit.breadcrumb')">
+          <NuxtLink :to="localePath('/tools')">{{ $t("footer.links.tools") }}</NuxtLink>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ $t("tools.audit.breadcrumb") }}</span>
+        </nav>
+        <p class="hero__eyebrow">{{ $t("tools.audit.eyebrow") }}</p>
+        <h1 class="hero__title">{{ $t("tools.audit.title") }}</h1>
+        <p class="hero__intro">{{ $t("tools.audit.intro") }}</p>
+        <div ref="formEl">
+          <AuditForm v-model="input" :busy="running" :error="audit.error.value" @submit="start" />
+        </div>
+        <ul class="hero__trust">
+          <li v-for="point in $tm('tools.audit.trust')" :key="$rt(point)">{{ $rt(point) }}</li>
+        </ul>
+      </div>
+
+      <div class="sample" aria-hidden="true">
+        <div class="sample__head">
+          <span class="sample__ring"><span>72</span></span>
+          <span class="sample__lines">
+            <span class="sample__host">example.uz</span>
+            <span class="sample__band">{{ $t("tools.audit.report.bands.average") }}</span>
+          </span>
+        </div>
+        <ul class="sample__rows">
+          <li v-for="row in SAMPLE_ROWS" :key="row.id" :class="`sample__row--${row.status}`">
+            <span class="sample__mark" />
+            <span class="sample__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
+            <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div ref="resultsEl" class="results" :class="{ 'results--active': audit.phase.value !== 'idle' && audit.phase.value !== 'error' }">
+      <AuditProgress
+        v-if="running"
+        :host="progressHost"
+        :speed-done="audit.speedPhase.value === 'done'"
+      />
+      <AuditReport
+        v-else-if="audit.page.value"
+        :page="audit.page.value"
+        :speed="audit.speed.value"
+        :speed-phase="audit.speedPhase.value"
+        :speed-error="audit.speedError.value"
+        :checks="audit.checks.value"
+        :parts="audit.parts.value"
+        :score="audit.score.value"
+        :counts="audit.counts.value"
+        @again="again"
+      />
+    </div>
+
+    <div class="info">
+      <section class="info__section" aria-labelledby="audit-groups-title">
+        <p class="info__eyebrow">{{ $t("tools.audit.groupsInfo.eyebrow") }}</p>
+        <h2 id="audit-groups-title" class="info__title">{{ $t("tools.audit.groupsInfo.title") }}</h2>
+        <p class="info__lead">{{ $t("tools.audit.groupsInfo.text") }}</p>
+        <ol class="groups">
+          <li v-for="(group, index) in GROUP_ORDER" :key="group" class="groups__item">
+            <span class="groups__num" aria-hidden="true">{{ String(index + 1).padStart(2, "0") }}</span>
+            <h3 class="groups__name">{{ $t(`tools.audit.groups.${group}`) }}</h3>
+            <p class="groups__text">{{ $t(`tools.audit.groupsInfo.items.${group}`) }}</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="info__section" aria-labelledby="audit-scoring-title">
+        <p class="info__eyebrow">{{ $t("tools.audit.scoring.eyebrow") }}</p>
+        <h2 id="audit-scoring-title" class="info__title">{{ $t("tools.audit.scoring.title") }}</h2>
+        <dl class="scoring">
+          <div v-for="item in scoringItems" :key="item.title" class="scoring__item">
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.text }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="info__section" aria-labelledby="audit-compare-title">
+        <p class="info__eyebrow">{{ $t("tools.audit.compare.eyebrow") }}</p>
+        <h2 id="audit-compare-title" class="info__title">{{ $t("tools.audit.compare.title") }}</h2>
+        <div class="compare">
+          <article v-for="plan in ['express', 'expert']" :key="plan" class="compare__card" :class="`compare__card--${plan}`">
+            <h3 class="compare__name">{{ $t(`tools.audit.compare.${plan}.title`) }}</h3>
+            <ul class="compare__points">
+              <li v-for="point in $tm(`tools.audit.compare.${plan}.points`)" :key="$rt(point)">{{ $rt(point) }}</li>
+            </ul>
+            <p class="compare__price">{{ $t(`tools.audit.compare.${plan}.price`) }}</p>
+            <button type="button" class="compare__cta" @click="plan === 'express' ? scrollToForm() : scrollToLead()">
+              {{ $t(`tools.audit.compare.${plan}.cta`) }}
+            </button>
+          </article>
+        </div>
+        <div class="services">
+          <p class="services__title">{{ $t("tools.audit.services.title") }}</p>
+          <NuxtLink
+            v-for="service in SERVICE_LINKS"
+            :key="service"
+            :to="localePath(`/services/${service}`)"
+            class="services__link"
+          >
+            <span class="services__name">{{ $t(`tools.audit.services.${service}`) }}</span>
+            <span class="services__text">{{ $t(`tools.audit.services.${service}Text`) }}</span>
+          </NuxtLink>
+        </div>
+      </section>
+
+      <section class="info__section" aria-labelledby="audit-faq-title">
+        <h2 id="audit-faq-title" class="info__title">{{ $t("tools.audit.faq.title") }}</h2>
+        <div class="faq">
+          <details v-for="item in faqItems" :key="item.q" class="faq__item">
+            <summary>{{ item.q }}</summary>
+            <p>{{ item.a }}</p>
+          </details>
+        </div>
+        <p class="info__updated">
+          <time :datetime="tool.updatedAt">{{ $t("tools.audit.updated", { date: updatedLabel }) }}</time>
+        </p>
+      </section>
+    </div>
+  </main>
+</template>
+
+<style scoped src="./express-audit.css"></style>
+
+<style>
+/* Report → PDF: light paper, report only. Unscoped so it reaches the
+   components and the global chrome (navbar, footer, widgets). */
+@media print {
+  body:has(.audit) > *:not(#__nuxt),
+  body:has(.audit) header:not(.report__head),
+  body:has(.audit) footer,
+  body:has(.audit) nav,
+  .audit .hero,
+  .audit .info,
+  .audit .sample {
+    display: none !important;
+  }
+
+  html:has(.audit),
+  body:has(.audit),
+  .audit,
+  .audit * {
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+
+  .audit .results {
+    padding: 0 !important;
+  }
+}
+</style>

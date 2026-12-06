@@ -4,6 +4,11 @@
 // together with STATIC_PAGE_LASTMOD when the tool page copy changes.
 export const TOOLS = [
   {
+    id: "audit",
+    route: "tools-express-audit",
+    updatedAt: "2026-12-06",
+  },
+  {
     id: "alphabet",
     route: "tools-alphabet-converter",
     updatedAt: "2026-10-26",

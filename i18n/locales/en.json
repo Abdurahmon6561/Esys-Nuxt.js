@@ -44,10 +44,22 @@
     "p3b": " to see the websites we create - or tell us about your task and we'll suggest the format that fits it best.",
     "stats_title": "At a glance",
     "stats": {
-      "s1": { "value": "5", "label": "service directions" },
-      "s2": { "value": "RU · UZ · EN", "label": "websites in three languages" },
-      "s3": { "value": "Laravel · Vue · Nuxt · Inertia", "label": "technology stack" },
-      "s4": { "value": "Support", "label": "after the launch" }
+      "s1": {
+        "value": "5",
+        "label": "service directions"
+      },
+      "s2": {
+        "value": "RU · UZ · EN",
+        "label": "websites in three languages"
+      },
+      "s3": {
+        "value": "Laravel · Vue · Nuxt · Inertia",
+        "label": "technology stack"
+      },
+      "s4": {
+        "value": "Support",
+        "label": "after the launch"
+      }
     },
     "stack_title": "Our stack",
     "stack": {
@@ -85,10 +97,22 @@
     },
     "timeline_title": "Prices and timelines by project type",
     "timeline": {
-      "t1": { "label": "Business card website or landing page", "value": "7–14 working days" },
-      "t2": { "label": "Corporate website", "value": "3–6 weeks" },
-      "t3": { "label": "Online store", "value": "6–10 weeks" },
-      "t4": { "label": "Mobile app or CRM", "value": "8–16 weeks" }
+      "t1": {
+        "label": "Business card website or landing page",
+        "value": "7–14 working days"
+      },
+      "t2": {
+        "label": "Corporate website",
+        "value": "3–6 weeks"
+      },
+      "t3": {
+        "label": "Online store",
+        "value": "6–10 weeks"
+      },
+      "t4": {
+        "label": "Mobile app or CRM",
+        "value": "8–16 weeks"
+      }
     },
     "price_note": "Starting package prices. We prepare a detailed estimate free of charge after a short brief, with no hidden extras.",
     "pricing_link": "All prices and package scope",
@@ -97,7 +121,10 @@
   "portfolio": {
     "featured": "Featured cases",
     "featuredSubtitle": "The projects we are proudest of",
-    "filter": {"label": "Industry", "all": "All industries"},
+    "filter": {
+      "label": "Industry",
+      "all": "All industries"
+    },
     "filtered": "Cases: {industry}",
     "filteredDescription": "Evolution Systems cases in {industry}: websites and web systems for businesses in Tashkent.",
     "openCase": "View project",
@@ -144,6 +171,7 @@
       "mobileApplications": "Mobile applications"
     },
     "toolLinks": {
+      "audit": "Website SEO checker",
       "alphabet": "New Uzbek alphabet converter",
       "all": "All tools"
     },
@@ -433,7 +461,7 @@
     "hub": {
       "seo": {
         "title": "Free online tools",
-        "description": "Free tools by Evolution Systems: an Uzbek Cyrillic and Latin to new alphabet converter and other services for text and websites."
+        "description": "Free online tools by Evolution Systems: a one-minute website SEO checker, the new Uzbek alphabet converter and more."
       },
       "eyebrow": "Tools",
       "title": "Free tools",
@@ -546,6 +574,520 @@
           "question": "What should I do with website content?",
           "answer": "Update metadata, search, dictionaries and content workflows as well as visible copy. Change URLs only with a careful redirect plan to protect search traffic."
         }
+      }
+    },
+    "audit": {
+      "seo": {
+        "title": "Free Website SEO Checker — Site Audit in One Minute",
+        "description": "Check any website for free: 39 SEO, indexing, PageSpeed and mobile checks with clear fixes, sorted by priority. No sign-up. Results in under a minute."
+      },
+      "eyebrow": "Free · no sign-up",
+      "title": "Website SEO checker: a site audit in one minute",
+      "intro": "Enter a website address and we check indexing, robots.txt and the sitemap, meta tags, structured data, the mobile version and Google PageSpeed. The report ranks issues by impact and tells you how to fix each one.",
+      "trust": [
+        "39 checks in 7 groups",
+        "Results in 20–60 seconds",
+        "Reviewed advice, not AI guesses"
+      ],
+      "updated": "Updated {date}",
+      "breadcrumb": "Website checker",
+      "form": {
+        "label": "Website address",
+        "placeholder": "example.com",
+        "submit": "Check website",
+        "running": "Checking…",
+        "hint": "Use example.com, a www address or a full page link. One page is checked, usually the home page.",
+        "errors": {
+          "invalid": "That does not look like a website address. Example: example.com",
+          "blocked": "This address cannot be checked: the domain does not exist or points to a private network.",
+          "unreachable": "The site did not respond. Check the address or try later: the server may be down or blocking bots.",
+          "rate": "Too many checks in a row. Wait a minute and try again.",
+          "server": "The check failed. Please try again in a minute."
+        }
+      },
+      "progress": {
+        "title": "Checking {host}",
+        "page": "Loading the page, robots.txt and the sitemap",
+        "checks": "Checking meta tags, headings and structured data",
+        "speed": "Google PageSpeed is measuring mobile speed",
+        "speedNote": "The speed test takes up to a minute. The other results appear first.",
+        "speedTrack": {
+          "pending": "Mobile speed: measuring in Google PageSpeed",
+          "done": "Mobile speed: measured"
+        }
+      },
+      "report": {
+        "title": "Check results",
+        "checkedAt": "Checked {date}",
+        "score": "Overall score",
+        "outOf": "of 100",
+        "bands": {
+          "good": "Good",
+          "average": "Room to improve",
+          "poor": "Many issues"
+        },
+        "bandText": {
+          "good": "The site is in good shape. Fix the remaining notes to keep your rankings.",
+          "average": "The site works, but these issues hold it back in search. Start with the list below.",
+          "poor": "Search engines and visitors see serious problems. Fix them first."
+        },
+        "parts": {
+          "performance": "Speed",
+          "seo": "Google SEO score",
+          "checks": "Our checks"
+        },
+        "partPending": "measuring…",
+        "partMissing": "no data",
+        "summary": "Errors: {fail} · Warnings: {warn} · Passed: {good}",
+        "speedPending": "PageSpeed is still measuring speed. The score will update.",
+        "speedFailed": {
+          "quota": "Google PageSpeed is overloaded right now, so speed was not measured. The score uses the other checks.",
+          "unavailable": "Google PageSpeed could not open the page. The score uses the other checks.",
+          "blocked": "Speed is not measured for this address."
+        },
+        "priority": "Fix these first",
+        "priorityEmpty": "No critical issues found. See the notes in each group below.",
+        "all": "All checks",
+        "problems": "Issues only",
+        "fixLabel": "How to fix",
+        "critical": "Critical",
+        "noProblems": "Everything in this group is fine.",
+        "opportunities": "What slows the page down",
+        "saving": "≈ {value} s",
+        "fieldScope": {
+          "url": "Real Chrome visitor data for this page over 28 days.",
+          "origin": "Real Chrome visitor data for the whole site over 28 days."
+        },
+        "actions": {
+          "copy": "Copy link",
+          "copied": "Link copied",
+          "print": "Save as PDF",
+          "again": "Check another site"
+        },
+        "weights": "Score = 35% speed + 25% Google SEO score + 40% our checks",
+        "groupPassed": "Passed: {good} of {total}",
+        "issuesLabel": "Issues: {n}",
+        "nudge": {
+          "text": "Issues on {host}: {n}. A specialist will review them and suggest a fix plan, free.",
+          "cta": "Get a review"
+        }
+      },
+      "groups": {
+        "availability": "Availability",
+        "indexing": "Indexing",
+        "content": "Content",
+        "social": "Social and markup",
+        "mobile": "Mobile",
+        "speed": "Speed",
+        "analytics": "Analytics"
+      },
+      "status": {
+        "good": "Good",
+        "warn": "Warning",
+        "fail": "Error",
+        "info": "Info",
+        "skipped": "Not checked"
+      },
+      "skipped": "Not enough data: the page returned no HTML or the test did not run.",
+      "checks": {
+        "status": {
+          "name": "Server response code",
+          "good": "The page returns 200.",
+          "bad": "The page returns {code}.",
+          "fix": "Search engines index only pages that return 200. Check the server and CMS settings: the home page must not return an error or a temporary placeholder."
+        },
+        "https": {
+          "name": "HTTPS",
+          "good": "The site uses a secure connection.",
+          "bad": "The site opens without HTTPS.",
+          "fix": "Install a free Let's Encrypt certificate. Without HTTPS, browsers mark the site as not secure and Google ranks it lower."
+        },
+        "http_redirect": {
+          "name": "http to https redirect",
+          "good": "http:// permanently (301) redirects to https://.",
+          "warn": "There is a redirect, but it is temporary (code {code}).",
+          "fail": "http:// does not redirect to https://, so the site has two copies.",
+          "fix": "Set a permanent 301 redirect from every http address to https so search engines merge the copies."
+        },
+        "www_redirect": {
+          "name": "www and non-www",
+          "good": "{host} redirects to the main address {main}.",
+          "warn": "{host} redirects to {main}, but with a temporary redirect.",
+          "fail": "{host} opens separately from {main}: a duplicate site.",
+          "info": "{host} is not set up. No duplicate, but visitors who type it will not reach the site.",
+          "fix": "Pick one main address and 301-redirect the other to it. Use the same address in canonical tags and the sitemap."
+        },
+        "redirect_chain": {
+          "name": "Redirect chain",
+          "good": "Redirects before the page: {hops}.",
+          "bad": "{hops} redirects in a row before the page.",
+          "fix": "Every extra redirect slows loading and wastes crawl budget. Point straight to the final address with one redirect."
+        },
+        "response_time": {
+          "name": "Server response time",
+          "good": "The page loaded in {ms} ms.",
+          "bad": "The page took {ms} ms to load.",
+          "fix": "A slow server delays everything else. Page caching, faster hosting, database query tuning and a CDN help."
+        },
+        "hsts": {
+          "name": "HSTS header",
+          "good": "Browsers always open the site over HTTPS.",
+          "bad": "No Strict-Transport-Security header.",
+          "fix": "Add a Strict-Transport-Security header so browsers never open the site over http, even from old links."
+        },
+        "mixed_content": {
+          "name": "Mixed content",
+          "good": "All images and scripts load over HTTPS.",
+          "bad": "Files loaded over http: {count}.",
+          "fix": "Browsers block http files on an https page, so some images or scripts may not load. Switch the links to https."
+        },
+        "noindex": {
+          "name": "noindex meta tag",
+          "good": "The page is open for indexing.",
+          "bad": "The robots meta tag says noindex: the page will not appear in search.",
+          "fix": "Remove noindex from the robots meta tag. It is often left over from development."
+        },
+        "x_robots": {
+          "name": "noindex header",
+          "good": "The server does not block indexing.",
+          "bad": "The server sends X-Robots-Tag: noindex: the page will not appear in search.",
+          "fix": "Remove noindex from the X-Robots-Tag header in the server or CDN settings."
+        },
+        "robots_txt": {
+          "name": "robots.txt file",
+          "good": "robots.txt found.",
+          "bad": "robots.txt not found.",
+          "fix": "Create robots.txt in the site root: close service sections and add the sitemap address on a Sitemap line."
+        },
+        "robots_block": {
+          "name": "Site blocked in robots.txt",
+          "good": "robots.txt does not block search engines.",
+          "bad": "robots.txt blocks the whole site: Disallow: /",
+          "fix": "Remove Disallow: / for all bots, Googlebot and Yandex. While it is there, new pages will not get into search."
+        },
+        "sitemap": {
+          "name": "sitemap.xml",
+          "good": "Sitemap found with {count} addresses.",
+          "warn": "The sitemap file exists but lists no pages.",
+          "fail": "Sitemap not found.",
+          "fix": "Build a sitemap.xml with every important page, reference it in robots.txt and submit it to Google Search Console and Yandex Webmaster."
+        },
+        "canonical": {
+          "name": "Canonical URL",
+          "good": "canonical points to this page.",
+          "bad": "canonical is missing or points to another address.",
+          "fix": "Add a link rel=\"canonical\" tag with the page's own full address. It protects against duplicates with UTM tags and parameters."
+        },
+        "title": {
+          "name": "Page title",
+          "good": "“{text}”",
+          "bad": "The title tag is empty.",
+          "fix": "The title is the main line of your search snippet. Write a unique title with the main keyword and the company name."
+        },
+        "title_length": {
+          "name": "Title length",
+          "good": "{length} characters, fits in search results.",
+          "bad": "{length} characters. Aim for 15–60.",
+          "fix": "Search engines cut long titles and short ones say too little. Keep it to 15–60 characters with the main keyword first."
+        },
+        "description": {
+          "name": "Meta description",
+          "good": "“{text}”",
+          "bad": "The meta description is empty.",
+          "fix": "Without a description, search engines pick snippet text themselves, often badly. Describe the benefit in 1–2 sentences with a call to action."
+        },
+        "description_length": {
+          "name": "Description length",
+          "good": "{length} characters.",
+          "bad": "{length} characters. Aim for 70–160.",
+          "info": "{length} characters. Google shows roughly the first 160 and cuts the rest.",
+          "fix": "Put what matters in the first 160 characters: the rest is not visible in search results."
+        },
+        "h1": {
+          "name": "H1 heading",
+          "good": "“{text}”",
+          "warn": "The page has {count} H1 headings.",
+          "fail": "The page has no H1 heading.",
+          "fix": "Keep one H1 that answers the visitor's query. Make the other headings H2–H3."
+        },
+        "headings": {
+          "name": "H2–H3 subheadings",
+          "good": "H2: {h2}, H3: {h3}.",
+          "bad": "No H2 subheadings.",
+          "fix": "Split the text into sections with H2 and H3 subheadings so search engines understand the structure and readers find what they need."
+        },
+        "word_count": {
+          "name": "Text length",
+          "good": "About {words} words.",
+          "bad": "About {words} words: too little for search.",
+          "fix": "Pages with almost no text rarely rank. Describe your services, prices and timelines and answer common customer questions."
+        },
+        "img_alt": {
+          "name": "Image alt text",
+          "good": "All {total} images have alt text.",
+          "bad": "Missing alt: {missing} of {total} images.",
+          "info": "No images in the HTML.",
+          "fix": "Describe each image in its alt text: it helps image search and screen reader users. Leave alt=\"\" empty on purely decorative images."
+        },
+        "lang": {
+          "name": "Page language",
+          "good": "Language set: {lang}.",
+          "bad": "The lang attribute is missing.",
+          "fix": "Add lang to the html tag (ru, uz, en) so search engines and screen readers detect the language correctly."
+        },
+        "og": {
+          "name": "Social preview (Open Graph)",
+          "good": "Open Graph tags are filled in.",
+          "bad": "Open Graph tags are missing or incomplete.",
+          "fix": "Add og:title, og:description and og:url so links in Telegram, Facebook and WhatsApp show as a card instead of a bare URL."
+        },
+        "og_image": {
+          "name": "Preview image (og:image)",
+          "good": "A preview image is set.",
+          "bad": "No og:image: links in messengers will have no picture.",
+          "fix": "Make a 1200×630 image with your logo and a short headline and set it in og:image."
+        },
+        "twitter_card": {
+          "name": "X (Twitter) card",
+          "good": "Card type: {card}.",
+          "info": "twitter:card is not set. Not critical for most local businesses.",
+          "fix": "Add twitter:card with summary_large_image if you share links on X."
+        },
+        "json_ld": {
+          "name": "JSON-LD structured data",
+          "good": "Found: {types}.",
+          "warn": "No structured data.",
+          "fail": "Blocks with broken JSON: {broken}.",
+          "fix": "Organization, LocalBusiness, Product or FAQPage markup helps you get rich results. Test it in Google's Rich Results Test."
+        },
+        "hreflang": {
+          "name": "Language versions (hreflang)",
+          "good": "Language versions: {langs}.",
+          "warn": "hreflang is set but does not reference the page itself.",
+          "info": "No hreflang. Only needed if the site has versions in several languages.",
+          "fix": "For a multilingual site, add hreflang for every version, including the page itself, plus x-default."
+        },
+        "favicon": {
+          "name": "Favicon",
+          "good": "Favicon found.",
+          "bad": "No favicon found.",
+          "fix": "Google shows the favicon next to your address in mobile results. Add an icon of at least 48×48 and reference it in the head."
+        },
+        "viewport": {
+          "name": "Viewport",
+          "good": "The page adapts to phone screens.",
+          "warn": "viewport is set with restrictions: {content}.",
+          "fail": "No viewport meta tag: the site will look tiny on phones.",
+          "fix": "Add meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" and do not disable zoom."
+        },
+        "mobile_speed": {
+          "name": "Mobile speed score",
+          "good": "{score} of 100.",
+          "bad": "{score} of 100. Good is 90+.",
+          "fix": "Most visitors browse on phones. Compress images, defer third-party scripts and remove unused code."
+        },
+        "lcp": {
+          "name": "LCP: main content load",
+          "good": "{display}. Good is under 2.5 s.",
+          "bad": "{display}. Good is under 2.5 s.",
+          "fix": "Speed up the first screen: compress the hero image, serve WebP or AVIF with high priority, and remove render-blocking CSS and fonts."
+        },
+        "cls": {
+          "name": "CLS: layout shifts",
+          "good": "{display}. Good is under 0.1.",
+          "bad": "{display}. Good is under 0.1.",
+          "fix": "Set sizes for images, banners and embeds so content does not jump while loading."
+        },
+        "tbt": {
+          "name": "TBT: blocked interface",
+          "good": "{display}. Good is under 200 ms.",
+          "bad": "{display}. Good is under 200 ms.",
+          "fix": "Too much JavaScript. Defer chats, widgets and trackers, and split heavy scripts."
+        },
+        "fcp": {
+          "name": "FCP: first content",
+          "good": "{display}. Good is under 1.8 s.",
+          "bad": "{display}. Good is under 1.8 s.",
+          "fix": "Speed up the server response, inline critical CSS and load fonts with font-display: swap."
+        },
+        "field_data": {
+          "name": "Speed for real visitors",
+          "good": "Chrome rates the site as fast.",
+          "warn": "Chrome rates the speed as average.",
+          "fail": "Chrome rates the site as slow.",
+          "info": "Google does not have enough visitor data for this site yet. That is normal for smaller sites.",
+          "fix": "Google uses this data in ranking. Fix LCP and layout shifts on phones first."
+        },
+        "google_analytics": {
+          "name": "Google Analytics or Tag Manager",
+          "good": "Google tag found.",
+          "bad": "No Google Analytics tag found.",
+          "fix": "Without analytics you cannot see where customers come from or which pages bring leads. Set up GA4 with conversion goals."
+        },
+        "yandex_metrika": {
+          "name": "Yandex Metrica",
+          "good": "Metrica counter found.",
+          "bad": "Yandex Metrica not found.",
+          "fix": "In Uzbekistan and the CIS a large share of search traffic comes from Yandex. Metrica with Session Replay shows where visitors leave."
+        },
+        "meta_pixel": {
+          "name": "Meta Pixel",
+          "good": "Facebook and Instagram pixel found.",
+          "info": "No Meta Pixel. Needed only if you advertise on Instagram or Facebook.",
+          "fix": "The pixel builds retargeting audiences and counts leads from Instagram ads."
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": "Render-blocking CSS and scripts",
+        "render-blocking-resources": "Render-blocking CSS and scripts",
+        "image-delivery-insight": "Images heavier than needed",
+        "uses-optimized-images": "Images heavier than needed",
+        "modern-image-formats": "Images not in WebP or AVIF",
+        "uses-responsive-images": "Images larger than the screen",
+        "offscreen-images": "Off-screen images load right away",
+        "document-latency-insight": "Slow server response",
+        "server-response-time": "Slow server response",
+        "lcp-discovery-insight": "Main image discovered late",
+        "prioritize-lcp-image": "Main image discovered late",
+        "unused-javascript": "Unused JavaScript",
+        "unused-css-rules": "Unused CSS",
+        "legacy-javascript-insight": "Legacy JavaScript for old browsers",
+        "legacy-javascript": "Legacy JavaScript for old browsers",
+        "duplicated-javascript-insight": "Duplicated JavaScript",
+        "font-display-insight": "Fonts delay text rendering",
+        "cache-insight": "Files are not cached by the browser",
+        "uses-long-cache-ttl": "Files are not cached by the browser",
+        "third-parties-insight": "Heavy third-party scripts",
+        "uses-text-compression": "Text files are not compressed",
+        "unminified-javascript": "JavaScript is not minified",
+        "unminified-css": "CSS is not minified",
+        "redirects": "Extra redirects",
+        "forced-reflow-insight": "Forced layout recalculations",
+        "network-dependency-tree-insight": "Long request chain"
+      },
+      "lead": {
+        "title": "We will fix it for you",
+        "text": "An Evolution Systems specialist will review the report, check the rest of the site and send a work plan with a timeline. Free, no obligation.",
+        "name": "Name",
+        "contact": "Phone or Telegram",
+        "contactPlaceholder": "+998 90 123 45 67",
+        "submit": "Get a review",
+        "sending": "Sending…",
+        "sent": "Request sent. We will contact you within one business day.",
+        "error": "Could not send. Message us on Telegram or call.",
+        "privacy": "By clicking the button you agree to the",
+        "privacyLink": "privacy policy"
+      },
+      "groupsInfo": {
+        "eyebrow": "What we check",
+        "title": "39 checks in seven groups",
+        "text": "Each check gets a status: good, warning, error, info or not checked.",
+        "items": {
+          "availability": "Response code, HTTPS, http and www redirects, redirect chains, response time, HSTS and mixed content.",
+          "indexing": "noindex in the meta tag and header, robots.txt, sitemap.xml and the canonical URL.",
+          "content": "Title and description with length, the H1 and subheadings, text length, image alt text and page language.",
+          "social": "Open Graph preview and messenger image, X card, JSON-LD structured data, hreflang and favicon.",
+          "mobile": "The viewport meta tag and the Lighthouse mobile score.",
+          "speed": "LCP, CLS, TBT and FCP from Google PageSpeed, real Chrome visitor data and the main causes of slow loading.",
+          "analytics": "Google Analytics or Tag Manager, Yandex Metrica and Meta Pixel."
+        }
+      },
+      "scoring": {
+        "eyebrow": "Reading the results",
+        "title": "Overall score and statuses",
+        "items": [
+          {
+            "title": "Overall score",
+            "text": "From 0 to 100: 85+ is good, 50–84 is average, under 50 is poor. It combines three parts: 35% Lighthouse speed, 25% Lighthouse SEO and 40% our checks. If PageSpeed does not respond, the score uses the checks only."
+          },
+          {
+            "title": "Check weights",
+            "text": "Critical checks weigh three times more: noindex, a blocked robots.txt, no HTTPS, no title, H1 or viewport, a server error. A warning earns half the points."
+          },
+          {
+            "title": "Statuses",
+            "text": "Good means fine. Warning means it works but could be better. Error hurts search or visitors. Info is for reference and does not affect the score. Not checked means there was not enough data."
+          },
+          {
+            "title": "Speed",
+            "text": "Google PageSpeed measures speed in mobile mode. It already counts in the first part of the score, so LCP, CLS, TBT and FCP are shown but do not lower the score twice."
+          }
+        ]
+      },
+      "compare": {
+        "eyebrow": "Next step",
+        "title": "Express check vs. a specialist review",
+        "express": {
+          "title": "Express check",
+          "points": [
+            "One page, usually the home page",
+            "Automatic, 20–60 seconds",
+            "A ready fix for every issue",
+            "No sign-up"
+          ],
+          "price": "Free",
+          "cta": "Check website"
+        },
+        "expert": {
+          "title": "Review and fixes",
+          "points": [
+            "Every page and section template",
+            "Google and Yandex indexing, duplicates, redirects",
+            "Speed, markup, copy and structure",
+            "We fix it ourselves, on any platform"
+          ],
+          "price": "Review free, work quoted upfront",
+          "cta": "Send a request"
+        }
+      },
+      "services": {
+        "title": "If there are many issues",
+        "support": "Website support",
+        "supportText": "We fix the errors, speed up loading and look after the site every month.",
+        "websites": "Website development",
+        "websitesText": "If rebuilding is simpler, we build a fast site with SEO done right from day one."
+      },
+      "faq": {
+        "title": "Website checker FAQ",
+        "items": [
+          {
+            "q": "Is the website check really free?",
+            "a": "Yes. It is free with no sign-up, within reasonable limits on the number of sites. If you need help after the report, you can request a review, which is also free."
+          },
+          {
+            "q": "Why is only one page checked?",
+            "a": "The express check takes about a minute and looks at one page, usually the home page. To check another page, paste its full address. Duplicates, section templates and site-wide indexing are reviewed by hand."
+          },
+          {
+            "q": "How is this different from other online checkers?",
+            "a": "We do not generate advice with a neural network: every check has reviewed text on why it matters and how to fix it. It also covers what matters in Uzbekistan: Yandex Metrica, Russian and Uzbek versions and mobile traffic."
+          },
+          {
+            "q": "Why is my speed score different from PageSpeed?",
+            "a": "Lighthouse loads the page from scratch every time, and the result depends on the network and server load. A few points of difference between runs is normal. We test the mobile version, which is usually slower than desktop."
+          },
+          {
+            "q": "What if the site blocks bots?",
+            "a": "If the site does not serve the page to our crawler, HTML checks are marked as not checked and the score uses whatever data was collected. Our crawler identifies itself as EsysSeoInspector."
+          },
+          {
+            "q": "Do you store the results?",
+            "a": "Results are kept for 30 minutes so the report link and a repeat check of the same address open instantly. Then they are deleted. We do not store your site's content."
+          },
+          {
+            "q": "How often should I check my site?",
+            "a": "After every major update or migration, and at least once a month. Most issues appear after CMS edits: a stray noindex, a deleted sitemap or heavy images."
+          }
+        ]
+      },
+      "hub": {
+        "text": "A free one-minute website check: indexing, meta tags, structured data, mobile and Google PageSpeed. Shows the issues and what to fix first.",
+        "points": [
+          "39 checks",
+          "PageSpeed",
+          "Fix instructions"
+        ],
+        "open": "Check a website"
       }
     }
   },

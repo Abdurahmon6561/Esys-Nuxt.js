@@ -9,6 +9,16 @@ const track = useTrackEvent();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl || "https://esys.pro";
 
+const audit = findTool("audit");
+const auditPath = computed(() => localePath({ name: audit.route }));
+const auditUpdated = computed(() => formatBlogDate(audit.updatedAt, locale.value));
+const auditPreview = [
+  { id: "noindex", status: "good" },
+  { id: "sitemap", status: "fail" },
+  { id: "og_image", status: "warn" },
+  { id: "viewport", status: "good" },
+];
+
 const alphabet = findTool("alphabet");
 const alphabetPath = computed(() => localePath({ name: alphabet.route }));
 const alphabetUpdated = computed(() =>
@@ -51,6 +61,12 @@ const pageJsonLd = computed(() => {
           {
             "@type": "ListItem",
             position: 1,
+            name: t("tools.audit.title"),
+            url: `${siteUrl}${auditPath.value}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
             name: t("tools.alphabet.title"),
             url: `${siteUrl}${alphabetPath.value}`,
           },
@@ -87,6 +103,42 @@ useHead(() => ({
         :title="$t('tools.hub.title')"
         :subtitle="$t('tools.hub.subtitle')"
       />
+
+      <article class="tool">
+        <div class="tool__body">
+          <h2 class="tool__title">
+            <NuxtLink :to="auditPath" class="tool__link">
+              {{ $t("tools.audit.breadcrumb") }}
+            </NuxtLink>
+          </h2>
+          <p class="tool__text">{{ $t("tools.audit.hub.text") }}</p>
+          <ul class="tool__points">
+            <li v-for="point in $tm('tools.audit.hub.points')" :key="$rt(point)">
+              {{ $rt(point) }}
+            </li>
+          </ul>
+          <div class="tool__footer">
+            <span class="tool__open" aria-hidden="true">
+              {{ $t("tools.audit.hub.open") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </span>
+            <time class="tool__date" :datetime="audit.updatedAt">
+              {{ $t("tools.audit.updated", { date: auditUpdated }) }}
+            </time>
+          </div>
+        </div>
+
+        <ul class="checks" aria-hidden="true">
+          <li v-for="row in auditPreview" :key="row.id" class="checks__row" :class="`checks__row--${row.status}`">
+            <span class="checks__dot" />
+            <span class="checks__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
+            <span class="checks__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
+          </li>
+        </ul>
+      </article>
 
       <article class="tool">
         <div class="tool__body">
@@ -294,6 +346,53 @@ useHead(() => ({
   font-weight: 700;
   line-height: 1;
   color: #ffffff;
+}
+
+/* ── Audit preview: a few report rows ── */
+.checks {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(169, 214, 229, 0.14);
+}
+
+.checks__row {
+  --dot: #5ee0a8;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1.1rem 1.25rem;
+  background: #080a24;
+  font-size: 0.9375rem;
+}
+
+.checks__row--warn { --dot: #f5c26b; }
+.checks__row--fail { --dot: #ff8f8f; }
+
+.checks__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+.checks__name {
+  color: #eef1f7;
+}
+
+.checks__status {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--dot);
+}
+
+.tool + .tool {
+  margin-top: 1.5rem;
 }
 
 /* ── Custom tool CTA ── */

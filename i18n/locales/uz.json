@@ -44,10 +44,22 @@
     "p3b": " - yoki vazifangizni aytib bering: qaysi format sizga eng mos ekanini tavsiya qilamiz.",
     "stats_title": "Qisqaça biz haqimizda",
     "stats": {
-      "s1": { "value": "5", "label": "xizmat yönalişi" },
-      "s2": { "value": "RU · UZ · EN", "label": "uç tilda saytlar" },
-      "s3": { "value": "Laravel · Vue · Nuxt · Inertia", "label": "texnologik stek" },
-      "s4": { "value": "Qöllab-quvvatlaş", "label": "işga tuşirgandan keyin" }
+      "s1": {
+        "value": "5",
+        "label": "xizmat yönalişi"
+      },
+      "s2": {
+        "value": "RU · UZ · EN",
+        "label": "uç tilda saytlar"
+      },
+      "s3": {
+        "value": "Laravel · Vue · Nuxt · Inertia",
+        "label": "texnologik stek"
+      },
+      "s4": {
+        "value": "Qöllab-quvvatlaş",
+        "label": "işga tuşirgandan keyin"
+      }
     },
     "stack_title": "Bizning stek",
     "stack": {
@@ -85,10 +97,22 @@
     },
     "timeline_title": "Loyiha turlari böyiça narx va muddatlar",
     "timeline": {
-      "t1": { "label": "Vizitka sayt yoki landing", "value": "7–14 iş kuni" },
-      "t2": { "label": "Korporativ sayt", "value": "3–6 hafta" },
-      "t3": { "label": "Internet-dökon", "value": "6–10 hafta" },
-      "t4": { "label": "Mobil ilova yoki CRM", "value": "8–16 hafta" }
+      "t1": {
+        "label": "Vizitka sayt yoki landing",
+        "value": "7–14 iş kuni"
+      },
+      "t2": {
+        "label": "Korporativ sayt",
+        "value": "3–6 hafta"
+      },
+      "t3": {
+        "label": "Internet-dökon",
+        "value": "6–10 hafta"
+      },
+      "t4": {
+        "label": "Mobil ilova yoki CRM",
+        "value": "8–16 hafta"
+      }
     },
     "price_note": "Paketlarning boşlanğiç narxlari körsatilgan. Aniq smetani qisqa brifdan keyin bepul hisoblaymiz, yaşirin tölovlarsiz.",
     "pricing_link": "Barça narxlar va paketlar tarkibi",
@@ -97,7 +121,10 @@
   "portfolio": {
     "featured": "Tanlangan keyslar",
     "featuredSubtitle": "Eng faxrlanadigan loyihalarimiz",
-    "filter": {"label": "Soha", "all": "Barça sohalar"},
+    "filter": {
+      "label": "Soha",
+      "all": "Barça sohalar"
+    },
     "filtered": "Keyslar: {industry}",
     "filteredDescription": "Evolution Systems keyslari «{industry}» sohasida: Toşkentdagi biznes uçun saytlar va veb-tizimlar.",
     "openCase": "Loyihani oçiş",
@@ -144,6 +171,7 @@
       "mobileApplications": "Mobil ilovalar"
     },
     "toolLinks": {
+      "audit": "Saytni tekşiriş",
       "alphabet": "Yangi alifbo konvertori",
       "all": "Barça vositalar"
     },
@@ -433,7 +461,7 @@
     "hub": {
       "seo": {
         "title": "Bepul onlayn vositalar",
-        "description": "Evolution Systems bepul vositalari: oʻzbek kirill va lotin matnini yangi alifboga oʻgiruvchi konvertor va boshqa servislar."
+        "description": "Evolution Systems bepul vositalari: bir daqiqada saytni tekshirish va SEO tahlil, oʻzbek matnini yangi alifboga oʻgiruvchi konvertor va boshqa servislar."
       },
       "eyebrow": "Vositalar",
       "title": "Bepul vositalar",
@@ -546,6 +574,520 @@
           "question": "Saytdagi matnlar bilan nima qiliş kerak?",
           "answer": "Körinadigan matn bilan birga metamaʼlumot, qidiruv, luğatlar va kontent jarayonlarini ham yangilaş kerak. Qidiruv trafikini saqlaş uçun URL manzillarini faqat puxta yönaltiriş rejasi bilan özgartiring."
         }
+      }
+    },
+    "audit": {
+      "seo": {
+        "title": "Saytni onlayn tekshirish bepul — bir daqiqada SEO tahlil",
+        "description": "Saytni bepul onlayn tekshirish: SEO, indeksatsiya, PageSpeed tezligi va mobil versiya boʻyicha 39 ta tekshiruv. Xatolar va nimani birinchi tuzatish kerakligi. Roʻyxatdan oʻtmasdan."
+      },
+      "eyebrow": "Bepul · röyxatdan ötmasdan",
+      "title": "Saytni onlayn tekşiriş: bir daqiqada SEO tahlil",
+      "intro": "Sayt manzilini kiriting: indeksatsiya, robots.txt va sayt xaritasi, meta teglar, mikrorazmetka, mobil versiya va Google PageSpeed tezligini tekşiramiz. Hisobotda xatolar muhimligi böyiça saralanadi va har birini qanday tuzatiş tuşuntiriladi.",
+      "trust": [
+        "7 guruhda 39 ta tekşiruv",
+        "Natija 20–60 soniyada",
+        "Sunʼiy intellekt taxminlarisiz maslahatlar"
+      ],
+      "updated": "Yangilangan: {date}",
+      "breadcrumb": "Saytni tekşiriş",
+      "form": {
+        "label": "Sayt manzili",
+        "placeholder": "example.uz",
+        "submit": "Saytni tekşiriş",
+        "running": "Tekşirilmoqda…",
+        "hint": "example.uz, www bilan manzil yoki sahifaga töliq havola mos keladi. Bitta sahifa tekşiriladi, odatda boş sahifa.",
+        "errors": {
+          "invalid": "Bu sayt manziliga öxşamaydi. Misol: example.uz",
+          "blocked": "Bu manzilni tekşirib bölmaydi: domen topilmadi yoki içki tarmoqqa olib boradi.",
+          "unreachable": "Sayt javob bermadi. Manzilni tekşiring yoki keyinroq urinib köring: server işlamayotgan yoki botlardan yopilgan bölişi mumkin.",
+          "rate": "Ketma-ket juda köp tekşiruv. Bir daqiqa kutib, qayta urinib köring.",
+          "server": "Tekşiruvni bajarib bölmadi. Bir daqiqadan keyin qayta urinib köring."
+        }
+      },
+      "progress": {
+        "title": "{host} tekşirilmoqda",
+        "page": "Sahifa, robots.txt va sayt xaritasini yuklayapmiz",
+        "checks": "Meta teglar, sarlavhalar va razmetkani tekşiryapmiz",
+        "speed": "Google PageSpeed telefondagi tezlikni ölçayapti",
+        "speedNote": "Tezlikni ölçaş bir daqiqagaça davom etadi. Qolgan natijalar oldinroq çiqadi.",
+        "speedTrack": {
+          "pending": "Telefondagi tezlik: Google PageSpeed orqali ölçayapmiz",
+          "done": "Telefondagi tezlik: ölçov tayyor"
+        }
+      },
+      "report": {
+        "title": "Tekşiruv natijasi",
+        "checkedAt": "Tekşirildi: {date}",
+        "score": "Umumiy ball",
+        "outOf": "100 dan",
+        "bands": {
+          "good": "Yaxşi",
+          "average": "Yaxşilaş mumkin",
+          "poor": "Xatolar köp"
+        },
+        "bandText": {
+          "good": "Sayt yaxşi holatda. Pozitsiyalarni yöqotmaslik uçun qolgan izohlarni tuzating.",
+          "average": "Sayt işlayapti, lekin xatolar uning qidiruvda kötarilişiga xalaqit beradi. Quyidagi röyxatdan boşlang.",
+          "poor": "Qidiruv tizimlari va taşrif buyuruvçilar jiddiy muammolarni köradi. Ularni birinçi navbatda tuzatiş kerak."
+        },
+        "parts": {
+          "performance": "Tezlik",
+          "seo": "Google SEO bahosi",
+          "checks": "Bizning tekşiruvlar"
+        },
+        "partPending": "ölçanmoqda…",
+        "partMissing": "maʼlumot yöq",
+        "summary": "Xatolar: {fail} · Diqqat: {warn} · Joyida: {good}",
+        "speedPending": "PageSpeed hali tezlikni ölçayapti — ball yangilanadi.",
+        "speedFailed": {
+          "quota": "Google PageSpeed hozir band, şuning uçun tezlik ölçanmadi. Ball qolgan tekşiruvlar böyiça hisoblandi.",
+          "unavailable": "Google PageSpeed sahifani oça olmadi. Ball qolgan tekşiruvlar böyiça hisoblandi.",
+          "blocked": "Bu manzil uçun tezlik ölçanmaydi."
+        },
+        "priority": "Birinçi navbatda nimani tuzatiş kerak",
+        "priorityEmpty": "Jiddiy xatolar topilmadi — quyidagi guruhlardagi izohlarni körib çiqing.",
+        "all": "Barça tekşiruvlar",
+        "problems": "Faqat muammolar",
+        "fixLabel": "Qanday tuzatiş",
+        "critical": "Muhim",
+        "noProblems": "Bu guruhda hammasi joyida.",
+        "opportunities": "Sahifani nima sekinlaştiryapti",
+        "saving": "≈ {value} s",
+        "fieldScope": {
+          "url": "Şu sahifa uçun Chrome real foydalanuvçilarining 28 kunlik maʼlumotlari.",
+          "origin": "Butun sayt uçun Chrome real foydalanuvçilarining 28 kunlik maʼlumotlari."
+        },
+        "actions": {
+          "copy": "Havolani nusxalaş",
+          "copied": "Havola nusxalandi",
+          "print": "PDF saqlaş",
+          "again": "Boşqa saytni tekşiriş"
+        },
+        "weights": "Ball = 35% tezlik + 25% Google SEO bahosi + 40% bizning tekşiruvlar",
+        "groupPassed": "Joyida: {total} tadan {good} ta",
+        "issuesLabel": "Muammolar: {n}",
+        "nudge": {
+          "text": "{host} saytida muammolar: {n}. Mutaxassis ularni tahlil qilib, tuzatiş rejasini taklif qiladi — bepul.",
+          "cta": "Tahlil oliş"
+        }
+      },
+      "groups": {
+        "availability": "Mavjudlik",
+        "indexing": "Indeksatsiya",
+        "content": "Kontent",
+        "social": "Ijtimoiy tarmoqlar va razmetka",
+        "mobile": "Mobil versiya",
+        "speed": "Tezlik",
+        "analytics": "Analitika"
+      },
+      "status": {
+        "good": "Yaxşi",
+        "warn": "Diqqat",
+        "fail": "Xato",
+        "info": "Maʼlumot",
+        "skipped": "Tekşirilmadi"
+      },
+      "skipped": "Maʼlumot yetmadi: sahifa HTML qaytarmadi yoki ölçov bajarilmadi.",
+      "checks": {
+        "status": {
+          "name": "Server javob kodi",
+          "good": "Sahifa 200 kodi bilan javob beradi.",
+          "bad": "Sahifa {code} kodi bilan javob beradi.",
+          "fix": "Qidiruv tizimlari faqat 200 javob beradigan sahifalarni indeksatsiya qiladi. Server va CMS sozlamalarini tekşiring: boş sahifa xato yoki vaqtinçalik zagluşka qaytarmasligi kerak."
+        },
+        "https": {
+          "name": "HTTPS",
+          "good": "Sayt himoyalangan protokolda işlaydi.",
+          "bad": "Sayt HTTPS siz oçiladi.",
+          "fix": "Bepul Let's Encrypt SSL sertifikatini ulang. HTTPS bölmasa, brauzerlar saytni xavfsiz emas deb belgilaydi, Google esa uni qidiruvda pastga tuşiradi."
+        },
+        "http_redirect": {
+          "name": "http dan https ga yönaltiriş",
+          "good": "http:// doimiy (301) ravişda https:// ga yönaltiradi.",
+          "warn": "Yönaltiriş bor, lekin vaqtinçalik ({code} kodi).",
+          "fail": "http:// https:// ga yönaltirmaydi — saytning ikki nusxasi bor.",
+          "fix": "Serverda barça http manzillardan https ga doimiy 301 yönaltirişni sozlang, şunda qidiruv tizimlari nusxalarni birlaştiradi."
+        },
+        "www_redirect": {
+          "name": "www bilan va www siz manzil",
+          "good": "{host} asosiy manzil {main} ga yönaltiradi.",
+          "warn": "{host} {main} ga yönaltiradi, lekin vaqtinçalik.",
+          "fail": "{host} {main} dan alohida oçiladi — bu saytning dubli.",
+          "info": "{host} sozlanmagan — dubl yöq, lekin bu manzilni yozgan taşrif buyuruvçilar saytga tuşmaydi.",
+          "fix": "Bitta asosiy manzilni tanlang va ikkinçisidan 301 yönaltirişni sozlang. Şu manzilni canonical va sayt xaritasida ham körsating."
+        },
+        "redirect_chain": {
+          "name": "Yönaltirişlar zanjiri",
+          "good": "Sahifagaça yönaltirişlar: {hops}.",
+          "bad": "Sahifagaça ketma-ket {hops} ta yönaltiriş.",
+          "fix": "Har bir ortiqça yönaltiriş yuklanişni sekinlaştiradi. Bitta yönaltiriş bilan darhol yakuniy manzilga olib boring."
+        },
+        "response_time": {
+          "name": "Server javob vaqti",
+          "good": "Sahifa {ms} ms da yuklandi.",
+          "bad": "Sahifa {ms} ms yuklandi.",
+          "fix": "Sekin server qolgan hamma narsani sekinlaştiradi. Sahifalarni keşlaş, tezroq xosting, bazaga sörovlarni optimallaştiriş va CDN yordam beradi."
+        },
+        "hsts": {
+          "name": "HSTS sarlavhasi",
+          "good": "Brauzer saytni har doim HTTPS orqali oçadi.",
+          "bad": "Strict-Transport-Security sarlavhasi yöq.",
+          "fix": "Brauzer saytni eski havolalar orqali ham http da oçmasligi uçun Strict-Transport-Security sarlavhasini qöşing."
+        },
+        "mixed_content": {
+          "name": "Aralaş kontent",
+          "good": "Barça rasm va skriptlar HTTPS orqali yuklanadi.",
+          "bad": "http orqali yuklanadigan fayllar: {count}.",
+          "fix": "Brauzerlar https sahifadagi http fayllarni bloklaydi: ayrim rasm yoki skriptlar yuklanmasligi mumkin. Havolalarni https ga almaştiring."
+        },
+        "noindex": {
+          "name": "Meta tegda indeksatsiya taqiqi",
+          "good": "Sahifa indeksatsiya uçun oçiq.",
+          "bad": "robots meta tegida noindex turibdi — sahifa qidiruvga çiqmaydi.",
+          "fix": "robots meta tegidan noindex ni olib taşlang. U köpinça işlab çiqişdan keyin qolib ketadi."
+        },
+        "x_robots": {
+          "name": "Sarlavhada indeksatsiya taqiqi",
+          "good": "Server indeksatsiyani taqiqlamaydi.",
+          "bad": "Server X-Robots-Tag: noindex qaytaradi — sahifa qidiruvga çiqmaydi.",
+          "fix": "Server yoki CDN sozlamalarida X-Robots-Tag sarlavhasidan noindex ni olib taşlang."
+        },
+        "robots_txt": {
+          "name": "robots.txt fayli",
+          "good": "robots.txt topildi.",
+          "bad": "robots.txt topilmadi.",
+          "fix": "Sayt ildizida robots.txt yarating: xizmat bölimlarini yoping va Sitemap qatorida sayt xaritasi manzilini körsating."
+        },
+        "robots_block": {
+          "name": "robots.txt da sayt taqiqi",
+          "good": "robots.txt saytni qidiruv tizimlaridan yopmaydi.",
+          "bad": "robots.txt butun saytni yopadi: Disallow: /",
+          "fix": "Barça botlar, Googlebot va Yandex uçun Disallow: / qoidasini öçiring. U turganda yangi sahifalar qidiruvga çiqmaydi."
+        },
+        "sitemap": {
+          "name": "Sayt xaritasi sitemap.xml",
+          "good": "Sayt xaritasi topildi, manzillar: {count}.",
+          "warn": "Sayt xaritasi fayli bor, lekin unda sahifa manzillari yöq.",
+          "fail": "Sayt xaritasi topilmadi.",
+          "fix": "Barça muhim sahifalar bilan sitemap.xml yarating, uni robots.txt da körsating va Google Search Console hamda Yandex Vebmasterga qöşing."
+        },
+        "canonical": {
+          "name": "Kanonik manzil",
+          "good": "canonical şu sahifaga işora qiladi.",
+          "bad": "canonical körsatilmagan yoki boşqa manzilga olib boradi.",
+          "fix": "Sahifaning öz töliq manzili bilan link rel=\"canonical\" tegini qöşing. U UTM belgilari va parametrlar bilan dubllardan himoya qiladi."
+        },
+        "title": {
+          "name": "Sahifa sarlavhasi (title)",
+          "good": "«{text}»",
+          "bad": "title tegi töldirilmagan.",
+          "fix": "Title — qidiruvdagi snippetning asosiy matni. Asosiy sörov va kompaniya nomi bilan noyob sarlavha yozing."
+        },
+        "title_length": {
+          "name": "title uzunligi",
+          "good": "{length} belgi — qidiruvda siğadi.",
+          "bad": "{length} belgi. Optimal 15–60.",
+          "fix": "Uzun title qidiruvda qirqiladi, qisqasi mavzuni oçmaydi. 15–60 belgi, asosiy sörov boşida bölsin."
+        },
+        "description": {
+          "name": "Meta tavsif (description)",
+          "good": "«{text}»",
+          "bad": "Meta tavsif töldirilmagan.",
+          "fix": "description bölmasa, qidiruv tizimi snippet matnini özi tanlaydi, köpinça muvaffaqiyatsiz. Foydani 1–2 gapda yozing va harakatga çaqiruv qöşing."
+        },
+        "description_length": {
+          "name": "description uzunligi",
+          "good": "{length} belgi.",
+          "bad": "{length} belgi. Optimal 70–160.",
+          "info": "{length} belgi — Google taxminan birinçi 160 tasini körsatadi, qolganini qirqadi.",
+          "fix": "Eng muhimini birinçi 160 belgiga joylang: undan keyingi matn qidiruvda körinmaydi."
+        },
+        "h1": {
+          "name": "H1 sarlavhasi",
+          "good": "«{text}»",
+          "warn": "Sahifada {count} ta H1 sarlavhasi bor.",
+          "fail": "Sahifada H1 sarlavhasi yöq.",
+          "fix": "Taşrif buyuruvçi söroviga javob beradigan bitta H1 qoldiring. Qolgan sarlavhalarni H2–H3 qiling."
+        },
+        "headings": {
+          "name": "H2–H3 kiçik sarlavhalari",
+          "good": "H2: {h2}, H3: {h3}.",
+          "bad": "H2 kiçik sarlavhalari yöq.",
+          "fix": "Matnni H2 va H3 kiçik sarlavhali bölimlarga ajrating: qidiruv tizimi tuzilmani yaxşiroq tuşunadi, öquvçi kerakli joyni tez topadi."
+        },
+        "word_count": {
+          "name": "Matn hajmi",
+          "good": "Taxminan {words} söz.",
+          "bad": "Taxminan {words} söz — qidiruv uçun kam.",
+          "fix": "Deyarli matnsiz sahifalar kamdan-kam topga çiqadi. Xizmatlar, narxlar, muddatlar haqida yozing va mijozlarning köp beriladigan savollariga javob bering."
+        },
+        "img_alt": {
+          "name": "Rasm tavsiflari (alt)",
+          "good": "Barça {total} ta rasmda alt bor.",
+          "bad": "alt siz: {total} tadan {missing} ta rasm.",
+          "info": "HTML da rasmlar yöq.",
+          "fix": "alt da rasmda nima borligini yozing: bu rasmlar böyiça qidiruv va közi ojizlar uçun qulaylik. Bezak rasmlariga böş alt=\"\" qoldiring."
+        },
+        "lang": {
+          "name": "Sahifa tili",
+          "good": "Til körsatilgan: {lang}.",
+          "bad": "lang atributi körsatilmagan.",
+          "fix": "html tegiga lang qöşing (uz, ru, en). Qidiruv tizimlari va ekran öquvçilari tilni xatosiz aniqlaydi."
+        },
+        "og": {
+          "name": "Ijtimoiy tarmoqlar uçun prevyu (Open Graph)",
+          "good": "Open Graph teglari töldirilgan.",
+          "bad": "Open Graph teglari yöq yoki kam.",
+          "fix": "Telegram, Facebook va WhatsApp dagi havola oddiy manzil emas, karta körinişida çiqişi uçun og:title, og:description va og:url qöşing."
+        },
+        "og_image": {
+          "name": "Prevyu rasmi (og:image)",
+          "good": "Prevyu uçun rasm körsatilgan.",
+          "bad": "og:image yöq — messenjerlarda havola rasmsiz çiqadi.",
+          "fix": "Logotip va qisqa sarlavhali 1200×630 rasm tayyorlang va uni og:image da körsating."
+        },
+        "twitter_card": {
+          "name": "X (Twitter) kartasi",
+          "good": "Karta turi: {card}.",
+          "info": "twitter:card körsatilmagan. Özbekiston uçun bu muhim emas.",
+          "fix": "Agar X da havola ulaşsangiz, summary_large_image qiymati bilan twitter:card qöşing."
+        },
+        "json_ld": {
+          "name": "JSON-LD mikrorazmetkasi",
+          "good": "Topilgan razmetka: {types}.",
+          "warn": "Mikrorazmetka yöq.",
+          "fail": "JSON xatosi bor razmetka bloklari: {broken}.",
+          "fix": "Organization, LocalBusiness, Product yoki FAQPage razmetkasi kengaytirilgan snippet olişga yordam beradi. Uni Google Rich Results Test da tekşiring."
+        },
+        "hreflang": {
+          "name": "Til versiyalari (hreflang)",
+          "good": "Til versiyalari: {langs}.",
+          "warn": "hreflang bor, lekin sahifaning öziga havola yöq.",
+          "info": "hreflang körsatilmagan. Faqat saytning turli tillardagi versiyalari bölsa kerak.",
+          "fix": "Özbek va rus tilidagi sayt uçun har bir versiyaga, jumladan sahifaning öziga hreflang va x-default körsating."
+        },
+        "favicon": {
+          "name": "Sayt belgisi (favicon)",
+          "good": "Belgi topildi.",
+          "bad": "Sayt belgisi topilmadi.",
+          "fix": "Google mobil qidiruvda manzil yonida favicon körsatadi. 48×48 yoki kattaroq belgi qöşing va uni head da körsating."
+        },
+        "viewport": {
+          "name": "viewport sozlamasi",
+          "good": "Sahifa telefon ekraniga moslaştirilgan.",
+          "warn": "viewport çeklovlar bilan körsatilgan: {content}.",
+          "fail": "viewport meta tegi yöq — telefonda sayt mayda körinadi.",
+          "fix": "meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" qöşing va kattalaştirişni taqiqlamang."
+        },
+        "mobile_speed": {
+          "name": "Telefondagi tezlik bahosi",
+          "good": "100 dan {score}.",
+          "bad": "100 dan {score}. Yaxşi — 90 dan.",
+          "fix": "Özbekistonda taşrif buyuruvçilarning köpçiligi telefondan kiradi. Rasmlarni siqing, taşqi skriptlarni keçiktiring va işlatilmaydigan kodni olib taşlang."
+        },
+        "lcp": {
+          "name": "LCP — asosiy blok yuklanişi",
+          "good": "{display}. Yaxşi — 2,5 s gaça.",
+          "bad": "{display}. Yaxşi — 2,5 s gaça.",
+          "fix": "Birinçi ekranni tezlaştiring: birinçi rasmni siqing, WebP yoki AVIF ga ötkazing va ustuvorlik bilan yuklang, bloklovçi uslub va şriftlarni olib taşlang."
+        },
+        "cls": {
+          "name": "CLS — maket siljişlari",
+          "good": "{display}. Yaxşi — 0,1 gaça.",
+          "bad": "{display}. Yaxşi — 0,1 gaça.",
+          "fix": "Kontent yuklanayotganda sakramasligi uçun rasmlar, bannerlar va joylaştiriladigan bloklarga ölçam bering."
+        },
+        "tbt": {
+          "name": "TBT — interfeys bloklanişi",
+          "good": "{display}. Yaxşi — 200 ms gaça.",
+          "bad": "{display}. Yaxşi — 200 ms gaça.",
+          "fix": "JavaScript juda köp. Çatlar, vidjetlar va hisoblagiçlarni keçiktiring, oğir skriptlarni qismlarga böling."
+        },
+        "fcp": {
+          "name": "FCP — birinçi kontent",
+          "good": "{display}. Yaxşi — 1,8 s gaça.",
+          "bad": "{display}. Yaxşi — 1,8 s gaça.",
+          "fix": "Server javobini tezlaştiring, muhim uslublarni sahifaga joylaştiring va şriftlarni font-display: swap bilan ulang."
+        },
+        "field_data": {
+          "name": "Real foydalanuvçilardagi tezlik",
+          "good": "Chrome saytni tez deb baholaydi.",
+          "warn": "Chrome tezlikni örtaça deb baholaydi.",
+          "fail": "Chrome saytni sekin deb baholaydi.",
+          "info": "Googleda bu sayt foydalanuvçilari haqida hali maʼlumot kam — kiçik saytlar uçun bu normal.",
+          "fix": "Google bu maʼlumotlarni reytingda hisobga oladi. Avval telefonlardagi LCP va maket siljişlarini tuzating."
+        },
+        "google_analytics": {
+          "name": "Google Analytics yoki Tag Manager",
+          "good": "Google kodi topildi.",
+          "bad": "Google Analytics kodi topilmadi.",
+          "fix": "Analitikasiz mijozlar qayerdan kelişi va qaysi sahifalar buyurtma keltirişi nomaʼlum. GA4 ni ulang va maqsadlarni sozlang."
+        },
+        "yandex_metrika": {
+          "name": "Yandex Metrika",
+          "good": "Metrika hisoblagiçi topildi.",
+          "bad": "Yandex Metrika topilmadi.",
+          "fix": "Özbekistonda trafikning sezilarli qismi Yandexdan keladi. Vebvizorli Metrika foydalanuvçilar sahifani qayerda taşlab ketişini körsatadi."
+        },
+        "meta_pixel": {
+          "name": "Meta pikseli",
+          "good": "Facebook va Instagram pikseli topildi.",
+          "info": "Meta pikseli topilmadi. Instagram yoki Facebookda reklama qilsangiz kerak böladi.",
+          "fix": "Piksel retargeting uçun auditoriya yiğadi va Instagram reklamasidan kelgan buyurtmalarni hisoblaydi."
+        }
+      },
+      "opportunities": {
+        "render-blocking-insight": "Yuklanişni bloklovçi CSS va skriptlar",
+        "render-blocking-resources": "Yuklanişni bloklovçi CSS va skriptlar",
+        "image-delivery-insight": "Rasmlar keragidan oğir",
+        "uses-optimized-images": "Rasmlar keragidan oğir",
+        "modern-image-formats": "Rasmlar WebP yoki AVIF da emas",
+        "uses-responsive-images": "Rasmlar ekrandan katta",
+        "offscreen-images": "Ekrandan taşqaridagi rasmlar darhol yuklanadi",
+        "document-latency-insight": "Sekin server javobi",
+        "server-response-time": "Sekin server javobi",
+        "lcp-discovery-insight": "Asosiy rasm keç topiladi",
+        "prioritize-lcp-image": "Asosiy rasm keç topiladi",
+        "unused-javascript": "Işlatilmaydigan JavaScript",
+        "unused-css-rules": "Işlatilmaydigan CSS",
+        "legacy-javascript-insight": "Eski brauzerlar uçun eskirgan JavaScript",
+        "legacy-javascript": "Eski brauzerlar uçun eskirgan JavaScript",
+        "duplicated-javascript-insight": "Takrorlanuvçi JavaScript",
+        "font-display-insight": "Şriftlar matn körsatilişini keçiktiradi",
+        "cache-insight": "Fayllar brauzerda keşlanmaydi",
+        "uses-long-cache-ttl": "Fayllar brauzerda keşlanmaydi",
+        "third-parties-insight": "Oğir taşqi skriptlar",
+        "uses-text-compression": "Matnli fayllar siqilmagan",
+        "unminified-javascript": "JavaScript minifikatsiya qilinmagan",
+        "unminified-css": "CSS minifikatsiya qilinmagan",
+        "redirects": "Ortiqça yönaltirişlar",
+        "forced-reflow-insight": "Majburiy maket qayta hisoblaşlari",
+        "network-dependency-tree-insight": "Uzun sörovlar zanjiri"
+      },
+      "lead": {
+        "title": "Xatolarni siz uçun tuzatamiz",
+        "text": "Evolution Systems mutaxassisi hisobotni tahlil qiladi, saytning qolgan sahifalarini tekşiradi va muddatlari bilan iş rejasini yuboradi. Bepul va majburiyatsiz.",
+        "name": "Ism",
+        "contact": "Telefon yoki Telegram",
+        "contactPlaceholder": "+998 90 123 45 67",
+        "submit": "Tahlil oliş",
+        "sending": "Yuborilmoqda…",
+        "sent": "Ariza yuborildi. Iş kuni davomida siz bilan boğlanamiz.",
+        "error": "Yuborib bölmadi. Bizga Telegramda yozing yoki qönğiroq qiling.",
+        "privacy": "Tugmani bosiş orqali siz rozilik bildirasiz:",
+        "privacyLink": "maxfiylik siyosati"
+      },
+      "groupsInfo": {
+        "eyebrow": "Nimani tekşiramiz",
+        "title": "Yetti guruhda 39 ta tekşiruv",
+        "text": "Har bir tekşiruv holat oladi: yaxşi, diqqat, xato, maʼlumot yoki tekşirilmadi.",
+        "items": {
+          "availability": "Javob kodi, HTTPS, http dan va www bilan/siz manzillar orasida yönaltirişlar, yönaltiriş zanjirlari, javob vaqti, HSTS va aralaş kontent.",
+          "indexing": "Meta teg va sarlavhadagi noindex taqiqi, robots.txt, sitemap.xml sayt xaritasi va kanonik manzil.",
+          "content": "Uzunligi bilan title va description, H1 sarlavhasi va kiçik sarlavhalar, matn hajmi, rasm tavsiflari va sahifa tili.",
+          "social": "Open Graph prevyusi va messenjerlar uçun rasm, X kartasi, JSON-LD mikrorazmetkasi, hreflang va sayt belgisi.",
+          "mobile": "viewport meta tegi va telefonda Lighthouse bahosi.",
+          "speed": "Google PageSpeed dan LCP, CLS, TBT va FCP, Chrome real foydalanuvçilari maʼlumotlari va sekin yuklanişning asosiy sabablari.",
+          "analytics": "Google Analytics yoki Tag Manager, Yandex Metrika va Meta pikseli."
+        }
+      },
+      "scoring": {
+        "eyebrow": "Natijani qanday öqiş",
+        "title": "Umumiy ball va holatlar",
+        "items": [
+          {
+            "title": "Umumiy ball",
+            "text": "0 dan 100 gaça: 85 va undan yuqori — yaxşi, 50–84 — örtaça, 50 dan past — yomon. Uç qismdan iborat: 35% — Lighthouse tezligi, 25% — Lighthouse SEO bahosi, 40% — bizning tekşiruvlar. PageSpeed javob bermasa, ball faqat tekşiruvlar böyiça hisoblanadi."
+          },
+          {
+            "title": "Tekşiruvlar vazni",
+            "text": "Muhim tekşiruvlar uç baravar oğirroq: indeksatsiya taqiqi, yopiq robots.txt, HTTPS yöqligi, title, H1 yoki viewport yöqligi, server xatosi. «Diqqat» holati ballarning yarmini beradi."
+          },
+          {
+            "title": "Holatlar",
+            "text": "Yaxşi — hammasi joyida. Diqqat — işlaydi, lekin yaxşiroq bölişi mumkin. Xato — qidiruv yoki foydalanuvçilarga xalaqit beradi. Maʼlumot — maʼlumotnoma, ballga taʼsir qilmaydi. Tekşirilmadi — maʼlumot yetmadi."
+          },
+          {
+            "title": "Tezlik",
+            "text": "Tezlikni Google PageSpeed telefon rejimida ölçaydi. U ballning birinçi qismida hisobga olingan, şuning uçun LCP, CLS, TBT va FCP hisobotda körsatiladi, lekin ballni ikkinçi marta pasaytirmaydi."
+          }
+        ]
+      },
+      "compare": {
+        "eyebrow": "Keyingi qadam",
+        "title": "Ekspress tekşiruv va mutaxassis işi",
+        "express": {
+          "title": "Ekspress tekşiruv",
+          "points": [
+            "Bitta sahifa, odatda boş sahifa",
+            "Avtomatik, 20–60 soniyada",
+            "Har bir xato uçun tayyor maslahat",
+            "Röyxatdan ötmasdan"
+          ],
+          "price": "Bepul",
+          "cta": "Saytni tekşiriş"
+        },
+        "expert": {
+          "title": "Tahlil va tuzatiş",
+          "points": [
+            "Saytning barça sahifalari va bölim şablonlari",
+            "Google va Yandexda indeksatsiya, dubllar, yönaltirişlar",
+            "Tezlik, razmetka, matnlar va tuzilma",
+            "Özimiz tuzatamiz — istalgan platformada"
+          ],
+          "price": "Tahlil bepul, işlar — baholaş böyiça",
+          "cta": "Ariza qoldiriş"
+        }
+      },
+      "services": {
+        "title": "Agar xatolar köp bölsa",
+        "support": "Saytlarni texnik qöllab-quvvatlaş",
+        "supportText": "Xatolarni tuzatamiz, yuklanişni tezlaştiramiz va har oy saytni kuzatib boramiz.",
+        "websites": "Sayt yaratiş",
+        "websitesText": "Agar saytni qaytadan qiliş osonroq bölsa — birinçi kundanoq töğri SEO bilan tez sayt yaratamiz."
+      },
+      "faq": {
+        "title": "Saytni tekşiriş haqida savollar",
+        "items": [
+          {
+            "q": "Saytni tekşiriş haqiqatan ham bepulmi?",
+            "a": "Ha. Tekşiruv bepul, röyxatdan ötmasdan va oqilona çegarada saytlar soni çeklanmagan. Hisobotdan keyin yordam kerak bölsa, tahlilga ariza qoldirişingiz mumkin — u ham bepul."
+          },
+          {
+            "q": "Nega faqat bitta sahifa tekşiriladi?",
+            "a": "Ekspress tekşiruv bir daqiqada bitta sahifani, odatda boş sahifani köradi. Boşqa sahifani tekşiriş uçun uning töliq manzilini kiriting. Dubllar, bölim şablonlari va butun sayt indeksatsiyasini qölda tahlil qilamiz."
+          },
+          {
+            "q": "Bu tekşiruv boşqa onlayn servislardan nimasi bilan farq qiladi?",
+            "a": "Biz maslahatlarni neyrotarmoq bilan yaratmaymiz: har bir tekşiruv uçun nega muhimligi va qanday tuzatiş haqida tekşirilgan matn yozilgan. Özbekiston xususiyatlari hisobga olingan — Yandex Metrika, saytning özbek va rus tilidagi versiyalari, mobil trafik."
+          },
+          {
+            "q": "Nega tezlik bahosi mening PageSpeed ölçovimdan farq qiladi?",
+            "a": "Lighthouse har safar sahifani qaytadan yuklaydi va natija tarmoq hamda server yuklamasiga boğliq. Ölçovlar orasida bir neça ball farq normal. Biz mobil versiyani ölçaymiz — u odatda kompyuter versiyasidan sekinroq."
+          },
+          {
+            "q": "Sayt botlardan yopilgan bölsa nima böladi?",
+            "a": "Agar sayt sahifani robotimizga bermasa, HTML tekşiruvlari tekşirilmagan deb belgilanadi, ball esa yiğilgan maʼlumotlar böyiça hisoblanadi. Robotimiz EsysSeoInspector nomi bilan taniştiriladi."
+          },
+          {
+            "q": "Natijalarni saqlaysizmi?",
+            "a": "Natija 30 daqiqa saqlanadi, şunda hisobot havolasi va şu manzilni qayta tekşiriş darhol oçiladi. Keyin u öçiriladi. Saytingiz kontentini saqlamaymiz."
+          },
+          {
+            "q": "Saytni qançalik tez-tez tekşiriş kerak?",
+            "a": "Har bir yirik yangilaniş yoki köçişdan keyin va kamida oyiga bir marta. Xatolar köpinça CMS dagi tahrirlardan keyin paydo böladi: tasodifiy noindex, öçirilgan sayt xaritasi yoki oğir rasmlar."
+          }
+        ]
+      },
+      "hub": {
+        "text": "Bir daqiqada saytni bepul tekşiriş: indeksatsiya, meta teglar, razmetka, mobil versiya va Google PageSpeed tezligi. Xatolarni va nimani birinçi tuzatiş kerakligini körsatadi.",
+        "points": [
+          "39 ta tekşiruv",
+          "PageSpeed",
+          "Tuzatiş böyiça maslahatlar"
+        ],
+        "open": "Saytni tekşiriş"
       }
     }
   },

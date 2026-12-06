@@ -1,6 +1,14 @@
 // Proxies client requests to the backend API, attaching Basic Auth
 // server-side so credentials never reach the browser bundle.
-const ALLOWED_POST_PATHS = new Set(["feedback", "pricing/leads"]);
+const ALLOWED_POST_PATHS = new Set([
+  "feedback",
+  "pricing/leads",
+  ...AUDIT_RUN_PATHS,
+  AUDIT_LEAD_PATH,
+]);
+const LEAD_POST_PATHS = new Set(["feedback", "pricing/leads", AUDIT_LEAD_PATH]);
+// Two calls per audit (page + speed); the backend also caps per hour.
+const isAuditRateLimited = createRateLimiter(60_000, 12);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FEEDBACK_RATE_LIMIT_WINDOW_MS = 60_000;
@@ -59,10 +67,13 @@ export default defineEventHandler(async (event) => {
 
   let feedbackBody: Record<string, unknown> | undefined;
   let clientIp: string | undefined;
-  if (method === "POST" && (path === "feedback" || path === "pricing/leads")) {
-    const ip = getRequestIP(event, { xForwardedFor: true }) || "unknown";
+  if (method === "POST") {
+    const ip = clientIp(getRequestHeaders(event), getRequestIP(event));
     clientIp = ip;
-    if (isFeedbackRateLimited(ip)) {
+    const limited = LEAD_POST_PATHS.has(path)
+      ? isFeedbackRateLimited(ip)
+      : isAuditRateLimited(ip);
+    if (limited) {
       throw createError({
         statusCode: 429,
         statusMessage: "Too many requests",
@@ -75,6 +86,9 @@ export default defineEventHandler(async (event) => {
     }
     try { feedbackBody = JSON.parse(rawBody); }
     catch { throw createError({ statusCode: 422, statusMessage: "Invalid JSON" }); }
+    if (path.startsWith("audit/") && !isValidAuditBody(path, feedbackBody)) {
+      throw createError({ statusCode: 422, statusMessage: "Invalid audit data" });
+    }
     if (path === "feedback" && !isValidFeedbackBody(feedbackBody as unknown)) {
       throw createError({
         statusCode: 422,
