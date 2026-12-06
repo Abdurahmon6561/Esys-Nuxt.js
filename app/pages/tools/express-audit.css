@@ -744,6 +744,26 @@
 }
 
 @media (max-width: 720px) {
+  /* Mobile hero: same copy, tighter set; the three stacked 48px paddings
+     between the showcase and the first section left a ~170px void. */
+  .hero {
+    padding-bottom: 1.25rem;
+  }
+
+  .hero__intro {
+    margin-bottom: 1.75rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .hero__trust {
+    margin-top: 1.25rem;
+  }
+
+  .info {
+    padding-top: 1rem;
+  }
+
   .scoring,
   .compare,
   .services {

@@ -7,26 +7,34 @@ defineProps<{ host: string; speedDone: boolean }>();
 
 <template>
   <section class="progress" :aria-label="$t('tools.audit.progress.title', { host })">
-    <h2 class="progress__title">{{ $t("tools.audit.progress.title", { host }) }}</h2>
-    <ul class="progress__steps">
-      <li class="progress__step progress__step--active" role="status">
-        <span class="progress__dot" aria-hidden="true" />
-        {{ $t("tools.audit.progress.page") }}
-      </li>
-      <li class="progress__step" :class="speedDone ? 'progress__step--done' : 'progress__step--active'">
-        <span class="progress__dot" aria-hidden="true" />
-        {{ $t(speedDone ? "tools.audit.progress.speedTrack.done" : "tools.audit.progress.speedTrack.pending") }}
-      </li>
-    </ul>
-    <p class="progress__note">{{ $t("tools.audit.progress.speedNote") }}</p>
-    <div class="progress__bones" aria-hidden="true">
-      <span v-for="n in 4" :key="n" class="progress__bone" />
+    <div class="progress__main">
+      <h2 class="progress__title">{{ $t("tools.audit.progress.title", { host }) }}</h2>
+      <ul class="progress__steps">
+        <li class="progress__step progress__step--active" role="status">
+          <span class="progress__dot" aria-hidden="true" />
+          {{ $t("tools.audit.progress.page") }}
+        </li>
+        <li class="progress__step" :class="speedDone ? 'progress__step--done' : 'progress__step--active'">
+          <span class="progress__dot" aria-hidden="true" />
+          {{ $t(speedDone ? "tools.audit.progress.speedTrack.done" : "tools.audit.progress.speedTrack.pending") }}
+        </li>
+      </ul>
+      <p class="progress__note">{{ $t("tools.audit.progress.speedNote") }}</p>
+      <div class="progress__bones" aria-hidden="true">
+        <span v-for="n in 4" :key="n" class="progress__bone" />
+      </div>
     </div>
+    <!-- Same phone the report shows; it fills with the site's snapshot there. -->
+    <AuditPhoneShot class="progress__phone" :src="null" :host="host" :pending="true" />
   </section>
 </template>
 
 <style scoped>
 .progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem 2.5rem;
+  align-items: center;
   padding: 2rem;
   border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
   border-radius: 24px;
@@ -104,6 +112,22 @@ defineProps<{ host: string; speedDone: boolean }>();
 
 @keyframes shimmer {
   to { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+  .progress {
+    grid-template-columns: 1fr;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .progress__phone {
+    justify-self: center;
+    width: 7rem;
+  }
+
+  .progress__bones {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

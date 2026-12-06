@@ -1094,7 +1094,19 @@
       },
       "sample": {
         "caption": "esys.pro saytining haqiqiy hisoboti — şu vosita bilan tekşirilgan",
-        "alt": "esys.pro sayti tekşiruvi noutbuk ekranida"
+        "alt": "esys.pro sayti tekşiruvi noutbuk ekranida",
+        "short": {
+          "h1": "H1 sarlavhasi",
+          "title_length": "title uzunligi",
+          "sitemap": "sitemap.xml",
+          "og_image": "og:image prevyu",
+          "lcp": "LCP tezligi"
+        }
+      },
+      "og": {
+        "cta": "Öz saytingizni bepul tekşiring",
+        "title": "{host} sayti tekşiruvi: SEO hisobot",
+        "description": "{host} saytining bepul SEO tekşiruvi: indeksatsiya, meta teglar, tezlik va mobil versiya. Öz saytingizni ham tekşiring."
       }
     }
   },

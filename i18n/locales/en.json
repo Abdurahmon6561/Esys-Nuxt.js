@@ -1094,7 +1094,19 @@
       },
       "sample": {
         "caption": "A real report for esys.pro, made with this tool",
-        "alt": "Example: esys.pro checked on a laptop screen"
+        "alt": "Example: esys.pro checked on a laptop screen",
+        "short": {
+          "h1": "H1 heading",
+          "title_length": "Title length",
+          "sitemap": "sitemap.xml",
+          "og_image": "og:image preview",
+          "lcp": "LCP speed"
+        }
+      },
+      "og": {
+        "cta": "Check your own site for free",
+        "title": "SEO report for {host}",
+        "description": "Free SEO check of {host}: indexing, meta tags, speed and the mobile version. Check your own site too."
       }
     }
   },

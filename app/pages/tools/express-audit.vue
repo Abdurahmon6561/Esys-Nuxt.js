@@ -111,12 +111,37 @@ onMounted(() => {
   if (input.value) start();
 });
 
+// Shared report links (?url=) get their own preview: the checked host in the
+// title and a server-rendered image with that site's result. <title> and the
+// canonical stay on the tool page.
+const sharedUrl = computed(() => (typeof route.query.url === "string" ? route.query.url.trim().slice(0, 2048) : ""));
+const sharedHost = computed(() => {
+  if (!sharedUrl.value) return "";
+  const host = displayHost(/^https?:\/\//i.test(sharedUrl.value) ? sharedUrl.value : `https://${sharedUrl.value}`);
+  return host.slice(0, 80);
+});
+const ogTitle = () => (sharedHost.value ? t("tools.audit.og.title", { host: sharedHost.value }) : t("tools.audit.seo.title"));
+const ogDescription = () =>
+  sharedHost.value ? t("tools.audit.og.description", { host: sharedHost.value }) : t("tools.audit.seo.description");
+const sharedOgImage = computed(() =>
+  sharedHost.value
+    ? `${siteUrl}/og/audit.png?${new URLSearchParams({ url: sharedUrl.value, l: locale.value }).toString()}`
+    : null,
+);
+
 useSeoMeta({
   title: () => t("tools.audit.seo.title"),
   description: () => t("tools.audit.seo.description"),
-  ogTitle: () => t("tools.audit.seo.title"),
-  ogDescription: () => t("tools.audit.seo.description"),
-  ogUrl: () => `${siteUrl}${route.path}`,
+  ogTitle,
+  ogDescription,
+  ogUrl: () => (sharedHost.value ? `${siteUrl}${route.path}?${new URLSearchParams({ url: sharedUrl.value }).toString()}` : `${siteUrl}${route.path}`),
+  ogImage: () => sharedOgImage.value ?? `${siteUrl}/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  twitterCard: "summary_large_image",
+  twitterTitle: ogTitle,
+  twitterDescription: ogDescription,
+  twitterImage: () => sharedOgImage.value ?? `${siteUrl}/og-image.png`,
 });
 
 const pageJsonLd = computed(() => {
@@ -231,7 +256,7 @@ useHead(() => ({
           <ul class="sample__rows">
             <li v-for="row in sampleRows" :key="row.id" :class="`sample__row--${row.status}`">
               <span class="sample__mark" />
-              <span class="sample__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
+              <span class="sample__name">{{ $t(`tools.audit.sample.short.${row.id}`) }}</span>
               <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
             </li>
           </ul>
