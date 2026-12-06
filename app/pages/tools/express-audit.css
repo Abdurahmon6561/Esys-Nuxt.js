@@ -443,7 +443,7 @@
 .info {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 3rem 1.5rem 7rem;
+  padding: 3rem 1.5rem 2rem;
 }
 
 .info__section {
@@ -711,60 +711,10 @@
   color: var(--color-text-secondary, var(--c-ink-2));
 }
 
-.faq {
-  margin-top: 1.5rem;
-  max-width: 52rem;
-}
-
-.faq__item {
-  border-bottom: 1px solid rgba(var(--c-sky-rgb), calc(0.12 * var(--c-line-k)));
-}
-
-.faq__item summary {
-  position: relative;
-  padding: 1.25rem 2.5rem 1.25rem 0;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--c-strong);
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq__item summary::after {
-  content: "+";
-  position: absolute;
-  right: 0.25rem;
-  top: 1.1rem;
-  font-size: 1.4rem;
-  font-weight: 400;
-  color: var(--color-sky, var(--c-sky));
-  transition: transform 0.2s ease;
-}
-
-.faq__item[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.faq__item summary:focus-visible {
-  outline: 2px solid var(--c-accent);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-.faq__item p {
-  margin: 0 0 1.4rem;
-  max-width: 68ch;
-  font-size: 0.9375rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary, var(--c-ink-2));
-}
-
 .info__updated {
-  margin: 2rem 0 0;
+  max-width: 900px;
+  margin: -4rem auto 0;
+  padding: 0 1.5rem 5rem;
   font-size: 0.8125rem;
   color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
@@ -883,8 +833,7 @@
     animation: none;
   }
 
-  .compare__cta,
-  .faq__item summary::after {
+  .compare__cta {
     transition: none;
   }
 }

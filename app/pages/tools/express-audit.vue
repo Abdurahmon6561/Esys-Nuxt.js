@@ -90,6 +90,9 @@ const faqItems = computed(() =>
     a: rt(item.a as string),
   })),
 );
+// Shared homepage FAQ accordion expects { question, answer }; the page's own
+// JSON-LD graph already carries the FAQPage, so the component skips its schema.
+const faqCardItems = computed(() => faqItems.value.map((item) => ({ question: item.q, answer: item.a })));
 const scoringItems = computed(() =>
   (tm("tools.audit.scoring.items") as { title: unknown; text: unknown }[]).map((item) => ({
     title: rt(item.title as string),
@@ -403,19 +406,13 @@ useHead(() => ({
         </div>
       </section>
 
-      <section class="info__section" aria-labelledby="audit-faq-title">
-        <h2 id="audit-faq-title" class="info__title">{{ $t("tools.audit.faq.title") }}</h2>
-        <div class="faq">
-          <details v-for="item in faqItems" :key="item.q" class="faq__item">
-            <summary>{{ item.q }}</summary>
-            <p>{{ item.a }}</p>
-          </details>
-        </div>
-        <p class="info__updated">
-          <time :datetime="tool.updatedAt">{{ $t("tools.audit.updated", { date: updatedLabel }) }}</time>
-        </p>
-      </section>
     </div>
+
+    <Faq :items="faqCardItems" :title="$t('tools.audit.faq.title')" subtitle="" :schema="false" />
+
+    <p class="info__updated">
+      <time :datetime="tool.updatedAt">{{ $t("tools.audit.updated", { date: updatedLabel }) }}</time>
+    </p>
   </main>
 </template>
 
