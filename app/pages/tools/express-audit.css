@@ -15,8 +15,8 @@
 /* ── Hero: the tool is the hero ── */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: 4rem;
   align-items: center;
   max-width: 1180px;
   margin: 0 auto;
@@ -94,59 +94,250 @@
   background: var(--color-teal, #1aab9a);
 }
 
-/* ── Sample report: shows what the visitor gets before they type ── */
+/* ── Showcase: the tool's real report on a laptop ── */
+.showcase {
+  position: relative;
+  margin: 0;
+  padding-bottom: 2.5rem;
+  isolation: isolate;
+}
+
+/* Screen light spilling onto the ground behind the device. */
+.showcase::before {
+  content: "";
+  position: absolute;
+  inset: -8% -12% 10%;
+  z-index: -1;
+  background: radial-gradient(50% 50% at 55% 45%, rgba(42, 111, 151, 0.32), transparent 70%);
+  pointer-events: none;
+}
+
+.device {
+  position: relative;
+  width: 100%;
+  transform: perspective(1800px) rotateY(-9deg) rotateX(3deg);
+  transform-origin: 60% 50%;
+}
+
+.device__lid {
+  position: relative;
+  padding: 3.2% 3.2% 4%;
+  border-radius: 18px 18px 8px 8px;
+  background: linear-gradient(180deg, #121520, #07080d 40%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 0 1px #2c313c,
+    0 0 0 2px #5b616d,
+    0 40px 70px -24px rgba(0, 0, 0, 0.85);
+}
+
+.device__camera {
+  position: absolute;
+  top: 1.35%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a3d5c, #05060a 70%);
+  transform: translateX(-50%);
+}
+
+.device__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000000;
+}
+
+.device__screen::after {
+  /* Glass: a faint diagonal reflection over the panel. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%);
+  pointer-events: none;
+}
+
+.device__shot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.device__base {
+  position: relative;
+  width: 114%;
+  height: 0;
+  padding-bottom: 3.4%;
+  margin-left: -7%;
+  border-radius: 2px 2px 16px 16px / 2px 2px 60% 60%;
+  background: linear-gradient(180deg, #e3e6ec 0%, #a9aeb8 35%, #6c717b 75%, #3b3f47 100%);
+  box-shadow: 0 26px 40px -14px rgba(0, 0, 0, 0.9);
+}
+
+.device__base::before {
+  /* Thumb notch for opening the lid. */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 15%;
+  height: 38%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #7d828c, #a2a7b0);
+  transform: translateX(-50%);
+}
+
+/* Scan: one pass of light down the screen, pins land as it crosses them. */
+.device__beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 22%;
+  background: linear-gradient(180deg, transparent, rgba(154, 226, 214, 0.16) 80%, rgba(154, 226, 214, 0.55) 99%, transparent);
+  transform: translateY(-110%);
+  animation: audit-scan 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s 1 both;
+  pointer-events: none;
+}
+
+@keyframes audit-scan {
+  to { transform: translateY(560%); }
+}
+
+.pin {
+  --pin-color: var(--audit-good);
+  position: absolute;
+  animation: audit-pin 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--pin-delay, 0.4s) 1 both;
+}
+
+.pin--warn { --pin-color: var(--audit-warn); }
+.pin--fail { --pin-color: var(--audit-fail); }
+
+.pin--box {
+  border: 1.5px dashed var(--pin-color);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--pin-color) 7%, transparent);
+}
+
+.pin__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.6em 0.3em 0.5em;
+  border-radius: 999px;
+  background: rgba(5, 5, 26, 0.88);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--pin-color) 55%, transparent), 0 6px 14px -6px rgba(0, 0, 0, 0.8);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(0.5625rem, 1.05vw, 0.75rem);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+}
+
+.pin__tag::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--pin-color);
+}
+
+.pin--box .pin__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-6px, -60%);
+}
+
+@keyframes audit-pin {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    filter: blur(3px);
+  }
+}
+
+.showcase__caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: 46%;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: right;
+  color: rgba(238, 241, 247, 0.62);
+}
+
+/* ── Sample report: floats over the laptop, real rows from the same run ── */
 .sample {
-  padding: 1.75rem;
-  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
-  border-radius: 24px;
+  position: absolute;
+  left: -10%;
+  bottom: -3.5rem;
+  width: min(344px, 64%);
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(42, 111, 151, 0.24), transparent 60%),
-    var(--color-surface-card, rgba(20, 28, 48, 0.45));
-  transform: rotate(1.5deg);
+    radial-gradient(120% 120% at 100% 0%, rgba(42, 111, 151, 0.28), transparent 60%),
+    #0b1029;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85), 0 10px 20px -10px rgba(0, 0, 0, 0.6);
+  animation: audit-card 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.2s 1 both;
+}
+
+@keyframes audit-card {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 }
 
 .sample__head {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
 }
 
 .sample__ring {
   display: grid;
   place-items: center;
-  width: 4.75rem;
+  width: 3.25rem;
   aspect-ratio: 1;
+  flex-shrink: 0;
   border-radius: 50%;
   background:
-    radial-gradient(closest-side, #0d1230 78%, transparent 80% 100%),
-    conic-gradient(var(--audit-warn) 72%, rgba(169, 214, 229, 0.14) 0);
-  font-size: 1.5rem;
+    radial-gradient(closest-side, #0b1029 79%, transparent 81% 100%),
+    conic-gradient(var(--audit-good) var(--ring, 0%), rgba(169, 214, 229, 0.14) 0);
+  font-size: 1.05rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: #ffffff;
 }
 
 .sample__lines {
   display: grid;
   flex: 1;
-  gap: 0.3rem;
+  gap: 0.2rem;
 }
 
 .sample__host {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #ffffff;
 }
 
 .sample__band {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--audit-warn);
+  color: var(--audit-good);
 }
 
 .sample__rows {
   display: grid;
-  gap: 0.85rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -155,12 +346,12 @@
 .sample__rows li {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.65rem;
 }
 
 .sample__mark {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 0.6rem;
+  height: 0.6rem;
   flex-shrink: 0;
   border-radius: 50%;
 }
@@ -172,11 +363,16 @@
 .sample__name {
   flex: 1;
   min-width: 0;
-  font-size: 0.875rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #d5dce8;
 }
 
 .sample__status {
+  flex-shrink: 0;
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -504,8 +700,38 @@
     padding-top: 6.5rem;
   }
 
+  .showcase {
+    width: min(100%, 600px);
+    margin: 1rem auto 0;
+    padding-bottom: 0;
+  }
+
+  .showcase::before {
+    inset: 0;
+  }
+
+  .device {
+    transform: none;
+  }
+
+  .device__base {
+    width: 106%;
+    margin-left: -3%;
+  }
+
   .sample {
-    display: none;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(320px, 88%);
+    margin: -2.5rem 0 0 auto;
+  }
+
+  .showcase__caption {
+    position: static;
+    max-width: none;
+    margin-top: 1rem;
+    text-align: center;
   }
 
   .services {
@@ -535,6 +761,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .device__beam {
+    display: none;
+  }
+
+  .pin,
+  .sample {
+    animation: none;
+  }
+
   .compare__cta,
   .faq__item summary::after {
     transition: none;

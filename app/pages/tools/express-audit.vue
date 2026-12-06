@@ -16,13 +16,21 @@ const ALTERNATE_PATHS = {
   en: "/en/tools/website-seo-checker",
 };
 const SERVICE_LINKS = ["support", "websites"] as const;
-// Hero preview: real report rows, so the visitor sees what they will get.
+// Hero preview: a real run of this tool on esys.pro (2026-12-06: checks 99,
+// PageSpeed 100/100, LCP 1.1 s, title 61 chars). Re-run before changing.
+const SAMPLE_SCORE = 100;
 const SAMPLE_ROWS = [
-  { id: "sitemap", status: "fail" },
-  { id: "og_image", status: "warn" },
-  { id: "noindex", status: "good" },
-  { id: "viewport", status: "good" },
-  { id: "lcp", status: "warn" },
+  { id: "h1", status: "good" },
+  { id: "title_length", status: "warn" },
+  { id: "sitemap", status: "good" },
+  { id: "og_image", status: "good" },
+  { id: "lcp", status: "good" },
+] as const;
+// Pins sit over the screenshot; positions are % of the 16:10 screen.
+const SAMPLE_PINS = [
+  { key: "title", label: "title · 61", status: "warn", style: { left: "4%", top: "13%" } },
+  { key: "h1", label: "h1", status: "good", style: { left: "17.5%", top: "31.5%", width: "65%", height: "17%" }, box: true },
+  { key: "lcp", label: "LCP 1.1 s", status: "good", style: { left: "61%", top: "70%" } },
 ] as const;
 
 const { t, tm, rt, locale } = useI18n();
@@ -171,22 +179,57 @@ useHead(() => ({
         </ul>
       </div>
 
-      <div class="sample" aria-hidden="true">
-        <div class="sample__head">
-          <span class="sample__ring"><span>72</span></span>
-          <span class="sample__lines">
-            <span class="sample__host">example.uz</span>
-            <span class="sample__band">{{ $t("tools.audit.report.bands.average") }}</span>
-          </span>
+      <figure class="showcase">
+        <div class="device">
+          <div class="device__lid">
+            <span class="device__camera" aria-hidden="true" />
+            <div class="device__screen">
+              <img
+                class="device__shot"
+                src="/images/tools/audit-screen-1280.webp"
+                srcset="/images/tools/audit-screen-720.webp 720w, /images/tools/audit-screen-1280.webp 1280w"
+                sizes="(max-width: 960px) 92vw, 600px"
+                width="1280"
+                height="800"
+                decoding="async"
+                fetchpriority="low"
+                :alt="$t('tools.audit.sample.alt')"
+              >
+              <span class="device__beam" aria-hidden="true" />
+              <span
+                v-for="(pin, index) in SAMPLE_PINS"
+                :key="pin.key"
+                class="pin"
+                :class="[`pin--${pin.status}`, { 'pin--box': 'box' in pin }]"
+                :style="{ ...pin.style, '--pin-delay': `${0.35 + index * 0.35}s` }"
+                aria-hidden="true"
+              >
+                <span class="pin__tag">{{ pin.label }}</span>
+              </span>
+            </div>
+          </div>
+          <div class="device__base" aria-hidden="true" />
         </div>
-        <ul class="sample__rows">
-          <li v-for="row in SAMPLE_ROWS" :key="row.id" :class="`sample__row--${row.status}`">
-            <span class="sample__mark" />
-            <span class="sample__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
-            <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
-          </li>
-        </ul>
-      </div>
+
+        <div class="sample" aria-hidden="true">
+          <div class="sample__head">
+            <span class="sample__ring" :style="{ '--ring': `${SAMPLE_SCORE}%` }"><span>{{ SAMPLE_SCORE }}</span></span>
+            <span class="sample__lines">
+              <span class="sample__host">esys.pro</span>
+              <span class="sample__band">{{ $t("tools.audit.report.bands.good") }}</span>
+            </span>
+          </div>
+          <ul class="sample__rows">
+            <li v-for="row in SAMPLE_ROWS" :key="row.id" :class="`sample__row--${row.status}`">
+              <span class="sample__mark" />
+              <span class="sample__name">{{ $t(`tools.audit.checks.${row.id}.name`) }}</span>
+              <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <figcaption class="showcase__caption">{{ $t("tools.audit.sample.caption") }}</figcaption>
+      </figure>
     </section>
 
     <div ref="resultsEl" class="results" :class="{ 'results--active': audit.phase.value !== 'idle' && audit.phase.value !== 'error' }">
@@ -291,7 +334,7 @@ useHead(() => ({
   body:has(.audit) nav,
   .audit .hero,
   .audit .info,
-  .audit .sample {
+  .audit .showcase {
     display: none !important;
   }
 

@@ -1088,6 +1088,10 @@
           "Fix instructions"
         ],
         "open": "Check a website"
+      },
+      "sample": {
+        "caption": "A real report for esys.pro, made with this tool",
+        "alt": "Example: esys.pro checked on a laptop screen"
       }
     }
   },
