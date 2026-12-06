@@ -804,6 +804,34 @@ html[data-theme="light"] .navbar__logo .logo-light { display: block; }
   .navbar__phone-label {
     display: none;
   }
+  /* Compact pill on narrow screens: inset from the edges, icon-only language,
+     40px icon buttons so logo + actions + burger always fit */
+  .navbar__inner.is-compact {
+    max-width: min(600px, calc(100% - 20px));
+    padding: 6px 6px 6px 16px;
+  }
+  .navbar__inner.is-compact .navbar__phone,
+  .navbar__inner.is-compact .navbar__burger {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .navbar__inner.is-compact .navbar__cta {
+    height: 40px;
+    padding: 0 16px;
+  }
+  .navbar__inner.is-compact .theme-toggle,
+  .navbar__inner.is-compact .lang__toggle {
+    width: 40px;
+    height: 40px;
+  }
+  .navbar__inner.is-compact .lang__toggle {
+    justify-content: center;
+    padding: 0;
+  }
+  .navbar__inner.is-compact .lang__current {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
