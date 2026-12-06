@@ -585,8 +585,8 @@ html[data-theme="light"] .footer__brand-logo.logo-light { display: block; }
 html[data-theme="light"] .footer__spotlight {
   mix-blend-mode: multiply;
 }
-/* Light theme grain comes from the page-wide layer in theme.css */
 html[data-theme="light"] .footer__noise {
-  display: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
 }
 </style>

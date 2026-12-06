@@ -112,7 +112,7 @@ const initials = (name) =>
   position: relative;
   width: 100%;
   padding: 6rem 1.5rem;
-  background: var(--c-ground);
+  background: var(--c-ground-paint);
   color: var(--c-ink);
 }
 

@@ -43,7 +43,7 @@ const items = computed(() =>
 
 <style scoped>
 .sblock {
-  background: var(--c-ground);
+  background: var(--c-ground-paint);
   color: var(--c-ink);
   padding: 4rem 0;
 }

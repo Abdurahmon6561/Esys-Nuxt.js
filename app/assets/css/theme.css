@@ -227,21 +227,15 @@ html.theme-switching *::after {
   }
 }
 
-/* Light theme: one sand-grain layer over the whole page, the same texture
-   the footer uses. Fixed + normal blending (the PNG carries its own alpha)
-   so scrolling composites a static layer instead of re-blending the page.
-   Hero and footer drop their own grain in light to avoid doubling it. */
-html[data-theme="light"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  pointer-events: none;
-  background-image: url("/images/noise-bg.png");
-  background-size: 200px;
-  background-repeat: repeat;
-  opacity: 0.1;
+/* Ground paint: the page background as a full `background` value.
+   Dark = flat ground. Light = the footer's sand grain (pre-faded to 10%
+   alpha, so no blend or opacity layer is needed) over the paper ground.
+   Grain sits in the background only: cards, images and text stay clean. */
+:root {
+  --c-ground-paint: var(--c-ground);
+  --c-grain: none;
 }
-@media print {
-  html[data-theme="light"] body::after { display: none; }
+html[data-theme="light"] {
+  --c-grain: url("/images/noise-sand.webp");
+  --c-ground-paint: var(--c-grain) 0 0 / 200px repeat, var(--c-ground);
 }

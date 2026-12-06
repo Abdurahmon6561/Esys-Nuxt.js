@@ -377,7 +377,7 @@ onBeforeUnmount(() => {
 .page--dark {
   --article-font-size: 1.125rem;
   --article-measure: 64ch;
-  background: var(--c-ground);
+  background: var(--c-ground-paint);
   color: var(--c-ink);
   min-height: 100vh;
 }

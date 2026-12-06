@@ -55,7 +55,7 @@ const goHome = () => clearError({ redirect: localePath("/") });
 </template>
 
 <style scoped>
-:global(body) { margin: 0; background: var(--c-ground); }
+:global(body) { margin: 0; background: var(--c-ground-paint); }
 .error-page, .error-page * { box-sizing: border-box; }
 .error-page {
   min-height: 100svh; display: flex; flex-direction: column; overflow: hidden;

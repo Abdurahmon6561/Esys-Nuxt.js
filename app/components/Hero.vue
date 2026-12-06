@@ -333,6 +333,7 @@ onBeforeUnmount(() => {
    that becomes the page ground the next section sits on. */
 html[data-theme="light"] .hero {
   background:
+    var(--c-grain) 0 0 / 200px repeat,
     linear-gradient(
       to bottom,
       #b9cde6 0%,
@@ -343,7 +344,7 @@ html[data-theme="light"] .hero {
       #f3f5f9 100%
     );
 }
-/* Light theme grain comes from the page-wide sand layer in theme.css */
+/* Light theme grain is the first .hero background layer (--c-grain) */
 html[data-theme="light"] .hero__grain-drift {
   display: none;
 }

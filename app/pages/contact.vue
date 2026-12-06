@@ -90,7 +90,7 @@ useHead(() => ({
 
 <style scoped>
 .page--dark {
-  background: var(--c-ground);
+  background: var(--c-ground-paint);
   color: var(--c-ink);
   min-height: 100vh;
 }

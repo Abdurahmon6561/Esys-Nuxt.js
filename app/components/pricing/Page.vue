@@ -104,7 +104,7 @@ onBeforeUnmount(() => observer?.disconnect());
 </template>
 
 <style scoped>
-.pricing-page { background:var(--c-ground); color:var(--c-ink); min-height:100vh; color-scheme:dark; }
+.pricing-page { background: var(--c-ground-paint); color:var(--c-ink); min-height:100vh; color-scheme:dark; }
 .pricing-page ::selection { background:var(--c-ice); color:var(--lt-on-fill, #09172c); }
 .pricing-inner { max-width:1200px; padding:8rem 1.5rem 5rem; margin:auto; }
 .hero h1 { max-width:1000px; font-size:clamp(2rem,4.2vw,3.5rem); line-height:1.12; letter-spacing:-.035em; font-weight:600; margin:0 0 1.25rem; text-wrap:balance; }

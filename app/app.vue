@@ -128,7 +128,7 @@ body,
 }
 body {
   font-family: "Montserrat", sans-serif;
-  background-color: var(--color-ground);
+  background: var(--c-ground-paint);
   color: var(--color-text-primary);
 }
 
