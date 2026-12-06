@@ -673,7 +673,9 @@
         },
         "shotCaption": "How Google sees the site on a phone",
         "shotPending": "Taking a snapshot…",
-        "shotAlt": "{host} on a phone, captured by Google PageSpeed"
+        "shotAlt": "{host} on a phone, captured by Google PageSpeed",
+        "devicesCaption": "How Google sees the site: desktop and phone",
+        "desktopAlt": "{host} on a desktop, captured by Google PageSpeed"
       },
       "groups": {
         "availability": "Availability",
@@ -1103,7 +1105,8 @@
           "sitemap": "sitemap.xml",
           "og_image": "og:image preview",
           "lcp": "LCP speed"
-        }
+        },
+        "visitorCaption": "Report for {host} — see below"
       },
       "og": {
         "cta": "Check your own site for free",

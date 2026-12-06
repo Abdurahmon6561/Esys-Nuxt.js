@@ -37,3 +37,8 @@ test("client ip ignores the spoofable first X-Forwarded-For entry", async () => 
   assert.equal(clientIp({ "cf-connecting-ip": "<script>" }, "127.0.0.1"), "127.0.0.1");
   assert.equal(clientIp({}), "unknown");
 });
+
+test("desktop shot is an allowed audit run path", () => {
+  assert.ok(isValidAuditBody("audit/shot", { url: "example.uz" }));
+  assert.ok(!isValidAuditBody("audit/shot", { url: "" }));
+});

@@ -673,7 +673,9 @@
         },
         "shotCaption": "Google saytni telefonda şunday köradi",
         "shotPending": "Sayt surati olinmoqda…",
-        "shotAlt": "{host} sayti telefonda, Google PageSpeed surati"
+        "shotAlt": "{host} sayti telefonda, Google PageSpeed surati",
+        "devicesCaption": "Google saytni şunday köradi: kompyuter va telefon",
+        "desktopAlt": "{host} sayti kompyuterda, Google PageSpeed surati"
       },
       "groups": {
         "availability": "Mavjudlik",
@@ -1103,7 +1105,8 @@
           "sitemap": "sitemap.xml",
           "og_image": "og:image prevyu",
           "lcp": "LCP tezligi"
-        }
+        },
+        "visitorCaption": "{host} böyiça hisobot — pastda"
       },
       "og": {
         "cta": "Öz saytingizni bepul tekşiring",

@@ -12,6 +12,8 @@ import type { PageResult, SpeedResult } from "../../composables/useExpressAudit.
 const props = defineProps<{
   page: PageResult;
   speed: SpeedResult | null;
+  desktopShot?: string | null;
+  shotPending?: boolean;
   speedPhase: "idle" | "pending" | "done" | "error";
   speedError: "quota" | "unavailable" | "blocked" | null;
   checks: AuditCheck[];
@@ -165,12 +167,14 @@ onBeforeUnmount(() => {
           </dd>
         </div>
       </dl>
-      <AuditPhoneShot
-        v-if="shot || speedPhase === 'pending'"
-        class="report__phone"
-        :src="shot"
+      <AuditDevices
+        v-if="shot || desktopShot || speedPhase === 'pending' || shotPending"
+        class="report__devices"
+        :desktop="desktopShot ?? null"
+        :mobile="shot"
         :host="host"
-        :pending="speedPhase === 'pending'"
+        :desktop-pending="!!shotPending"
+        :mobile-pending="speedPhase === 'pending'"
       />
       <p class="report__weights">{{ $t("tools.audit.report.weights") }}</p>
     </header>

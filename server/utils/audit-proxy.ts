@@ -1,6 +1,6 @@
 // Body checks for the express-audit POST routes proxied to the backend.
 // The backend validates again; this only keeps junk off the BasicAuth hop.
-export const AUDIT_RUN_PATHS = new Set(["audit/page", "audit/speed"]);
+export const AUDIT_RUN_PATHS = new Set(["audit/page", "audit/speed", "audit/shot"]);
 export const AUDIT_LEAD_PATH = "audit/lead";
 const LOCALES = new Set(["ru", "uz", "en"]);
 const CHECK_ID_RE = /^[a-z_]{1,40}$/;

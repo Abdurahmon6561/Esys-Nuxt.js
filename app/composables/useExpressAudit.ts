@@ -60,6 +60,9 @@ export function useExpressAudit() {
   const speed = shallowRef<SpeedResult | null>(null);
   const speedPhase = ref<SpeedPhase>("idle");
   const speedError = ref<"quota" | "unavailable" | "blocked" | null>(null);
+  /** Desktop screenshot of the checked site (laptop mockup); null until/unless it arrives. */
+  const desktopShot = ref<string | null>(null);
+  const shotPending = ref(false);
   let runId = 0;
 
   const post = <T>(path: string, body: Record<string, unknown>) =>
@@ -116,6 +119,21 @@ export function useExpressAudit() {
     }
   }
 
+  // Best effort: the report works without it, so failures stay silent.
+  async function runShot(url: string, id: number) {
+    shotPending.value = true;
+    try {
+      const result = await post<{ screenshot?: string | null; error?: string }>("audit/shot", { url });
+      if (id !== runId || result.error) return;
+      const src = result.screenshot;
+      if (typeof src === "string" && /^data:image\/(jpeg|png|webp);base64,/.test(src)) desktopShot.value = src;
+    } catch {
+      /* no laptop screenshot this time */
+    } finally {
+      if (id === runId) shotPending.value = false;
+    }
+  }
+
   async function run(input: string) {
     const url = input.trim();
     if (!looksLikeSite(url)) {
@@ -131,9 +149,11 @@ export function useExpressAudit() {
     page.value = null;
     speed.value = null;
     speedError.value = null;
+    desktopShot.value = null;
     track("audit_start");
 
     const speedTask = runSpeed(url, id);
+    void runShot(url, id);
     try {
       const result = await post<PageResult & { error?: string }>("audit/page", { url });
       if (id !== runId) return false;
@@ -170,9 +190,13 @@ export function useExpressAudit() {
     speed.value = null;
     speedPhase.value = "idle";
     speedError.value = null;
+    desktopShot.value = null;
+    shotPending.value = false;
   }
 
   return {
+    desktopShot,
+    shotPending,
     phase,
     error,
     target,

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
-import { GROUP_CHECK_COUNTS, GROUP_ORDER, displayHost } from "../../utils/audit/score.ts";
+import { GROUP_CHECK_COUNTS, GROUP_ORDER, displayHost, scoreBand } from "../../utils/audit/score.ts";
 
 defineI18nRoute({
   paths: {
@@ -39,6 +39,7 @@ usePageAlternates(() => ALTERNATE_PATHS);
 const tool = findTool("audit");
 const sample = computed(() => SAMPLES[locale.value] ?? SAMPLES.ru);
 const sampleLocale = computed(() => (locale.value in SAMPLES ? locale.value : "ru"));
+const SAMPLE_IDS = ["h1", "title_length", "sitemap", "og_image", "lcp"] as const;
 const sampleRows = computed(() => [
   { id: "h1", status: "good" },
   { id: "title_length", status: sample.value.titleStatus },
@@ -52,6 +53,27 @@ const samplePins = computed(() => [
   { key: "h1", label: "h1", status: "good", box: true, style: { ...sample.value.h1, top: "31.5%", height: "17%" } },
   { key: "lcp", label: `LCP ${sample.value.lcp}`, status: "good", box: false, style: { left: "61%", top: "70%" } },
 ]);
+
+// After a check the hero shows the visitor's own site: Lighthouse desktop
+// screenshot in the laptop, their score and the same five rows. Until that
+// screenshot arrives (or if it never does) the esys.pro example stays.
+const visitor = computed(() => {
+  const page = audit.page.value;
+  const shot = audit.desktopShot.value;
+  if (!page || !shot) return null;
+  const score = audit.score.value;
+  const byId = new Map(audit.checks.value.map((check) => [check.id, check.status]));
+  return {
+    shot,
+    host: displayHost(page.final_url),
+    score,
+    band: score === null ? null : scoreBand(score),
+    rows: SAMPLE_IDS.map((id) => ({ id, status: byId.get(id) ?? "pending" })),
+  };
+});
+const showcaseScore = computed(() => (visitor.value ? visitor.value.score : SAMPLE_SCORE));
+const showcaseBand = computed(() => (visitor.value ? visitor.value.band : "good"));
+const showcaseRows = computed(() => (visitor.value ? visitor.value.rows : sampleRows.value));
 const updatedLabel = computed(() => formatBlogDate(tool.updatedAt, locale.value));
 const audit = useExpressAudit();
 const input = ref(typeof route.query.url === "string" ? route.query.url.slice(0, 2048) : "");
@@ -221,19 +243,29 @@ useHead(() => ({
             <span class="device__camera" aria-hidden="true" />
             <div class="device__screen">
               <img
+                v-if="visitor"
+                class="device__shot device__shot--visitor"
+                :src="visitor.shot"
+                width="1350"
+                height="940"
+                :alt="$t('tools.audit.report.desktopAlt', { host: visitor.host })"
+              >
+              <img
+                v-else
                 class="device__shot"
                 :src="`/images/tools/audit-screen-${sampleLocale}-1280.webp`"
                 :srcset="`/images/tools/audit-screen-${sampleLocale}-720.webp 720w, /images/tools/audit-screen-${sampleLocale}-1280.webp 1280w`"
                 sizes="(max-width: 960px) 92vw, 600px"
                 width="1280"
                 height="800"
+                loading="lazy"
                 decoding="async"
                 fetchpriority="low"
                 :alt="$t('tools.audit.sample.alt')"
               >
               <span class="device__beam" aria-hidden="true" />
               <span
-                v-for="(pin, index) in samplePins"
+                v-for="(pin, index) in visitor ? [] : samplePins"
                 :key="pin.key"
                 class="pin"
                 :class="[`pin--${pin.status}`, { 'pin--box': pin.box }]"
@@ -249,22 +281,32 @@ useHead(() => ({
 
         <div class="sample" aria-hidden="true">
           <div class="sample__head">
-            <span class="sample__ring" :style="{ '--ring': `${SAMPLE_SCORE}%` }"><span>{{ SAMPLE_SCORE }}</span></span>
+            <span
+              class="sample__ring"
+              :class="showcaseBand && `sample__ring--${showcaseBand}`"
+              :style="{ '--ring': `${showcaseScore ?? 0}%` }"
+            ><span>{{ showcaseScore ?? "…" }}</span></span>
             <span class="sample__lines">
-              <span class="sample__host">esys.pro</span>
-              <span class="sample__band">{{ $t("tools.audit.report.bands.good") }}</span>
+              <span class="sample__host">{{ visitor ? visitor.host : "esys.pro" }}</span>
+              <span v-if="showcaseBand" class="sample__band" :class="`sample__band--${showcaseBand}`">
+                {{ $t(`tools.audit.report.bands.${showcaseBand}`) }}
+              </span>
             </span>
           </div>
           <ul class="sample__rows">
-            <li v-for="row in sampleRows" :key="row.id" :class="`sample__row--${row.status}`">
+            <li v-for="row in showcaseRows" :key="row.id" :class="`sample__row--${row.status}`">
               <span class="sample__mark" />
               <span class="sample__name">{{ $t(`tools.audit.sample.short.${row.id}`) }}</span>
-              <span class="sample__status">{{ $t(`tools.audit.status.${row.status}`) }}</span>
+              <span class="sample__status">
+                {{ row.status === "pending" ? $t("tools.audit.report.partPending") : $t(`tools.audit.status.${row.status}`) }}
+              </span>
             </li>
           </ul>
         </div>
 
-        <figcaption class="showcase__caption">{{ $t("tools.audit.sample.caption") }}</figcaption>
+        <figcaption class="showcase__caption">
+          {{ visitor ? $t("tools.audit.sample.visitorCaption", { host: visitor.host }) : $t("tools.audit.sample.caption") }}
+        </figcaption>
       </figure>
     </section>
 
@@ -278,6 +320,8 @@ useHead(() => ({
         v-else-if="audit.page.value"
         :page="audit.page.value"
         :speed="audit.speed.value"
+        :desktop-shot="audit.desktopShot.value"
+        :shot-pending="audit.shotPending.value"
         :speed-phase="audit.speedPhase.value"
         :speed-error="audit.speedError.value"
         :checks="audit.checks.value"

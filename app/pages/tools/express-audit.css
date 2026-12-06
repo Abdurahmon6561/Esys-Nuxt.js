@@ -328,7 +328,7 @@
   border-radius: 50%;
   background:
     radial-gradient(closest-side, #0b1029 79%, transparent 81% 100%),
-    conic-gradient(var(--audit-good) var(--ring, 0%), rgba(169, 214, 229, 0.14) 0);
+    conic-gradient(var(--ring-color, var(--audit-good)) var(--ring, 0%), rgba(169, 214, 229, 0.14) 0);
   font-size: 1.05rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -351,6 +351,33 @@
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--audit-good);
+}
+
+.sample__ring--average { --ring-color: var(--audit-warn); }
+.sample__ring--poor { --ring-color: var(--audit-fail); }
+.sample__band--average { color: var(--audit-warn); }
+.sample__band--poor { color: var(--audit-fail); }
+
+/* Visitor rows not measured yet (PageSpeed still running) or info-only. */
+.sample__row--pending .sample__mark,
+.sample__row--info .sample__mark,
+.sample__row--skipped .sample__mark { background: rgba(169, 214, 229, 0.35); }
+
+.sample__row--pending .sample__status,
+.sample__row--info .sample__status,
+.sample__row--skipped .sample__status { color: rgba(238, 241, 247, 0.55); }
+
+/* Lighthouse desktop shots are ~1350x940: keep the top of the page. */
+.device__shot--visitor {
+  object-position: top;
+  animation: audit-visitor-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes audit-visitor-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
 }
 
 .sample__rows {
@@ -851,7 +878,8 @@
   }
 
   .pin,
-  .sample {
+  .sample,
+  .device__shot--visitor {
     animation: none;
   }
 

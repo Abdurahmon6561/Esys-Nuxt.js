@@ -673,7 +673,9 @@
         },
         "shotCaption": "Так Google видит сайт на телефоне",
         "shotPending": "Делаем снимок сайта…",
-        "shotAlt": "Снимок сайта {host} на телефоне из Google PageSpeed"
+        "shotAlt": "Снимок сайта {host} на телефоне из Google PageSpeed",
+        "devicesCaption": "Так Google видит сайт: компьютер и телефон",
+        "desktopAlt": "Снимок сайта {host} на компьютере из Google PageSpeed"
       },
       "groups": {
         "availability": "Доступность",
@@ -1103,7 +1105,8 @@
           "sitemap": "sitemap.xml",
           "og_image": "Превью og:image",
           "lcp": "Скорость LCP"
-        }
+        },
+        "visitorCaption": "Отчёт по {host} — ниже"
       },
       "og": {
         "cta": "Проверьте свой сайт бесплатно",

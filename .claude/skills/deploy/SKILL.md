@@ -5,7 +5,7 @@ description: Deploy esys frontend (Nuxt) and/or admin (Laravel) to production se
 
 # Deploy
 
-Production server: `root@109.199.108.93` (SSH key auth already configured).
+Production server: `DEPLOY_SERVER` in the gitignored `.deploy.env` (SSH key auth already configured). Never write the address into tracked files: the repo is public and the origin IP sits behind Cloudflare.
 
 | Target | Server path | Method |
 |---|---|---|
@@ -14,7 +14,7 @@ Production server: `root@109.199.108.93` (SSH key auth already configured).
 
 ## How to deploy
 
-All logic lives in `./deploy.sh` (gitignored, repo root). Run ONE command — do not SSH manually or replicate its steps:
+All logic lives in `./deploy.sh` (tracked, repo root; server address from `.deploy.env`). Run ONE command — do not SSH manually or replicate its steps:
 
 ```bash
 ./deploy.sh frontend   # frontend only
@@ -33,7 +33,7 @@ All logic lives in `./deploy.sh` (gitignored, repo root). Run ONE command — do
 - Script is quiet by design (token economy): success prints `✓ ... deployed`; on failure it prints last 30 log lines. Full log path printed at end — read it only if debugging.
 - Do NOT run build steps locally as part of deploy; the server builds.
 - `frontend` target runs `npm test` + `npm run smoke` (live esys.pro: real `mailto:` links, no Cloudflare `/cdn-cgi/l/email-protection` / `data-cfemail`) before deploying, and `npm run smoke` again after. `SKIP_SMOKE=1 ./deploy.sh frontend` skips only the pre-check — use it when the deploy itself fixes a failing prod. Keep both checks in any recreated script.
-- If `deploy.sh` is missing (fresh clone), recreate it from this skill's spec or ask the user — it is intentionally not committed.
+- Fresh clone: create `.deploy.env` with `DEPLOY_SERVER=user@host` (ask the user for the address).
 - `admin` target also runs `sudo -u www-data php artisan queue:restart` so the demo-platform queue worker (systemd unit `admin-esys-queue`, not pm2 — www-data has no nvm) picks up new code — keep that in any recreated script.
 - `admin` target runs `chmod -R ug=rwX storage`, which leaves the dev-runner SSH key `0660`; ssh refuses it. The script re-tightens `storage/app/dev-runner` with `find -type d → 700`, `find -type f → 600` — keep that in any recreated script. Never `chmod 600 <dir>` there: a directory without the `x` bit breaks `mkdir` in `DevRepos::issueDeployKey` (agent run dies with `mkdir(): Permission denied`).
 

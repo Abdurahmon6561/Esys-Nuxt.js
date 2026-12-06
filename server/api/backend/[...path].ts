@@ -7,8 +7,8 @@ const ALLOWED_POST_PATHS = new Set([
   AUDIT_LEAD_PATH,
 ]);
 const LEAD_POST_PATHS = new Set(["feedback", "pricing/leads", AUDIT_LEAD_PATH]);
-// Two calls per audit (page + speed); the backend also caps per hour.
-const isAuditRateLimited = createRateLimiter(60_000, 12);
+// Three calls per audit (page + speed + desktop shot); the backend also caps per hour.
+const isAuditRateLimited = createRateLimiter(60_000, 18);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FEEDBACK_RATE_LIMIT_WINDOW_MS = 60_000;

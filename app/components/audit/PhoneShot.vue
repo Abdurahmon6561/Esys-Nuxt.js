@@ -5,6 +5,8 @@ defineProps<{
   src: string | null;
   host: string;
   pending: boolean;
+  /** Without its own caption (inside the laptop + phone pair). */
+  bare?: boolean;
 }>();
 </script>
 
@@ -16,7 +18,7 @@ defineProps<{
         <span v-else class="phone__scan" aria-hidden="true" />
       </div>
     </div>
-    <figcaption class="phone__caption" :role="pending && !src ? 'status' : undefined">
+    <figcaption v-if="!bare" class="phone__caption" :role="pending && !src ? 'status' : undefined">
       {{ pending && !src ? $t("tools.audit.report.shotPending") : $t("tools.audit.report.shotCaption") }}
     </figcaption>
   </figure>

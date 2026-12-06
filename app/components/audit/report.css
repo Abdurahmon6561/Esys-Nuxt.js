@@ -186,18 +186,28 @@
   color: var(--color-text-secondary, #aab2c4);
 }
 
-/* The visitor's site on a phone: 4th column, spans the weights row too. */
-.report__head:has(.report__phone) {
-  grid-template-columns: auto minmax(0, 1fr) minmax(14rem, 0.7fr) auto;
+/* The visitor's site on a laptop + phone: right column across all rows;
+   the score parts drop under the verdict to make room. */
+.report__head:has(.report__devices) {
+  grid-template-columns: auto minmax(0, 1fr) minmax(15rem, 20rem);
 }
 
-.report__phone {
-  grid-column: 4;
-  grid-row: 1 / span 2;
+.report__devices {
+  grid-column: 3;
+  grid-row: 1 / span 3;
   align-self: center;
+  justify-self: end;
 }
 
-.report__head:has(.report__phone) .report__weights {
+.report__head:has(.report__devices) .report__parts {
+  grid-column: 1 / 3;
+}
+
+.report__head:has(.report__devices) .report__weights {
+  grid-column: 1 / 3;
+}
+
+.report__weights {
   grid-column: 1 / 4;
 }
 
@@ -401,17 +411,18 @@
 
 @media (max-width: 960px) {
   .report__head,
-  .report__head:has(.report__phone) {
+  .report__head:has(.report__devices) {
     grid-template-columns: auto minmax(0, 1fr);
   }
 
-  .report__phone {
+  .report__devices {
     grid-column: 1 / -1;
     grid-row: auto;
     justify-self: center;
   }
 
-  .report__head:has(.report__phone) .report__weights {
+  .report__head:has(.report__devices) .report__parts,
+  .report__head:has(.report__devices) .report__weights {
     grid-column: 1 / -1;
   }
 
@@ -443,9 +454,6 @@
     grid-column: 1 / -1;
   }
 
-  .report__phone {
-    width: 7rem;
-  }
 
   .report__parts {
     width: 100%;
