@@ -155,7 +155,7 @@ const onSubmitted = () => {
 .cmodal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 5, 26, 0.72);
+  background: rgba(var(--c-ground-rgb), 0.72);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -170,14 +170,14 @@ const onSubmitted = () => {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2.5rem 2.25rem;
-  background: rgba(16, 22, 40, 0.85);
+  background: rgba(var(--lt-panel-rgb, 16, 22, 40), calc(0.85 + var(--c-card-boost)));
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
   border-radius: 1.5rem;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 64px rgba(var(--c-shadow-rgb), calc(0.5 * var(--c-shadow-k))),
+    inset 0 1px 0 rgba(var(--c-fg-rgb), 0.08);
 }
 
 .cmodal__close {
@@ -188,21 +188,21 @@ const onSubmitted = () => {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  color: rgba(238, 241, 247, 0.65);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(var(--c-ink-rgb), calc(0.65 + 0.35 * var(--c-text-lift)));
+  background: rgba(var(--c-fg-rgb), 0.06);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
   border-radius: 999px;
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
 .cmodal__close:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--c-strong);
+  background: rgba(var(--c-fg-rgb), 0.12);
 }
 
 .cmodal__close:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -225,7 +225,7 @@ const onSubmitted = () => {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .cmodal__title {
@@ -233,14 +233,14 @@ const onSubmitted = () => {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .cmodal__subtitle {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .cmodal-enter-active,

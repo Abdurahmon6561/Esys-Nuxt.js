@@ -39,9 +39,9 @@ defineProps<{
   border-radius: 1.4rem;
   background: linear-gradient(160deg, #3a3f4a, #12151d 45%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(var(--c-fg-rgb), 0.08),
     0 0 0 1px #262a33,
-    0 24px 40px -18px rgba(0, 0, 0, 0.85);
+    0 24px 40px -18px rgba(var(--c-shadow-rgb), calc(0.85 * var(--c-shadow-k)));
 }
 
 .phone__screen {
@@ -86,8 +86,8 @@ defineProps<{
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent, rgba(154, 226, 214, 0.18) 85%, rgba(154, 226, 214, 0.6) 99%, transparent) 0 0 / 100% 30% no-repeat,
-    repeating-linear-gradient(180deg, rgba(169, 214, 229, 0.06) 0 0.5rem, transparent 0.5rem 1.4rem);
+    linear-gradient(180deg, transparent, rgba(var(--c-teal-soft-rgb), 0.18) 85%, rgba(var(--c-teal-soft-rgb), 0.6) 99%, transparent) 0 0 / 100% 30% no-repeat,
+    repeating-linear-gradient(180deg, rgba(var(--c-sky-rgb), 0.06) 0 0.5rem, transparent 0.5rem 1.4rem);
   animation: phone-scan 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
@@ -100,7 +100,7 @@ defineProps<{
   font-size: 0.75rem;
   line-height: 1.35;
   text-align: center;
-  color: rgba(238, 241, 247, 0.62);
+  color: rgba(var(--c-ink-rgb), calc(0.62 + 0.38 * var(--c-text-lift)));
 }
 
 @media (prefers-reduced-motion: reduce) {

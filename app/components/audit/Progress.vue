@@ -36,16 +36,16 @@ defineProps<{ host: string; speedDone: boolean }>();
   gap: 2rem 2.5rem;
   align-items: center;
   padding: 2rem;
-  border: 1px solid var(--color-border-subtle, rgba(255, 255, 255, 0.08));
+  border: 1px solid var(--color-border-subtle, rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k))));
   border-radius: 24px;
-  background: var(--color-surface-card, rgba(20, 28, 48, 0.45));
+  background: var(--color-surface-card, rgba(var(--c-card-rgb), calc(0.45 + var(--c-card-boost))));
 }
 
 .progress__title {
   margin: 0 0 1.25rem;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--c-strong);
   overflow-wrap: anywhere;
 }
 
@@ -62,7 +62,7 @@ defineProps<{ host: string; speedDone: boolean }>();
   align-items: center;
   gap: 0.75rem;
   font-size: 0.9375rem;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .progress__dot {
@@ -70,7 +70,7 @@ defineProps<{ host: string; speedDone: boolean }>();
   height: 0.75rem;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 2px solid #46e6e1;
+  border: 2px solid var(--c-accent);
 }
 
 .progress__step--active .progress__dot {
@@ -85,7 +85,7 @@ defineProps<{ host: string; speedDone: boolean }>();
 .progress__note {
   margin: 1.25rem 0 0;
   font-size: 0.8125rem;
-  color: rgba(238, 241, 247, 0.6);
+  color: rgba(var(--c-ink-rgb), calc(0.6 + 0.4 * var(--c-text-lift)));
 }
 
 .progress__bones {
@@ -97,7 +97,7 @@ defineProps<{ host: string; speedDone: boolean }>();
 .progress__bone {
   height: 3rem;
   border-radius: 12px;
-  background: linear-gradient(90deg, rgba(169, 214, 229, 0.05), rgba(169, 214, 229, 0.11), rgba(169, 214, 229, 0.05));
+  background: linear-gradient(90deg, rgba(var(--c-sky-rgb), 0.05), rgba(var(--c-sky-rgb), 0.11), rgba(var(--c-sky-rgb), 0.05));
   background-size: 200% 100%;
   animation: shimmer 1.6s linear infinite;
 }
@@ -107,7 +107,7 @@ defineProps<{ host: string; speedDone: boolean }>();
 .progress__bone:nth-child(4) { width: 76%; }
 
 @keyframes pulse {
-  50% { box-shadow: 0 0 0 5px rgba(70, 230, 225, 0.18); }
+  50% { box-shadow: 0 0 0 5px rgba(var(--c-accent-rgb), 0.18); }
 }
 
 @keyframes shimmer {

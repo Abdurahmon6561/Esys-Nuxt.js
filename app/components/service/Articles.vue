@@ -41,8 +41,8 @@ const items = computed(() => (props.context?.articles || []).slice(0, limit.valu
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 

@@ -100,8 +100,8 @@ const cardText = (item) => plainText(item.short_text);
 
 <style scoped>
 .hservices {
-  background: var(--color-ground, #05051a);
-  color: var(--color-text-primary, #eef1f7);
+  background: var(--color-ground, var(--c-ground));
+  color: var(--color-text-primary, var(--c-ink));
 }
 
 .hservices__inner {
@@ -112,7 +112,7 @@ const cardText = (item) => plainText(item.short_text);
 
 .hservices__error {
   margin: 0;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 /* Mobile-first. Placement rules live only inside their own range: a span
@@ -175,8 +175,8 @@ const cardText = (item) => plainText(item.short_text);
   gap: 0.875rem;
   padding: 1.75rem;
   border-radius: 1.25rem;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -193,7 +193,7 @@ const cardText = (item) => plainText(item.short_text);
   height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #46e6e1, rgba(70, 230, 225, 0));
+  background: linear-gradient(90deg, var(--c-accent), rgba(var(--c-accent-rgb), 0));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -202,13 +202,13 @@ const cardText = (item) => plainText(item.short_text);
 }
 
 .hservices__card:hover {
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
   transform: translateY(-4px);
 }
 
 .hservices__card:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -224,7 +224,7 @@ const cardText = (item) => plainText(item.short_text);
   font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--c-strong);
   text-wrap: balance;
   hyphens: manual;
   overflow-wrap: normal;
@@ -239,7 +239,7 @@ const cardText = (item) => plainText(item.short_text);
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
   text-wrap: pretty;
 }
 
@@ -250,9 +250,9 @@ const cardText = (item) => plainText(item.short_text);
   justify-content: center;
   width: 2.5rem;
   height: 2.5rem;
-  border: 1px solid rgba(169, 214, 229, 0.25);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.25 * var(--c-line-k)));
   border-radius: 50%;
-  color: #a9d6e5;
+  color: var(--c-sky);
   transition: border-color 0.25s ease, background 0.25s ease;
 }
 
@@ -263,8 +263,8 @@ const cardText = (item) => plainText(item.short_text);
 }
 
 .hservices__card:hover .hservices__more {
-  border-color: #46e6e1;
-  background: rgba(70, 230, 225, 0.1);
+  border-color: var(--c-accent);
+  background: rgba(var(--c-accent-rgb), 0.1);
 }
 
 .hservices__card:hover .hservices__more svg {
@@ -283,22 +283,22 @@ const cardText = (item) => plainText(item.short_text);
   align-items: center;
   gap: 0.5rem;
   padding: 0.875rem 2rem;
-  border: 1px solid rgba(238, 241, 247, 0.4);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.4 * var(--c-line-k)));
   border-radius: 999px;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
-  color: #eef1f7;
+  color: var(--c-ink);
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .hservices__all:hover {
-  border-color: #eef1f7;
-  background: rgba(238, 241, 247, 0.08);
+  border-color: var(--c-ink);
+  background: rgba(var(--c-ink-rgb), 0.08);
 }
 
 .hservices__all:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -313,9 +313,9 @@ const cardText = (item) => plainText(item.short_text);
   border-radius: 1.25rem;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0.04) 40%,
-    rgba(255, 255, 255, 0.09) 50%,
-    rgba(255, 255, 255, 0.04) 60%
+    rgba(var(--c-fg-rgb), 0.04) 40%,
+    rgba(var(--c-fg-rgb), 0.09) 50%,
+    rgba(var(--c-fg-rgb), 0.04) 60%
   );
   background-size: 200% 100%;
   animation: hservices-shimmer 1.4s ease infinite;

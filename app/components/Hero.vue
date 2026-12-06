@@ -107,7 +107,7 @@ onBeforeUnmount(() => {
   background:
     radial-gradient(120% 80% at 50% 120%, #0a0a0a 0%, #050505 60%, #050505 100%),
     #050505;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 /* Static stars also carry the atmosphere when WebGL is unavailable. */
@@ -118,9 +118,9 @@ onBeforeUnmount(() => {
   pointer-events: none;
   opacity: 0.42;
   background-image:
-    radial-gradient(1px 1px at 17px 31px, #c3cad8 65%, transparent),
-    radial-gradient(1px 1px at 113px 157px, #46e6e1 65%, transparent),
-    radial-gradient(1px 1px at 211px 73px, #eef1f7 65%, transparent);
+    radial-gradient(1px 1px at 17px 31px, var(--c-ink-1) 65%, transparent),
+    radial-gradient(1px 1px at 113px 157px, var(--c-accent) 65%, transparent),
+    radial-gradient(1px 1px at 211px 73px, var(--c-ink) 65%, transparent);
   background-size: 251px 239px, 337px 311px, 419px 367px;
   mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 85%, transparent);
 }
@@ -173,14 +173,14 @@ onBeforeUnmount(() => {
   background:
     radial-gradient(
       70% 55% at 4% 104%,
-      rgba(70, 230, 225, 0.55) 0%,
+      rgba(var(--c-accent-rgb), 0.55) 0%,
       rgba(40, 175, 190, 0.28) 30%,
       rgba(15, 90, 110, 0.08) 58%,
       rgba(0, 0, 0, 0) 78%
     ),
     radial-gradient(
       70% 55% at 96% 104%,
-      rgba(70, 230, 225, 0.55) 0%,
+      rgba(var(--c-accent-rgb), 0.55) 0%,
       rgba(40, 175, 190, 0.28) 30%,
       rgba(15, 90, 110, 0.08) 58%,
       rgba(0, 0, 0, 0) 78%
@@ -254,10 +254,10 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: clamp(1rem, 2vw, 1.375rem);
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
-.btn:focus-visible { outline: 2px solid #46e6e1; outline-offset: 4px; }
+.btn:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
 
 /* Actions */
 .hero__actions {
@@ -284,24 +284,24 @@ onBeforeUnmount(() => {
 }
 
 .btn--primary {
-  background: #eef1f7;
-  border: 1px solid #eef1f7;
-  color: #0a0a2e;
+  background: var(--c-ink);
+  border: 1px solid var(--c-ink);
+  color: var(--c-on-fill);
 }
 
 .btn--primary:hover {
-  background: #fff;
+  background: var(--c-fill);
 }
 
 .btn--ghost {
   background: transparent;
-  color: #eef1f7;
-  border: 1px solid rgba(238, 241, 247, 0.4);
+  color: var(--c-ink);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.4 * var(--c-line-k)));
 }
 
 .btn--ghost:hover {
-  border-color: #eef1f7;
-  background: rgba(238, 241, 247, 0.08);
+  border-color: var(--c-ink);
+  background: rgba(var(--c-ink-rgb), 0.08);
 }
 
 /* ---------- Bottom fade into Portfolio (#05051a) ---------- */
@@ -314,9 +314,42 @@ onBeforeUnmount(() => {
   background: linear-gradient(
     to bottom,
     rgba(5, 5, 5, 0) 0%,
-    rgba(5, 5, 26, 0.55) 45%,
-    #05051a 100%
+    rgba(var(--c-ground-rgb), 0.55) 45%,
+    var(--c-ground) 100%
   );
+}
+
+/* ---------- Light theme: daylight sky, same layers ---------- */
+html[data-theme="light"] .hero {
+  background:
+    radial-gradient(120% 80% at 50% 120%, #e4eef2 0%, #eef2f7 60%, #eef2f7 100%),
+    #eef2f7;
+}
+html[data-theme="light"] .hero__grain-drift {
+  mix-blend-mode: multiply;
+}
+html[data-theme="light"] .hero__grain {
+  opacity: 0.07;
+}
+/* Screen blending cannot lighten paper: multiply a soft teal haze instead */
+html[data-theme="light"] .hero__glow {
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(70% 55% at 4% 104%, rgba(70, 200, 195, 0.32) 0%, rgba(120, 205, 215, 0.16) 34%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(70% 55% at 96% 104%, rgba(70, 200, 195, 0.32) 0%, rgba(120, 205, 215, 0.16) 34%, rgba(255, 255, 255, 0) 76%);
+}
+/* Upper atmosphere: a cool blue deepening toward the top edge */
+html[data-theme="light"] .hero__scrim {
+  background: linear-gradient(
+    to bottom,
+    #d6e2ee 0%,
+    rgba(214, 226, 238, 0.7) 18%,
+    rgba(214, 226, 238, 0.25) 45%,
+    rgba(214, 226, 238, 0) 72%
+  );
+}
+html[data-theme="light"] .hero__stars {
+  opacity: 0.3;
 }
 
 /* Respect reduced-motion: keep background visible, freeze animation.

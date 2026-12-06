@@ -122,8 +122,8 @@ const isExternalLink = computed(() => {
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -142,8 +142,8 @@ const isExternalLink = computed(() => {
 .hero__media {
   overflow: hidden;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .hero__img {
@@ -165,14 +165,14 @@ const isExternalLink = computed(() => {
   padding: 0.9rem 2rem;
   border: none;
   border-radius: 999px;
-  background: #ffffff;
-  color: #05051a;
+  background: var(--c-fill);
+  color: var(--c-on-fill);
   font-family: inherit;
   font-size: 1rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(var(--c-shadow-rgb), calc(0.25 * var(--c-shadow-k)));
   transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -184,8 +184,8 @@ const isExternalLink = computed(() => {
 
 .hero__cta:hover {
   transform: translateY(-2px);
-  background: #f0f3f7;
-  box-shadow: 0 10px 28px rgba(70, 230, 225, 0.2);
+  background: var(--c-fill-hover);
+  box-shadow: 0 10px 28px rgba(var(--c-accent-rgb), 0.2);
 }
 
 .hero__cta:hover svg {
@@ -193,7 +193,7 @@ const isExternalLink = computed(() => {
 }
 
 .hero__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 

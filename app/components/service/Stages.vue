@@ -50,8 +50,8 @@ const items = computed(() =>
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -73,8 +73,8 @@ const items = computed(() =>
   gap: 1rem;
   padding: 2rem 2.25rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   transition:
     transform 0.35s ease,
@@ -84,8 +84,8 @@ const items = computed(() =>
 
 .scard:hover {
   transform: translateY(-3px);
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .stages__top {
@@ -106,23 +106,23 @@ const items = computed(() =>
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 .scard__title {
   margin: 0;
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .stages__duration {
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: #a9d6e5;
-  background: rgba(42, 111, 151, 0.2);
-  border: 1px solid rgba(42, 111, 151, 0.35);
+  color: var(--c-sky);
+  background: rgba(var(--c-deep-rgb), 0.2);
+  border: 1px solid rgba(var(--c-deep-rgb), 0.35);
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   white-space: nowrap;
@@ -132,7 +132,7 @@ const items = computed(() =>
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 @media (max-width: 640px) {

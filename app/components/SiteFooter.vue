@@ -1,4 +1,11 @@
 <script setup>
+// Footer mesh palette per theme: night navy, or a pale sky/teal for light.
+const { theme } = useTheme();
+const meshColors = computed(() =>
+  theme.value === "light"
+    ? ["#f3f5f9", "#e4edf4", "#cfe3ec", "#b9dbe2"]
+    : ["#05050f", "#0a0a2e", "#13244a", "#1b3a6b"],
+);
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
 const localePath = useLocalePath();
@@ -102,7 +109,7 @@ onBeforeUnmount(() => {
   <footer ref="sectionRef" class="footer">
     <ClientOnly>
       <UiMeshGradientBg
-        :colors="['#05050f', '#0a0a2e', '#13244a', '#1b3a6b']"
+        :colors="meshColors"
         :speed="0.35"
       />
     </ClientOnly>
@@ -192,9 +199,17 @@ onBeforeUnmount(() => {
         <img
           src="/images/logo.webp"
           :alt="brand"
-          class="footer__brand-logo"
+          class="footer__brand-logo logo-dark"
           width="294"
           height="94"
+          loading="lazy"
+        />
+        <img
+          src="/images/logo-color.svg"
+          :alt="brand"
+          class="footer__brand-logo logo-light"
+          width="144"
+          height="48"
           loading="lazy"
         />
         <nav class="footer__nav" :aria-label="brand">
@@ -243,8 +258,8 @@ onBeforeUnmount(() => {
   position: relative;
   width: 100%;
   overflow: hidden;
-  background: var(--color-ground, #05051a);
-  color: var(--color-text-primary, #eef1f7);
+  background: var(--color-ground, var(--c-ground));
+  color: var(--color-text-primary, var(--c-ink));
   --mx: 50%;
   --my: 50%;
 }
@@ -257,7 +272,7 @@ onBeforeUnmount(() => {
   z-index: 1;
   height: 28vh;
   pointer-events: none;
-  background: linear-gradient(to bottom, #05051a 0%, rgba(5, 5, 26, 0) 100%);
+  background: linear-gradient(to bottom, var(--c-ground) 0%, rgba(var(--c-ground-rgb), 0) 100%);
 }
 
 .footer__noise {
@@ -279,8 +294,8 @@ onBeforeUnmount(() => {
   pointer-events: none;
   background: radial-gradient(
     420px circle at var(--mx) var(--my),
-    rgba(169, 214, 229, 0.18),
-    rgba(169, 214, 229, 0) 70%
+    rgba(var(--c-sky-rgb), 0.18),
+    rgba(var(--c-sky-rgb), 0) 70%
   );
   mix-blend-mode: screen;
   transition: background 0.12s ease-out;
@@ -306,7 +321,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(169, 214, 229, 0.75);
+  color: rgba(var(--c-sky-rgb), calc(0.75 + 0.25 * var(--c-text-lift)));
 }
 
 .footer__prompt {
@@ -316,8 +331,8 @@ onBeforeUnmount(() => {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #ffffff;
-  background: linear-gradient(180deg, #ffffff 0%, rgba(238, 241, 247, 0.55) 100%);
+  color: var(--c-strong);
+  background: linear-gradient(180deg, var(--c-strong) 0%, rgba(var(--c-ink-rgb), 0.55) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -326,7 +341,7 @@ onBeforeUnmount(() => {
 @supports not (background-clip: text) {
   .footer__prompt {
     -webkit-text-fill-color: initial;
-    color: #ffffff;
+    color: var(--c-strong);
   }
 }
 
@@ -361,30 +376,30 @@ onBeforeUnmount(() => {
 
 .footer__btn--primary {
   border: none;
-  background: #eef1f7;
-  color: #05051a;
+  background: var(--c-ink);
+  color: var(--c-on-fill);
 }
 
 .footer__btn--primary:hover,
 .footer__btn--primary:focus-visible {
   transform: scale(1.04);
-  box-shadow: 0 0 32px rgba(70, 230, 225, 0.45);
+  box-shadow: 0 0 32px rgba(var(--c-accent-rgb), 0.45);
 }
 
 .footer__btn--ghost {
   background: transparent;
-  border: 1px solid rgba(238, 241, 247, 0.25);
-  color: rgba(238, 241, 247, 0.85);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.25 * var(--c-line-k)));
+  color: rgba(var(--c-ink-rgb), calc(0.85 + 0.15 * var(--c-text-lift)));
 }
 
 .footer__btn--ghost:hover,
 .footer__btn--ghost:focus-visible {
-  border-color: rgba(169, 214, 229, 0.6);
-  color: #ffffff;
+  border-color: rgba(var(--c-sky-rgb), calc(0.6 * var(--c-line-k)));
+  color: var(--c-strong);
 }
 
 .footer__btn:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -396,7 +411,7 @@ onBeforeUnmount(() => {
   align-items: baseline;
   gap: 1.5rem 3rem;
   padding: 2rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .footer__services-title {
@@ -405,7 +420,7 @@ onBeforeUnmount(() => {
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(169, 214, 229, 0.75);
+  color: rgba(var(--c-sky-rgb), calc(0.75 + 0.25 * var(--c-text-lift)));
 }
 
 .footer__services-nav {
@@ -421,7 +436,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 1.5rem;
   padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .footer__brand-logo {
@@ -444,14 +459,14 @@ onBeforeUnmount(() => {
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.75rem;
-  color: rgba(238, 241, 247, 0.55);
+  color: rgba(var(--c-ink-rgb), calc(0.55 + 0.45 * var(--c-text-lift)));
   transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 
 .footer__social:hover,
 .footer__social:focus-visible {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--c-strong);
+  background: rgba(var(--c-fg-rgb), 0.08);
   transform: translateY(-2px);
   outline: none;
 }
@@ -466,14 +481,14 @@ onBeforeUnmount(() => {
 .footer__link {
   font-size: 0.9375rem;
   font-weight: 500;
-  color: rgba(238, 241, 247, 0.7);
+  color: rgba(var(--c-ink-rgb), calc(0.7 + 0.3 * var(--c-text-lift)));
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 .footer__link:hover,
 .footer__link:focus-visible {
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 @media (max-width: 640px) {
@@ -513,8 +528,8 @@ onBeforeUnmount(() => {
   color: transparent;
   background: linear-gradient(
     180deg,
-    rgba(238, 241, 247, 0.16),
-    rgba(238, 241, 247, 0.02) 70%,
+    rgba(var(--c-ink-rgb), 0.16),
+    rgba(var(--c-ink-rgb), 0.02) 70%,
     transparent
   );
   -webkit-background-clip: text;
@@ -531,14 +546,14 @@ onBeforeUnmount(() => {
   gap: 0.75rem;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   text-align: center;
 }
 
 .footer__copy {
   margin: 0;
   font-size: 0.8125rem;
-  color: rgba(238, 241, 247, 0.5);
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
 
 @media (max-width: 560px) {
@@ -561,5 +576,17 @@ onBeforeUnmount(() => {
     transform: none;
     box-shadow: none;
   }
+}
+
+/* Light theme: screen blending cannot tint paper, so the cursor light multiplies */
+.footer__brand-logo.logo-light { display: none; }
+html[data-theme="light"] .footer__brand-logo.logo-dark { display: none; }
+html[data-theme="light"] .footer__brand-logo.logo-light { display: block; }
+html[data-theme="light"] .footer__spotlight {
+  mix-blend-mode: multiply;
+}
+html[data-theme="light"] .footer__noise {
+  opacity: 0.1;
+  mix-blend-mode: multiply;
 }
 </style>

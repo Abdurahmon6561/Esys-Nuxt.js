@@ -100,8 +100,8 @@ useHead(() => ({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -116,7 +116,7 @@ useHead(() => ({
   max-width: 46ch;
   font-size: clamp(1.1rem, 2.2vw, 1.35rem);
   line-height: 1.65;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .about__section {
@@ -136,11 +136,11 @@ useHead(() => ({
   display: flex;
   gap: 2rem;
   padding: 1.75rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .step:first-child {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .step__num {
@@ -149,7 +149,7 @@ useHead(() => ({
   font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  color: rgba(169, 214, 229, 0.55);
+  color: rgba(var(--c-sky-rgb), calc(0.55 + 0.45 * var(--c-text-lift)));
   padding-top: 0.2rem;
 }
 
@@ -157,7 +157,7 @@ useHead(() => ({
   margin: 0 0 0.5rem;
   font-size: clamp(1.1rem, 2vw, 1.3rem);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .step__text {
@@ -165,7 +165,7 @@ useHead(() => ({
   max-width: 62ch;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 /* ── Values ── */
@@ -178,22 +178,22 @@ useHead(() => ({
 .value {
   padding: 2rem 1.75rem;
   border-radius: 20px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .value__title {
   margin: 0 0 0.75rem;
   font-size: 1.125rem;
   font-weight: 600;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .value__text {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 @media (max-width: 640px) {

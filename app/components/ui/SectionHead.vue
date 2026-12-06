@@ -32,7 +32,7 @@ defineProps({
   gap: 2rem;
   margin: 0 0 4rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(169, 214, 229, 0.14);
+  border-bottom: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
 }
 
 .shead__text {
@@ -45,7 +45,7 @@ defineProps({
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .shead__title {
@@ -54,14 +54,14 @@ defineProps({
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .shead__subtitle {
   margin: 0;
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 @media (max-width: 640px) {

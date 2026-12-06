@@ -45,6 +45,6 @@ defineProps<{ status: CheckStatus; label: string }>();
 .mark--good { --mark-color: var(--audit-good); }
 .mark--warn { --mark-color: var(--audit-warn); }
 .mark--fail { --mark-color: var(--audit-fail); }
-.mark--info { --mark-color: var(--color-sky, #a9d6e5); }
-.mark--skipped { --mark-color: rgba(238, 241, 247, 0.5); }
+.mark--info { --mark-color: var(--c-sky); }
+.mark--skipped { --mark-color: rgba(var(--c-ink-rgb), 0.5); }
 </style>

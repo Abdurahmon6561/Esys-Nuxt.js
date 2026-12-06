@@ -81,16 +81,16 @@ async function submit() {
 </template>
 
 <style scoped>
-.estimate { scroll-margin-top: 110px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; border-top: 1px solid #34415c; padding-top: 4rem; }
-h2 { font-size: clamp(2rem,4vw,3rem); line-height: 1.1; margin: 0 0 1.5rem; } p { color: #bcc8dc; line-height: 1.7; } .channels { display: grid; gap: .5rem; margin-top: 2rem; } a { color: #b6e7fa; text-underline-offset: 4px; } .channels a { display:flex; align-items:center; min-height:44px; width:fit-content; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } label { display: grid; gap: .6rem; font-size: .9rem; } .full { grid-column: 1/-1; } input,select,textarea { caret-color:#b6e7fa; width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: .9rem; color: #fff; background: #131c31; border: 1px solid #50617f; border-radius: 8px; } option { background: #131c31; } textarea { resize: vertical; } fieldset { border: 1px solid #50617f; border-radius: 8px; padding: 1rem; } .check { display: inline-flex; align-items: center; margin-right: 1.5rem; margin-top: .5rem; } .check input { width: 1.1rem; height: 1.1rem; }
+.estimate { scroll-margin-top: 110px; display: grid; grid-template-columns: 1fr 1.3fr; gap: 4rem; border-top: 1px solid var(--c-line-strong); padding-top: 4rem; }
+h2 { font-size: clamp(2rem,4vw,3rem); line-height: 1.1; margin: 0 0 1.5rem; } p { color: var(--lt-ink-2, #bcc8dc); line-height: 1.7; } .channels { display: grid; gap: .5rem; margin-top: 2rem; } a { color: var(--c-ice); text-underline-offset: 4px; } .channels a { display:flex; align-items:center; min-height:44px; width:fit-content; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; } label { display: grid; gap: .6rem; font-size: .9rem; } .full { grid-column: 1/-1; } input,select,textarea { caret-color:var(--c-ice); width: 100%; min-width: 0; box-sizing: border-box; font: inherit; padding: .9rem; color: var(--c-strong); background: var(--lt-field, #131c31); border: 1px solid var(--c-ink-5); border-radius: 8px; } option { background: var(--lt-field, #131c31); } textarea { resize: vertical; } fieldset { border: 1px solid var(--c-ink-5); border-radius: 8px; padding: 1rem; } .check { display: inline-flex; align-items: center; margin-right: 1.5rem; margin-top: .5rem; } .check input { width: 1.1rem; height: 1.1rem; }
 .required-note { margin:0 0 1rem; font-size:.85rem; }
-.selection-summary { border-top:1px solid #34415c; padding-top:1rem; margin-top:1.5rem; }
+.selection-summary { border-top:1px solid var(--c-line-strong); padding-top:1rem; margin-top:1.5rem; }
 .selection-summary p { margin:.5rem 0; font-size:.85rem; font-variant-numeric:tabular-nums; }
 .extra-details { margin-top:1.5rem; }
-.extra-details summary { cursor:pointer; color:#b6e7fa; padding:.75rem 0; min-height:44px; box-sizing:border-box; }
+.extra-details summary { cursor:pointer; color:var(--c-ice); padding:.75rem 0; min-height:44px; box-sizing:border-box; }
 .extra-details .form-grid { margin-top:1rem; }
-input::placeholder,textarea::placeholder { color:#b4c6df; opacity:1; }
+input::placeholder,textarea::placeholder { color:var(--c-ink-3b); opacity:1; }
 select {
     appearance: none;
     padding-inline-end: 2.75rem;
@@ -102,6 +102,6 @@ select {
 @media (forced-colors: active) {
     select { appearance: auto; background-image: none; }
 }
-.actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; } button { font: inherit; padding: 1rem 1.3rem; border-radius: 9px; border: 0; cursor: pointer; } .primary { background: #b6e7fa; color: #09172c; font-weight: 600; } button:disabled { opacity: .5; cursor: default; } .privacy { font-size: .8rem; } .error { color: #ffbdc2; } .success { border: 1px solid #93c9b8; padding: 2rem; border-radius: 10px; } :focus-visible { outline: 3px solid #b6e7fa; outline-offset: 3px; }
+.actions { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; } button { font: inherit; padding: 1rem 1.3rem; border-radius: 9px; border: 0; cursor: pointer; } .primary { background: var(--c-ice); color: var(--lt-on-fill, #09172c); font-weight: 600; } button:disabled { opacity: .5; cursor: default; } .privacy { font-size: .8rem; } .error { color: var(--lt-danger, #ffbdc2); } .success { border: 1px solid #93c9b8; padding: 2rem; border-radius: 10px; } :focus-visible { outline: 3px solid var(--c-ice); outline-offset: 3px; }
 @media(max-width:750px) { .estimate { grid-template-columns: 1fr; gap: 2rem; } } @media(max-width:450px) { .form-grid { grid-template-columns: 1fr; } }
 </style>

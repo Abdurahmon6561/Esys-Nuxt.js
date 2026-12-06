@@ -206,10 +206,10 @@ useHead(() => ({
   gap: 0.375rem;
   min-height: 2.5rem;
   padding: 0.5rem 1rem;
-  border: 1px solid rgba(238, 241, 247, 0.16);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.16 * var(--c-line-k)));
   border-radius: 999px;
   font-size: 0.875rem;
-  color: #c3cad8;
+  color: var(--c-ink-1);
   font-weight: 400;
   text-decoration: none;
   transition: border-color 0.2s, color 0.2s, background-color 0.2s;
@@ -217,19 +217,19 @@ useHead(() => ({
 
 .filter .filter__chip:hover,
 .filter .filter__chip:focus-visible {
-  border-color: #46e6e1;
-  color: #eef1f7;
+  border-color: var(--c-accent);
+  color: var(--c-ink);
 }
 
 .filter .filter__chip--active {
-  border-color: #46e6e1;
-  background: rgba(70, 230, 225, 0.12);
-  color: #eef1f7;
+  border-color: var(--c-accent);
+  background: rgba(var(--c-accent-rgb), 0.12);
+  color: var(--c-ink);
 }
 
 .filter__count {
   font-size: 0.75rem;
-  color: #9aa3b5;
+  color: var(--c-ink-4);
   font-variant-numeric: tabular-nums;
 }
 </style>

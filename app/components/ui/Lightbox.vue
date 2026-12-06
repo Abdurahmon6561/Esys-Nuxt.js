@@ -164,7 +164,7 @@ watch(
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background: rgba(5, 5, 26, 0.94);
+  background: rgba(var(--c-ground-rgb), 0.94);
   backdrop-filter: blur(6px);
 }
 
@@ -185,12 +185,12 @@ watch(
   height: auto;
   object-fit: contain;
   border-radius: 0.75rem;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 24px 80px rgba(var(--c-shadow-rgb), calc(0.5 * var(--c-shadow-k)));
 }
 
 .lightbox__counter {
   font-size: 0.875rem;
-  color: #a9d6e5;
+  color: var(--c-sky);
   letter-spacing: 0.02em;
 }
 
@@ -201,9 +201,9 @@ watch(
   align-items: center;
   justify-content: center;
   padding: 0.75rem;
-  color: #eef1f7;
-  background: rgba(238, 241, 247, 0.1);
-  border: 1px solid rgba(238, 241, 247, 0.14);
+  color: var(--c-ink);
+  background: rgba(var(--c-ink-rgb), 0.1);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.14 * var(--c-line-k)));
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease;
@@ -211,13 +211,13 @@ watch(
 
 .lightbox__close:hover,
 .lightbox__nav:hover {
-  background: rgba(238, 241, 247, 0.2);
+  background: rgba(var(--c-ink-rgb), 0.2);
   transform: scale(1.05);
 }
 
 .lightbox__close:focus-visible,
 .lightbox__nav:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
 

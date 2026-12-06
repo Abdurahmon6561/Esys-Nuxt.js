@@ -118,10 +118,10 @@ async function submit(event: Event) {
   gap: 2rem 3rem;
   padding: 2.25rem;
   border-radius: 24px;
-  border: 1px solid rgba(169, 214, 229, 0.22);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.22 * var(--c-line-k)));
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(26, 171, 154, 0.16), transparent 60%),
-    rgba(20, 28, 48, 0.5);
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--c-teal-rgb), 0.16), transparent 60%),
+    rgba(var(--c-card-rgb), calc(0.5 + var(--c-card-boost)));
 }
 
 .lead__title {
@@ -129,7 +129,7 @@ async function submit(event: Event) {
   font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   font-weight: 700;
   line-height: 1.15;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .lead__focus {
@@ -140,7 +140,7 @@ async function submit(event: Event) {
   margin: 0 0 0.75rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
   overflow-wrap: anywhere;
 }
 
@@ -158,7 +158,7 @@ async function submit(event: Event) {
   gap: 0.6rem;
   font-size: 0.9375rem;
   line-height: 1.4;
-  color: #d5dce8;
+  color: var(--c-ink-0);
 }
 
 .lead__focus-list li::before {
@@ -167,18 +167,18 @@ async function submit(event: Event) {
   height: 0.55rem;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--audit-warn, #f5c26b);
+  background: var(--audit-warn, var(--c-warn));
   transform: translateY(-0.05rem);
 }
 
 .lead__focus-list .lead__focus-item--fail::before {
-  background: var(--audit-fail, #ff8f8f);
+  background: var(--audit-fail, var(--c-danger-2));
 }
 
 .lead__focus-more {
   margin: 0.65rem 0 0;
   font-size: 0.8125rem;
-  color: rgba(238, 241, 247, 0.62);
+  color: rgba(var(--c-ink-rgb), calc(0.62 + 0.38 * var(--c-text-lift)));
 }
 
 .lead__text {
@@ -186,7 +186,7 @@ async function submit(event: Event) {
   max-width: 44ch;
   font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--color-text-secondary, #aab2c4);
+  color: var(--color-text-secondary, var(--c-ink-2));
 }
 
 .lead__form {
@@ -201,28 +201,28 @@ async function submit(event: Event) {
   gap: 0.4rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #d5dce8;
+  color: var(--c-ink-0);
 }
 
 .lead__field input {
   padding: 0.85rem 1rem;
-  border: 1px solid rgba(169, 214, 229, 0.25);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.25 * var(--c-line-k)));
   border-radius: 12px;
-  background: rgba(8, 10, 36, 0.8);
+  background: rgba(var(--lt-panel-rgb, 8, 10, 36), calc(0.8 + var(--c-card-boost)));
   font: inherit;
   font-size: 1rem;
   font-weight: 400;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .lead__field input::placeholder {
-  color: rgba(238, 241, 247, 0.5);
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
 
 .lead__field input:focus {
   outline: none;
-  border-color: #46e6e1;
-  box-shadow: 0 0 0 3px rgba(70, 230, 225, 0.14);
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 3px rgba(var(--c-accent-rgb), 0.14);
 }
 
 .lead__submit {
@@ -230,19 +230,19 @@ async function submit(event: Event) {
   padding: 0.95rem 1.5rem;
   border: 0;
   border-radius: 999px;
-  background: #b6e7fa;
+  background: var(--c-ice);
   font: inherit;
   font-weight: 700;
-  color: #07142a;
+  color: var(--c-on-fill);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
-.lead__submit:hover:not(:disabled) { background: #ffffff; }
+.lead__submit:hover:not(:disabled) { background: var(--c-fill); }
 .lead__submit:disabled { opacity: 0.7; cursor: progress; }
 
 .lead__submit:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -254,11 +254,11 @@ async function submit(event: Event) {
 }
 
 .lead__error { color: var(--audit-fail); }
-.lead__privacy { color: rgba(238, 241, 247, 0.55); }
+.lead__privacy { color: rgba(var(--c-ink-rgb), calc(0.55 + 0.45 * var(--c-text-lift))); }
 
 .lead__error a,
 .lead__privacy a {
-  color: var(--color-sky, #a9d6e5);
+  color: var(--color-sky, var(--c-sky));
   text-underline-offset: 3px;
 }
 
@@ -268,7 +268,7 @@ async function submit(event: Event) {
   padding: 1.25rem 1.5rem;
   border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--audit-good) 45%, transparent);
-  color: #e8fff5;
+  color: var(--lt-ink, #e8fff5);
 }
 
 @media (max-width: 860px) {

@@ -70,8 +70,8 @@ defineProps({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -83,7 +83,7 @@ defineProps({
 
 .page__error {
   text-align: center;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 /* Intro copy sits under the section header, mirroring its left alignment
@@ -93,7 +93,7 @@ defineProps({
   margin: -2.5rem 0 4rem;
   font-size: 1.05rem;
   line-height: 1.7;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .page__intro p {
@@ -105,14 +105,14 @@ defineProps({
 }
 
 .page__intro :deep(a) {
-  color: #a9d6e5;
+  color: var(--c-sky);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .page__intro :deep(a):hover {
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .page__grid {

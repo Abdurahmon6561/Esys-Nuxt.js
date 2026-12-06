@@ -178,16 +178,16 @@ useHead(() => ({
   padding: 0.85rem 2.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #eef1f7;
+  color: var(--c-ink);
   background: transparent;
-  border: 1px solid rgba(169, 214, 229, 0.3);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
   border-radius: 999px;
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .blog__more:hover:not(:disabled) {
-  border-color: #46e6e1;
+  border-color: var(--c-accent);
   transform: translateY(-2px);
 }
 

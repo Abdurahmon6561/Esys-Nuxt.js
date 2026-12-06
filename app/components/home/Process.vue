@@ -102,8 +102,8 @@ const timelineRows = computed(() => {
 
 <style scoped>
 .hprocess {
-  background: var(--color-ground, #05051a);
-  color: var(--color-text-primary, #eef1f7);
+  background: var(--color-ground, var(--c-ground));
+  color: var(--color-text-primary, var(--c-ink));
 }
 
 .hprocess__inner {
@@ -130,7 +130,7 @@ const timelineRows = computed(() => {
   column-gap: 1.25rem;
   row-gap: 0.5rem;
   padding: 1.25rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
 }
 
 .hprocess__num {
@@ -142,8 +142,8 @@ const timelineRows = computed(() => {
   border-radius: 50%;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #05051a;
-  background: linear-gradient(135deg, #a9d6e5, #46e6e1);
+  color: var(--c-on-fill);
+  background: linear-gradient(135deg, var(--c-sky), var(--c-accent));
 }
 
 .hprocess__step-title {
@@ -152,7 +152,7 @@ const timelineRows = computed(() => {
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .hprocess__step-text {
@@ -160,7 +160,7 @@ const timelineRows = computed(() => {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 /* ── Timeline ── */
@@ -168,8 +168,8 @@ const timelineRows = computed(() => {
   margin-top: 2.5rem;
   padding: 2rem;
   border-radius: 1.25rem;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .hprocess__timeline-title {
@@ -178,7 +178,7 @@ const timelineRows = computed(() => {
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .hprocess__timeline {
@@ -196,7 +196,7 @@ const timelineRows = computed(() => {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.875rem;
-  border-bottom: 1px solid rgba(169, 214, 229, 0.1);
+  border-bottom: 1px solid rgba(var(--c-sky-rgb), calc(0.1 * var(--c-line-k)));
 }
 
 .hprocess__timeline-item:last-child {
@@ -208,24 +208,24 @@ const timelineRows = computed(() => {
   min-width: 0;
   font-size: 1rem;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .hprocess__timeline-value {
   flex-shrink: 0;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #46e6e1;
+  color: var(--c-accent);
   white-space: nowrap;
 }
 
 .hprocess__timeline-price {
   margin-right: 0.75rem;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .hprocess__pricing-link {
-  color: #46e6e1;
+  color: var(--c-accent);
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -233,14 +233,14 @@ const timelineRows = computed(() => {
 }
 
 .hprocess__pricing-link:hover {
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .hprocess__price-note {
   margin: 1.5rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 /* ── CTA ── */
@@ -260,18 +260,18 @@ const timelineRows = computed(() => {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.2;
-  color: #0a0a2e;
-  background: #eef1f7;
+  color: var(--c-on-fill);
+  background: var(--c-ink);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .hprocess__cta:hover {
-  background: #fff;
+  background: var(--c-fill);
 }
 
 .hprocess__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 

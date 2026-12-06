@@ -117,7 +117,7 @@ async function copyLink() {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8b94a8;
+  color: var(--lt-ink-muted, #8b94a8);
 }
 
 .share__row {
@@ -135,43 +135,43 @@ async function copyLink() {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
-  color: #eef1f7;
+  color: var(--c-ink);
   text-decoration: none;
   background: transparent;
-  border: 1px solid rgba(169, 214, 229, 0.3);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
   border-radius: 999px;
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 
 .share__btn:hover {
-  border-color: #46e6e1;
+  border-color: var(--c-accent);
   transform: translateY(-2px);
 }
 
 .share__btn:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
 
 .share__btn--primary {
-  color: #0a0a2e;
-  background: #fff;
-  border-color: #fff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  color: var(--c-on-fill);
+  background: var(--c-fill);
+  border-color: var(--c-fill);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
 }
 
 .share__btn--primary:hover {
-  background: #f0f3f7;
+  background: var(--c-fill-hover);
 }
 
 .share__btn--copy {
-  color: #46e6e1;
-  border-color: rgba(70, 230, 225, 0.4);
+  color: var(--c-accent);
+  border-color: rgba(var(--c-accent-rgb), calc(0.4 * var(--c-line-k)));
 }
 
 .share__btn--copy:hover {
-  border-color: #46e6e1;
+  border-color: var(--c-accent);
 }
 
 .share__icon {

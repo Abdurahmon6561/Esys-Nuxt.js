@@ -56,7 +56,7 @@ defineProps({
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .phead__title {
@@ -65,7 +65,7 @@ defineProps({
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
   max-width: 18ch;
 }
 
@@ -86,7 +86,7 @@ defineProps({
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(169, 214, 229, 0.5);
+  color: rgba(var(--c-sky-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
   margin-bottom: 0.5rem;
 }
 
@@ -94,20 +94,20 @@ defineProps({
   margin: 0;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
   max-width: 28ch;
 }
 
 .phead__meta-link {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: rgba(169, 214, 229, 0.45);
+  text-decoration-color: rgba(var(--c-sky-rgb), calc(0.45 + 0.55 * var(--c-text-lift)));
   text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
 
 .phead__meta-link:hover {
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 /* Recreates the " · " join the plain-text fallback used between services */

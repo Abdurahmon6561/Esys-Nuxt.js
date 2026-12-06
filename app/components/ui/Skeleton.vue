@@ -18,7 +18,7 @@ defineProps({
 <style scoped>
 .usk {
   border-radius: 1.25rem;
-  background: rgba(238, 241, 247, 0.04);
+  background: rgba(var(--c-ink-rgb), 0.04);
   animation: usk-pulse 1.4s ease-in-out infinite;
 }
 

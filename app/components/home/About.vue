@@ -31,8 +31,8 @@ const STATS = ["s1", "s2", "s3", "s4"];
 
 <style scoped>
 .habout {
-  background: var(--color-ground, #05051a);
-  color: var(--color-text-primary, #eef1f7);
+  background: var(--color-ground, var(--c-ground));
+  color: var(--color-text-primary, var(--c-ink));
 }
 
 .habout__inner {
@@ -51,7 +51,7 @@ const STATS = ["s1", "s2", "s3", "s4"];
   margin: 0;
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 /* ── Trust stats row ── */
@@ -63,8 +63,8 @@ const STATS = ["s1", "s2", "s3", "s4"];
   padding: 2rem;
   list-style: none;
   border-radius: 1.25rem;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .habout__stat {
@@ -79,13 +79,13 @@ const STATS = ["s1", "s2", "s3", "s4"];
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .habout__stat-label {
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 @media (max-width: 640px) {

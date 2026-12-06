@@ -131,8 +131,8 @@ useHead(() => ({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -144,7 +144,7 @@ useHead(() => ({
 
 .services__error {
   text-align: center;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 .services__grid {
@@ -156,7 +156,7 @@ useHead(() => ({
 .services__pricing {
   margin-top: 3rem;
   padding-top: 2.5rem;
-  border-top: 1px solid rgba(169, 214, 229, 0.14);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
 }
 
 .services__pricing h2 {
@@ -165,17 +165,17 @@ useHead(() => ({
 }
 
 .services__pricing p {
-  color: #aab2c4;
+  color: var(--c-ink-2);
   line-height: 1.65;
 }
 
 .services__pricing a {
-  color: #a9d6e5;
+  color: var(--c-sky);
   text-underline-offset: 3px;
 }
 
 .services__pricing a:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -192,8 +192,8 @@ useHead(() => ({
   gap: 1rem;
   padding: 2.25rem 2rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -205,8 +205,8 @@ useHead(() => ({
 
 .scard:hover {
   transform: translateY(-4px);
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .scard__num {
@@ -216,7 +216,7 @@ useHead(() => ({
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: rgba(169, 214, 229, 0.45);
+  color: rgba(var(--c-sky-rgb), calc(0.45 + 0.55 * var(--c-text-lift)));
 }
 
 .scard__icon {
@@ -225,8 +225,8 @@ useHead(() => ({
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 16px;
-  background: rgba(42, 111, 151, 0.18);
-  border: 1px solid rgba(42, 111, 151, 0.3);
+  background: rgba(var(--c-deep-rgb), 0.18);
+  border: 1px solid rgba(var(--c-deep-rgb), 0.3);
 }
 
 .scard__icon img {
@@ -243,7 +243,7 @@ useHead(() => ({
   font-size: clamp(1.25rem, 2.4vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .scard__text {
@@ -251,12 +251,12 @@ useHead(() => ({
   flex: 1;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 .scard__price {
   margin: 0;
-  color: #46e6e1;
+  color: var(--c-accent);
   font-size: 1.125rem;
   font-weight: 600;
 }
@@ -273,7 +273,7 @@ useHead(() => ({
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #a9d6e5;
+  color: var(--c-sky);
   cursor: pointer;
   transition: color 0.25s ease, gap 0.25s ease;
 }
@@ -285,12 +285,12 @@ useHead(() => ({
 }
 
 .scard__cta:hover {
-  color: #ffffff;
+  color: var(--c-strong);
   gap: 0.75rem;
 }
 
 .scard__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -313,5 +313,11 @@ useHead(() => ({
   .scard:hover {
     transform: none;
   }
+}
+
+/* Light theme: source SVGs are near-black already, no inversion */
+html[data-theme="light"] .scard__icon img {
+  filter: none;
+  opacity: 0.85;
 }
 </style>

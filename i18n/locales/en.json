@@ -361,6 +361,7 @@
     }
   },
   "nav": {
+    "theme_toggle": "Switch theme",
     "pricing": "Pricing",
     "services": "Services",
     "portfolio": "Portfolio",

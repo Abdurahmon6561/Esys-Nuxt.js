@@ -132,11 +132,11 @@ const acceptAll = () => {
   max-width: 760px;
   margin-inline: auto;
   padding: 10px 10px 10px 20px;
-  background: #14161d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--lt-surface, #14161d);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 14px;
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: 0 18px 40px -12px rgba(var(--c-shadow-rgb), calc(0.6 * var(--c-shadow-k))),
+    inset 0 1px 0 rgba(var(--c-fg-rgb), 0.04);
   font-family: inherit;
 }
 
@@ -146,18 +146,18 @@ const acceptAll = () => {
   margin: 0;
   font-size: 13px;
   line-height: 1.45;
-  color: #9ca3af;
+  color: var(--lt-ink-muted, #9ca3af);
 }
 
 .cookie__link {
-  color: #7c93ff;
+  color: var(--lt-link, #7c93ff);
   /* Underline: links must be distinguishable without relying on color (a11y). */
   text-decoration: underline;
   text-underline-offset: 2px;
   transition: color 0.15s;
 }
 .cookie__link:hover {
-  color: #a3b3ff;
+  color: var(--lt-link-hover, #a3b3ff);
 }
 
 .cookie__actions {
@@ -183,13 +183,13 @@ const acceptAll = () => {
 }
 
 .cookie__btn--accept {
-  border: 1px solid #ffffff;
-  background: #ffffff;
-  color: #111318;
+  border: 1px solid var(--c-fill);
+  background: var(--c-fill);
+  color: var(--lt-on-fill, #111318);
 }
 .cookie__btn--accept:hover {
-  background: #e9e9ee;
-  border-color: #e9e9ee;
+  background: var(--lt-fill-hover, #e9e9ee);
+  border-color: var(--lt-fill-hover, #e9e9ee);
 }
 
 .cookie-enter-active {
@@ -235,8 +235,8 @@ const acceptAll = () => {
     gap: 12px;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) 16px;
     border-radius: 14px 14px 0 0;
-    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.45),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: 0 -12px 32px rgba(var(--c-shadow-rgb), calc(0.45 * var(--c-shadow-k))),
+      inset 0 1px 0 rgba(var(--c-fg-rgb), 0.04);
   }
 
   .cookie__text {

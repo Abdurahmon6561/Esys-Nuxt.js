@@ -377,8 +377,8 @@ onBeforeUnmount(() => {
 .page--dark {
   --article-font-size: 1.125rem;
   --article-measure: 64ch;
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
   left: 0;
   height: 3px;
   pointer-events: none;
-  background: #46e6e1;
+  background: var(--c-accent);
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
@@ -416,7 +416,7 @@ onBeforeUnmount(() => {
   margin: 0 auto;
   padding: 12rem 1.5rem 6rem;
   text-align: center;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 .article__media {
@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 1.25rem;
-  background: #0a0a2e;
+  background: var(--c-media);
 }
 
 .article__reading-layout {
@@ -456,7 +456,7 @@ onBeforeUnmount(() => {
   font-size: clamp(1.125rem, 2vw, 1.3125rem);
   line-height: 1.65;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
   text-wrap: pretty;
 }
 
@@ -465,14 +465,14 @@ onBeforeUnmount(() => {
   min-width: 0;
   font-size: 1em;
   line-height: 1.7;
-  color: #c3cad8;
+  color: var(--c-ink-1);
   overflow-wrap: break-word;
 }
 
 .article__text :deep(h2),
 .article__text :deep(h3) {
   scroll-margin-top: 92px;
-  color: #eef1f7;
+  color: var(--c-ink);
   font-weight: 700;
   line-height: 1.25;
   text-wrap: balance;
@@ -506,7 +506,7 @@ onBeforeUnmount(() => {
 }
 
 .article__text :deep(li::marker) {
-  color: #46e6e1;
+  color: var(--c-accent);
   font-weight: 700;
 }
 
@@ -523,7 +523,7 @@ onBeforeUnmount(() => {
 }
 
 .article__text :deep(a) {
-  color: #46e6e1;
+  color: var(--c-accent);
   text-decoration: underline;
   text-decoration-thickness: from-font;
   text-underline-offset: 3px;
@@ -531,11 +531,11 @@ onBeforeUnmount(() => {
 }
 
 .article__text :deep(a:hover) {
-  color: #8ff4f1;
+  color: var(--lt-link-hover-teal, #8ff4f1);
 }
 
 .article__text :deep(a:focus-visible) {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
   border-radius: 0.125rem;
 }
@@ -543,10 +543,10 @@ onBeforeUnmount(() => {
 .article__text :deep(blockquote) {
   margin: 2rem 0;
   padding: 1.125rem 1.25rem;
-  border-left: 3px solid #46e6e1;
+  border-left: 3px solid var(--c-accent);
   border-radius: 0 0.75rem 0.75rem 0;
-  background: rgba(70, 230, 225, 0.06);
-  color: #eef1f7;
+  background: rgba(var(--c-accent-rgb), 0.06);
+  color: var(--c-ink);
   font-size: 1.0625em;
   font-style: normal;
   line-height: 1.65;
@@ -563,7 +563,7 @@ onBeforeUnmount(() => {
 }
 
 .article__text :deep(.article__table-wrap:focus-visible) {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -576,12 +576,12 @@ onBeforeUnmount(() => {
 .article__text :deep(th),
 .article__text :deep(td) {
   padding: 0.75rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
 }
 
 .article__text :deep(th) {
-  color: #eef1f7;
-  background: rgba(169, 214, 229, 0.08);
+  color: var(--c-ink);
+  background: rgba(var(--c-sky-rgb), 0.08);
   font-weight: 700;
   text-align: left;
 }
@@ -591,9 +591,9 @@ onBeforeUnmount(() => {
   margin: 2rem 0;
   padding: 1.125rem;
   overflow-x: auto;
-  border: 1px solid rgba(169, 214, 229, 0.14);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
   border-radius: 0.75rem;
-  background: #090925;
+  background: var(--lt-code, #090925);
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -601,7 +601,7 @@ onBeforeUnmount(() => {
 .article__text :deep(code) {
   padding: 0.1em 0.3em;
   border-radius: 0.25rem;
-  background: rgba(169, 214, 229, 0.1);
+  background: rgba(var(--c-sky-rgb), 0.1);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
@@ -615,7 +615,7 @@ onBeforeUnmount(() => {
 .article__text :deep(hr) {
   margin: 3rem 0;
   border: 0;
-  border-top: 1px solid rgba(169, 214, 229, 0.2);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.2 * var(--c-line-k)));
 }
 
 .article__text :deep(figure) {
@@ -624,7 +624,7 @@ onBeforeUnmount(() => {
 
 .article__text :deep(figcaption) {
   margin-top: 0.625rem;
-  color: rgba(195, 202, 216, 0.72);
+  color: rgba(var(--lt-ink-2-rgb, 195, 202, 216), 0.72);
   font-size: 0.8125rem;
   line-height: 1.5;
   text-align: center;
@@ -637,7 +637,7 @@ onBeforeUnmount(() => {
 .article__inner-media img {
   width: 100%;
   border-radius: 1rem;
-  background: #0a0a2e;
+  background: var(--c-media);
 }
 
 .article__share {
@@ -650,19 +650,19 @@ onBeforeUnmount(() => {
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #0a0a2e;
-  background: #fff;
+  color: var(--c-on-fill);
+  background: var(--c-fill);
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .article__cta:hover {
   transform: translateY(-2px);
-  background: #f0f3f7;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  background: var(--c-fill-hover);
+  box-shadow: 0 10px 26px rgba(var(--c-shadow-rgb), calc(0.28 * var(--c-shadow-k)));
 }
 
 .article__related,
@@ -672,7 +672,7 @@ onBeforeUnmount(() => {
   margin-right: auto;
   margin-left: auto;
   margin-top: 4rem;
-  border-top: 1px solid rgba(169, 214, 229, 0.14);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
   padding-top: 3rem;
 }
 
@@ -692,21 +692,21 @@ onBeforeUnmount(() => {
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.3;
-  color: #eef1f7;
+  color: var(--c-ink);
   text-decoration: none;
-  border: 1px solid rgba(169, 214, 229, 0.3);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
   border-radius: 999px;
   overflow-wrap: anywhere;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .services__pill:hover {
-  border-color: #46e6e1;
+  border-color: var(--c-accent);
   transform: translateY(-2px);
 }
 
 .services__arrow {
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 .similar__title {
@@ -714,7 +714,7 @@ onBeforeUnmount(() => {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .related__grid,

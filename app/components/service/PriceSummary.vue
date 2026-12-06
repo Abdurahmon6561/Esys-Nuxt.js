@@ -68,8 +68,8 @@ const allPricesUrl = computed(() => {
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -94,21 +94,21 @@ const allPricesUrl = computed(() => {
   gap: 1.5rem;
   padding: 2.5rem 2rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .summary__title,
 .summary__included-title {
   margin: 0;
-  color: #ffffff;
+  color: var(--c-strong);
   font-size: 1.35rem;
   font-weight: 600;
 }
 
 .summary__price {
   margin: 0;
-  color: #46e6e1;
+  color: var(--c-accent);
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -117,7 +117,7 @@ const allPricesUrl = computed(() => {
 .summary__text,
 .summary__included {
   margin: 0;
-  color: #c3cad8;
+  color: var(--c-ink-1);
   font-size: 0.9375rem;
   line-height: 1.65;
 }
@@ -143,7 +143,7 @@ const allPricesUrl = computed(() => {
   position: absolute;
   left: 0;
   content: "✓";
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 .summary__actions {
@@ -156,10 +156,10 @@ const allPricesUrl = computed(() => {
 
 .summary__cta {
   padding: 0.85rem 1.5rem;
-  border: 1px solid rgba(169, 214, 229, 0.35);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.35 * var(--c-line-k)));
   border-radius: 999px;
-  background: rgba(42, 111, 151, 0.2);
-  color: #ffffff;
+  background: rgba(var(--c-deep-rgb), 0.2);
+  color: var(--c-strong);
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -167,18 +167,18 @@ const allPricesUrl = computed(() => {
 }
 
 .summary__cta:hover {
-  background: #ffffff;
-  color: #05051a;
+  background: var(--c-fill);
+  color: var(--c-on-fill);
 }
 
 .summary__link {
-  color: #a9d6e5;
+  color: var(--c-sky);
   text-underline-offset: 3px;
 }
 
 .summary__cta:focus-visible,
 .summary__link:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 

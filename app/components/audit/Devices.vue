@@ -63,10 +63,10 @@ defineProps<{
   border-radius: 12px 12px 5px 5px;
   background: linear-gradient(180deg, #121520, #07080d 40%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(var(--c-fg-rgb), 0.06),
     0 0 0 1px #2c313c,
     0 0 0 2px #5b616d,
-    0 24px 44px -20px rgba(0, 0, 0, 0.85);
+    0 24px 44px -20px rgba(var(--c-shadow-rgb), calc(0.85 * var(--c-shadow-k)));
 }
 
 .laptop__screen {
@@ -90,8 +90,8 @@ defineProps<{
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent, rgba(154, 226, 214, 0.18) 85%, rgba(154, 226, 214, 0.6) 99%, transparent) 0 0 / 100% 35% no-repeat,
-    repeating-linear-gradient(180deg, rgba(169, 214, 229, 0.06) 0 0.45rem, transparent 0.45rem 1.2rem);
+    linear-gradient(180deg, transparent, rgba(var(--c-teal-soft-rgb), 0.18) 85%, rgba(var(--c-teal-soft-rgb), 0.6) 99%, transparent) 0 0 / 100% 35% no-repeat,
+    repeating-linear-gradient(180deg, rgba(var(--c-sky-rgb), 0.06) 0 0.45rem, transparent 0.45rem 1.2rem);
   animation: devices-scan 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
@@ -115,7 +115,7 @@ defineProps<{
   font-size: 0.75rem;
   line-height: 1.35;
   text-align: center;
-  color: rgba(238, 241, 247, 0.62);
+  color: rgba(var(--c-ink-rgb), calc(0.62 + 0.38 * var(--c-text-lift)));
 }
 
 @keyframes devices-in {

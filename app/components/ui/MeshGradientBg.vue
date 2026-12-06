@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, watch, onMounted, onBeforeUnmount } from "vue";
 
 // Ported from @paper-design/shaders-react <MeshGradient/> to Vue using the
 // framework-agnostic core (`@paper-design/shaders`). WebGL → client-only.
@@ -17,6 +17,19 @@ const props = defineProps({
 const host = ref(null);
 let mount = null;
 let observer = null;
+let toShaderColor = null;
+
+// Palette swaps (theme switch) update the running shader in place.
+watch(
+  () => props.colors.join(),
+  () => {
+    if (!mount || !toShaderColor) return;
+    mount.setUniforms({
+      u_colors: props.colors.map((c) => toShaderColor(c)),
+      u_colorsCount: props.colors.length,
+    });
+  },
+);
 
 onMounted(async () => {
   // Footer background — below the fold. Load the shader lib only when the
@@ -34,6 +47,7 @@ onMounted(async () => {
   } = await import("@paper-design/shaders");
   if (!host.value) return; // unmounted while the chunk loaded
 
+  toShaderColor = getShaderColorFromString;
   const colors = props.colors.map((c) => getShaderColorFromString(c));
   const s = defaultObjectSizing;
   const reducedMotion = window.matchMedia(

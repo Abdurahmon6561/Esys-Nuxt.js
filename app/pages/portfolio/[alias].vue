@@ -373,8 +373,8 @@ useHead(() => ({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -389,7 +389,7 @@ useHead(() => ({
   margin: 0 auto;
   padding: 12rem 1.5rem 6rem;
   text-align: center;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 .case__media {
@@ -401,7 +401,7 @@ useHead(() => ({
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 1.25rem;
-  background: #0a0a2e;
+  background: var(--c-media);
 }
 
 .case__results {
@@ -420,9 +420,9 @@ useHead(() => ({
   flex-direction: column-reverse;
   gap: 0.375rem;
   padding: 1.25rem 1.25rem 1.375rem;
-  border: 1px solid rgba(238, 241, 247, 0.1);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.1 * var(--c-line-k)));
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--c-fg-rgb), 0.03);
 }
 
 .results__value {
@@ -430,14 +430,14 @@ useHead(() => ({
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 700;
   line-height: 1.05;
-  color: #46e6e1;
+  color: var(--c-accent);
   font-variant-numeric: tabular-nums;
 }
 
 .results__label {
   font-size: 0.9375rem;
   line-height: 1.4;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .case__features {
@@ -451,18 +451,18 @@ useHead(() => ({
 
 .case__feature {
   padding: 0.375rem 0.875rem;
-  border: 1px solid rgba(70, 230, 225, 0.3);
+  border: 1px solid rgba(var(--c-accent-rgb), calc(0.3 * var(--c-line-k)));
   border-radius: 999px;
   font-size: 0.875rem;
-  color: #d9f9f8;
+  color: var(--lt-ink, #d9f9f8);
 }
 
 .case__review {
   margin: 4rem 0 0;
   padding: 2rem;
-  border-left: 3px solid #46e6e1;
+  border-left: 3px solid var(--c-accent);
   border-radius: 0 1rem 1rem 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--c-fg-rgb), 0.03);
 }
 
 .review__title {
@@ -473,7 +473,7 @@ useHead(() => ({
   margin: 0 0 1.5rem;
   font-size: 1.125rem;
   line-height: 1.7;
-  color: #eef1f7;
+  color: var(--c-ink);
   white-space: pre-line;
 }
 
@@ -493,20 +493,20 @@ useHead(() => ({
 .review__name {
   margin: 0;
   font-weight: 600;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .review__company {
   margin: 0.125rem 0 0;
   font-size: 0.875rem;
-  color: #9aa3b5;
+  color: var(--c-ink-4);
 }
 
 .gallery__caption {
   padding: 0.75rem 0.25rem 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #9aa3b5;
+  color: var(--c-ink-4);
   text-align: left;
 }
 
@@ -521,19 +521,19 @@ useHead(() => ({
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   line-height: 1.55;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .case__text {
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .case__text :deep(h2),
 .case__text :deep(h3) {
   margin: 2rem 0 1rem;
-  color: #eef1f7;
+  color: var(--c-ink);
   font-weight: 600;
 }
 
@@ -552,7 +552,7 @@ useHead(() => ({
 }
 
 .case__text :deep(a) {
-  color: #46e6e1;
+  color: var(--c-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -576,24 +576,24 @@ useHead(() => ({
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #0a0a2e;
-  background: #fff;
+  color: var(--c-on-fill);
+  background: var(--c-fill);
   border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
   transition: transform 0.2s ease, gap 0.2s ease, box-shadow 0.2s ease;
 }
 
 .case__visit:hover {
   transform: translateY(-2px);
   gap: 0.75rem;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 26px rgba(var(--c-shadow-rgb), calc(0.28 * var(--c-shadow-k)));
 }
 
 .case__gallery,
 .case__similar {
   margin-top: 4rem;
-  border-top: 1px solid rgba(169, 214, 229, 0.14);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
   padding-top: 3rem;
 }
 
@@ -602,7 +602,7 @@ useHead(() => ({
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .gallery__grid,
@@ -633,18 +633,18 @@ useHead(() => ({
 .gallery__figure img {
   width: 100%;
   border-radius: 1rem;
-  background: #0a0a2e;
+  background: var(--c-media);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gallery__trigger:hover .gallery__figure img,
 .gallery__trigger:focus-visible .gallery__figure img {
   transform: scale(1.02);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 32px rgba(var(--c-shadow-rgb), calc(0.3 * var(--c-shadow-k)));
 }
 
 .gallery__trigger:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 4px;
   border-radius: 1rem;
 }
@@ -655,8 +655,8 @@ useHead(() => ({
   padding: 3rem 2rem;
   text-align: center;
   border-radius: 1.5rem;
-  background: rgba(238, 241, 247, 0.04);
-  border: 1px solid rgba(238, 241, 247, 0.08);
+  background: rgba(var(--c-ink-rgb), 0.04);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .case__contact-text {
@@ -664,7 +664,7 @@ useHead(() => ({
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .case__contact-cta {
@@ -672,19 +672,19 @@ useHead(() => ({
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #0a0a2e;
-  background: #fff;
+  color: var(--c-on-fill);
+  background: var(--c-fill);
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .case__contact-cta:hover {
   transform: translateY(-2px);
-  background: #f0f3f7;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  background: var(--c-fill-hover);
+  box-shadow: 0 10px 26px rgba(var(--c-shadow-rgb), calc(0.28 * var(--c-shadow-k)));
 }
 
 @media (max-width: 640px) {

@@ -52,7 +52,7 @@ const emit = defineEmits<{ submit: [] }>();
   margin-bottom: 0.6rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #d5dce8;
+  color: var(--c-ink-0);
 }
 
 .form__row {
@@ -60,15 +60,15 @@ const emit = defineEmits<{ submit: [] }>();
   align-items: center;
   gap: 0.5rem;
   padding: 0.45rem 0.45rem 0.45rem 1.1rem;
-  border: 1px solid rgba(169, 214, 229, 0.28);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.28 * var(--c-line-k)));
   border-radius: 999px;
-  background: rgba(8, 10, 36, 0.85);
+  background: rgba(var(--lt-panel-rgb, 8, 10, 36), calc(0.85 + var(--c-card-boost)));
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form__row:focus-within {
-  border-color: #46e6e1;
-  box-shadow: 0 0 0 4px rgba(70, 230, 225, 0.14);
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 4px rgba(var(--c-accent-rgb), 0.14);
 }
 
 .form__row--error,
@@ -77,7 +77,7 @@ const emit = defineEmits<{ submit: [] }>();
 }
 
 .form__row--error:focus-within {
-  box-shadow: 0 0 0 4px rgba(255, 143, 143, 0.16);
+  box-shadow: 0 0 0 4px rgba(var(--c-danger-2-rgb), 0.16);
 }
 
 .form__icon {
@@ -85,7 +85,7 @@ const emit = defineEmits<{ submit: [] }>();
   height: 1.25rem;
   flex-shrink: 0;
   fill: none;
-  stroke: rgba(169, 214, 229, 0.7);
+  stroke: rgba(var(--c-sky-rgb), calc(0.7 + 0.3 * var(--c-text-lift)));
   stroke-width: 1.6;
 }
 
@@ -97,11 +97,11 @@ const emit = defineEmits<{ submit: [] }>();
   background: transparent;
   font: inherit;
   font-size: 1.0625rem;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .form__input::placeholder {
-  color: rgba(238, 241, 247, 0.5);
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
 
 .form__input:focus {
@@ -116,17 +116,17 @@ const emit = defineEmits<{ submit: [] }>();
   padding: 0.85rem 1.6rem;
   border: 0;
   border-radius: 999px;
-  background: #b6e7fa;
+  background: var(--c-ice);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #07142a;
+  color: var(--c-on-fill);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .form__submit:hover:not(:disabled) {
-  background: #ffffff;
+  background: var(--c-fill);
 }
 
 .form__submit:active:not(:disabled) {
@@ -134,7 +134,7 @@ const emit = defineEmits<{ submit: [] }>();
 }
 
 .form__submit:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
@@ -146,8 +146,8 @@ const emit = defineEmits<{ submit: [] }>();
 .form__spinner {
   width: 0.95rem;
   height: 0.95rem;
-  border: 2px solid rgba(7, 20, 42, 0.25);
-  border-top-color: #07142a;
+  border: 2px solid rgba(var(--lt-on-fill-rgb, 7, 20, 42), 0.25);
+  border-top-color: var(--c-on-fill);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -163,7 +163,7 @@ const emit = defineEmits<{ submit: [] }>();
   max-width: 60ch;
   font-size: 0.8125rem;
   line-height: 1.55;
-  color: rgba(238, 241, 247, 0.55);
+  color: rgba(var(--c-ink-rgb), calc(0.55 + 0.45 * var(--c-text-lift)));
 }
 
 @keyframes spin {

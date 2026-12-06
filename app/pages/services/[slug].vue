@@ -343,8 +343,8 @@ const similarTitle = computed(() => {
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -353,7 +353,7 @@ const similarTitle = computed(() => {
   margin: 0 auto;
   padding: 12rem 1.5rem 6rem;
   text-align: center;
-  color: #ffb4b4;
+  color: var(--c-danger);
 }
 
 .service__hero {
@@ -377,19 +377,19 @@ const similarTitle = computed(() => {
   font-size: clamp(1.125rem, 2vw, 1.375rem);
   line-height: 1.55;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .service__text {
   font-size: 1.0625rem;
   line-height: 1.75;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .service__text :deep(h2),
 .service__text :deep(h3) {
   margin: 2rem 0 1rem;
-  color: #eef1f7;
+  color: var(--c-ink);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -424,7 +424,7 @@ const similarTitle = computed(() => {
 }
 
 .service__text :deep(a) {
-  color: #46e6e1;
+  color: var(--c-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -432,8 +432,8 @@ const similarTitle = computed(() => {
 .service__text :deep(blockquote) {
   margin: 1.5rem 0;
   padding: 0.5rem 0 0.5rem 1.5rem;
-  border-left: 2px solid rgba(70, 230, 225, 0.5);
-  color: #eef1f7;
+  border-left: 2px solid rgba(var(--c-accent-rgb), calc(0.5 * var(--c-line-k)));
+  color: var(--c-ink);
 }
 
 .service__cta {
@@ -442,19 +442,19 @@ const similarTitle = computed(() => {
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #0a0a2e;
-  background: #fff;
+  color: var(--c-on-fill);
+  background: var(--c-fill);
   border: none;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .service__cta:hover {
   transform: translateY(-2px);
-  background: #f0f3f7;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  background: var(--c-fill-hover);
+  box-shadow: 0 10px 26px rgba(var(--c-shadow-rgb), calc(0.28 * var(--c-shadow-k)));
 }
 
 .service__cta--top {
@@ -466,13 +466,13 @@ const similarTitle = computed(() => {
   }
 }
 .service__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
 }
 
 .service__similar {
   padding: 4rem 0 6rem;
-  border-top: 1px solid rgba(169, 214, 229, 0.14);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
 }
 
 .similar__inner {
@@ -486,7 +486,7 @@ const similarTitle = computed(() => {
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .similar__grid {
@@ -508,8 +508,8 @@ const similarTitle = computed(() => {
   gap: 1rem;
   padding: 2.25rem 2rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -521,8 +521,8 @@ const similarTitle = computed(() => {
 
 .scard:hover {
   transform: translateY(-4px);
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .scard__num {
@@ -532,7 +532,7 @@ const similarTitle = computed(() => {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
-  color: rgba(169, 214, 229, 0.45);
+  color: rgba(var(--c-sky-rgb), calc(0.45 + 0.55 * var(--c-text-lift)));
 }
 
 .scard__icon {
@@ -541,8 +541,8 @@ const similarTitle = computed(() => {
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 16px;
-  background: rgba(42, 111, 151, 0.18);
-  border: 1px solid rgba(42, 111, 151, 0.3);
+  background: rgba(var(--c-deep-rgb), 0.18);
+  border: 1px solid rgba(var(--c-deep-rgb), 0.3);
 }
 
 .scard__icon img {
@@ -557,7 +557,7 @@ const similarTitle = computed(() => {
   font-size: clamp(1.25rem, 2.4vw, 1.5rem);
   font-weight: 600;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .scard__text {
@@ -565,7 +565,7 @@ const similarTitle = computed(() => {
   flex: 1;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 .scard__cta {
@@ -580,7 +580,7 @@ const similarTitle = computed(() => {
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #a9d6e5;
+  color: var(--c-sky);
   cursor: pointer;
   transition: color 0.25s ease, gap 0.25s ease;
 }
@@ -592,12 +592,12 @@ const similarTitle = computed(() => {
 }
 
 .scard__cta:hover {
-  color: #ffffff;
+  color: var(--c-strong);
   gap: 0.75rem;
 }
 
 .scard__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -620,5 +620,11 @@ const similarTitle = computed(() => {
   .scard:hover {
     transform: none;
   }
+}
+
+/* Light theme: source SVGs are near-black already, no inversion */
+html[data-theme="light"] .scard__icon img {
+  filter: none;
+  opacity: 0.85;
 }
 </style>

@@ -32,8 +32,8 @@ useSeoMeta({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -47,7 +47,7 @@ useSeoMeta({
   margin: 0 0 3rem;
   font-size: clamp(1.05rem, 2vw, 1.2rem);
   line-height: 1.65;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .privacy__section {
@@ -58,14 +58,14 @@ useSeoMeta({
   margin: 0 0 0.75rem;
   font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .privacy__text {
   margin: 0;
   font-size: 1rem;
   line-height: 1.7;
-  color: #aab2c4;
+  color: var(--c-ink-2);
   white-space: pre-line;
 }
 </style>

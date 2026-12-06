@@ -361,6 +361,7 @@
     }
   },
   "nav": {
+    "theme_toggle": "Сменить тему",
     "pricing": "Цены",
     "services": "Услуги",
     "portfolio": "Портфолио",

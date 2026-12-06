@@ -90,8 +90,8 @@ useHead(() => ({
 
 <style scoped>
 .page--dark {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   min-height: 100vh;
 }
 
@@ -100,7 +100,7 @@ useHead(() => ({
   max-width: 50ch;
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .contact__inner {
@@ -122,8 +122,8 @@ useHead(() => ({
 
 .contact__form-card {
   padding: 2.5rem 2.25rem;
-  background: rgba(238, 241, 247, 0.04);
-  border: 1px solid rgba(238, 241, 247, 0.08);
+  background: rgba(var(--c-ink-rgb), 0.04);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.5rem;
 }
 
@@ -139,15 +139,15 @@ useHead(() => ({
   gap: 0.5rem;
   padding: 1.75rem;
   text-decoration: none;
-  background: rgba(238, 241, 247, 0.04);
-  border: 1px solid rgba(238, 241, 247, 0.08);
+  background: rgba(var(--c-ink-rgb), 0.04);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.25rem;
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 
 .contact__info-item:hover {
-  border-color: rgba(169, 214, 229, 0.45);
-  background: rgba(238, 241, 247, 0.07);
+  border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
+  background: rgba(var(--c-ink-rgb), 0.07);
   transform: translateY(-3px);
 }
 
@@ -156,13 +156,13 @@ useHead(() => ({
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(169, 214, 229, 0.5);
+  color: rgba(var(--c-sky-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
 
 .contact__info-value {
   font-size: 1.125rem;
   font-weight: 500;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 @media (max-width: 640px) {

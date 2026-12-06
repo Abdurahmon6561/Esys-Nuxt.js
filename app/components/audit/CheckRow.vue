@@ -60,7 +60,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
 <style scoped>
 .row {
   list-style: none;
-  border-top: 1px solid rgba(169, 214, 229, 0.1);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.1 * var(--c-line-k)));
 }
 
 .row__summary {
@@ -76,7 +76,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
 .row__summary::-webkit-details-marker { display: none; }
 
 .row__summary:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -96,7 +96,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
   gap: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .row__critical {
@@ -112,13 +112,13 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
 
 .row__group {
   font-size: 0.75rem;
-  color: rgba(238, 241, 247, 0.5);
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
 }
 
 .row__result {
   font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--color-text-secondary, #aab2c4);
+  color: var(--color-text-secondary, var(--c-ink-2));
   overflow-wrap: anywhere;
 }
 
@@ -127,7 +127,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
   height: 1.25rem;
   margin-top: 0.1rem;
   fill: none;
-  stroke: rgba(238, 241, 247, 0.45);
+  stroke: rgba(var(--c-ink-rgb), calc(0.45 + 0.55 * var(--c-text-lift)));
   stroke-width: 2;
   stroke-linecap: round;
   transition: transform 0.2s ease;
@@ -138,7 +138,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
 .row__fix {
   margin: 0 0 1rem 8.5rem;
   padding: 0.9rem 1.1rem;
-  background: rgba(169, 214, 229, 0.06);
+  background: rgba(var(--c-sky-rgb), 0.06);
   border-radius: 12px;
 }
 
@@ -147,7 +147,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
   max-width: 68ch;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #d5dce8;
+  color: var(--c-ink-0);
 }
 
 .row__fix .row__fix-label {
@@ -156,7 +156,7 @@ const hasFix = computed(() => ["warn", "fail", "info"].includes(props.check.stat
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-sky, #a9d6e5);
+  color: var(--color-sky, var(--c-sky));
 }
 
 @media (max-width: 640px) {

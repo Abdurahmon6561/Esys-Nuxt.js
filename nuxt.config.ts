@@ -11,22 +11,39 @@ export default defineNuxtConfig({
     pageTransition: { name: "page", mode: "out-in" },
     layoutTransition: { name: "layout", mode: "out-in" },
     head: {
-      // Paint dark before any CSS arrives — kills the white flash in dev
-      // (Vite ships styles via JS) and on slow prod connections.
-      htmlAttrs: { style: "background:#0b0b10" },
+      // Theme before first paint: the stored choice, else the OS preference.
+      // Pages are swr-cached and shared, so the theme cannot be rendered on the
+      // server from a cookie; this inline script sets data-theme and paints
+      // the ground color before any CSS arrives (no flash in dev or on slow
+      // connections). Keep the ground colors in sync with assets/css/theme.css.
+      script: [
+        {
+          key: "theme-init",
+          tagPosition: "head",
+          innerHTML:
+            "(function(){var d=document.documentElement,t;try{t=localStorage.getItem('esys-theme')}catch(e){}" +
+            "if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';" +
+            "d.setAttribute('data-theme',t);d.style.background=t==='light'?'#f3f5f9':'#05051a'})()",
+        },
+      ],
       link: [
         { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
         { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
         { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
       ],
-      meta: [{ name: "theme-color", content: "#0b0b10" }],
+      meta: [
+        { name: "theme-color", content: "#f3f5f9", media: "(prefers-color-scheme: light)" },
+        { name: "theme-color", content: "#05051a", media: "(prefers-color-scheme: dark)" },
+      ],
     },
   },
   devServer: {
     port: 6561,
     host: "localhost",
   },
+
+  css: ["~/assets/css/theme.css"],
 
   modules: [
     "@nuxtjs/i18n",

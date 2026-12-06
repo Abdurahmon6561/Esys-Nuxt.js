@@ -436,7 +436,7 @@ const newSession = () => {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: rgba(8, 12, 30, 0.18);
+  background: rgba(var(--lt-scrim-rgb, 8, 12, 30), 0.18);
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
 }
@@ -461,12 +461,12 @@ const newSession = () => {
   height: min(480px, calc(100dvh - 8rem));
   margin-bottom: 0.75rem;
   border-radius: 1.25rem;
-  background: rgba(8, 12, 30, 0.92);
+  background: rgba(var(--lt-panel-rgb, 8, 12, 30), calc(0.92 + var(--c-card-boost)));
   border: 1px solid rgba(var(--consultant-accent-rgb), 0.16);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-  color: #eef1f7;
+  box-shadow: 0 24px 60px rgba(var(--c-shadow-rgb), calc(0.55 * var(--c-shadow-k)));
+  color: var(--c-ink);
   transition: width 0.25s ease, height 0.25s ease;
 }
 
@@ -537,14 +537,14 @@ const newSession = () => {
   border: none;
   border-radius: 0.625rem;
   background: none;
-  color: rgba(238, 241, 247, 0.5);
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
   cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
 .consultant__icon-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+  color: var(--c-strong);
+  background: rgba(var(--c-fg-rgb), 0.07);
 }
 
 .consultant__icon-btn:focus-visible {
@@ -567,7 +567,7 @@ const newSession = () => {
   margin: 2.5rem 0 0;
   font-size: 0.875rem;
   text-align: center;
-  color: rgba(238, 241, 247, 0.45);
+  color: rgba(var(--c-ink-rgb), calc(0.45 + 0.55 * var(--c-text-lift)));
 }
 
 .consultant__msg {
@@ -580,8 +580,8 @@ const newSession = () => {
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-word;
-  background: rgba(255, 255, 255, 0.07);
-  color: #eef1f7;
+  background: rgba(var(--c-fg-rgb), 0.07);
+  color: var(--c-ink);
   animation: consultant-msg-in 0.25s ease-out;
 }
 
@@ -606,7 +606,7 @@ const newSession = () => {
 
 .consultant__msg--error {
   background: rgba(220, 76, 76, 0.14);
-  color: #f2a3a3;
+  color: var(--lt-danger, #f2a3a3);
 }
 
 .consultant__fallbacks { display: grid; gap: .5rem; margin-top: .75rem; white-space: normal; }
@@ -615,7 +615,7 @@ const newSession = () => {
   border: 1px solid rgba(var(--consultant-accent-rgb), .5);
   border-radius: .75rem;
   background: transparent;
-  color: #eef1f7;
+  color: var(--c-ink);
   font: inherit;
   font-size: .8125rem;
   text-align: center;
@@ -638,7 +638,7 @@ const newSession = () => {
   width: 0.375rem;
   height: 0.375rem;
   border-radius: 50%;
-  background: rgba(238, 241, 247, 0.6);
+  background: rgba(var(--c-ink-rgb), 0.6);
   animation: consultant-typing 1.2s ease-in-out infinite;
 }
 
@@ -680,17 +680,17 @@ const newSession = () => {
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   border: 1px solid rgba(var(--consultant-accent-rgb), 0.18);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(var(--c-fg-rgb), 0.05);
   font-size: 0.875rem;
   font-family: inherit;
   line-height: 1.55;
-  color: #eef1f7;
+  color: var(--c-ink);
   outline: none;
   transition: border-color 0.2s ease;
 }
 
 .consultant__input::placeholder {
-  color: rgba(238, 241, 247, 0.4);
+  color: rgba(var(--c-ink-rgb), calc(0.4 + 0.6 * var(--c-text-lift)));
 }
 
 .consultant__input:focus {
@@ -748,7 +748,7 @@ const newSession = () => {
     var(--consultant-accent-lo)
   );
   color: var(--consultant-ink);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45),
+  box-shadow: 0 12px 32px rgba(var(--c-shadow-rgb), calc(0.45 * var(--c-shadow-k))),
     0 6px 20px rgba(var(--consultant-accent-rgb), 0.4);
   cursor: pointer;
   transition: filter 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
@@ -803,12 +803,12 @@ const newSession = () => {
   justify-content: center;
   border-radius: 0.625rem;
   background: #ff4d4f;
-  color: #fff;
+  color: var(--c-strong);
   font-size: 0.7rem;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  border: 2px solid #08152f;
+  box-shadow: 0 2px 8px rgba(var(--c-shadow-rgb), calc(0.4 * var(--c-shadow-k)));
+  border: 2px solid var(--lt-surface, #08152f);
   z-index: 2;
   animation: consultant-badge-pop 0.3s ease-out;
 }

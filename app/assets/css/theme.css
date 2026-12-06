@@ -1,0 +1,223 @@
+/*
+ * Theme tokens. Dark is the brand default; every dark value is the literal
+ * the components used before theming, so the dark theme renders unchanged.
+ * Light is selected by html[data-theme="light"], set before first paint by
+ * the inline script in app.vue (localStorage "esys-theme").
+ *
+ * Triples (*-rgb) are consumed as rgba(var(--x-rgb), alpha).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Grounds and surfaces */
+  --color-ground: #05051a;
+  --color-surface: #0b0b10;
+  --color-surface-card: rgba(20, 28, 48, 0.45);
+  --c-ground: #05051a;
+  --c-ground-rgb: 5, 5, 26;
+  --c-media: #0a0a2e;
+  --c-card-rgb: 20, 28, 48;
+  --c-card2-rgb: 24, 34, 58;
+  --c-card-boost: 0;
+  --c-panel: #0b1029;
+  --c-panel-2: #131c31;
+  --c-panel-rgb: 8, 10, 36;
+
+  /* Ink */
+  --c-strong: #ffffff;
+  --c-ink: #eef1f7;
+  --c-ink-rgb: 238, 241, 247;
+  --c-ink-0: #d5dce8;
+  --c-ink-1: #c3cad8;
+  --c-ink-2: #aab2c4;
+  --c-ink-3: #bdc9dc;
+  --c-ink-3b: #b4c6df;
+  --c-ink-4: #9aa3b5;
+  --c-ink-5: #50617f;
+  --c-fg-rgb: 255, 255, 255;
+  --c-line-strong: #34415c;
+
+  /* Brand */
+  --color-teal: #1aab9a;
+  --color-teal-soft: #9ae2d6;
+  --color-sky: #a9d6e5;
+  --c-teal: #1aab9a;
+  --c-teal-rgb: 26, 171, 154;
+  --c-teal-soft: #9ae2d6;
+  --c-teal-soft-rgb: 154, 226, 214;
+  --c-teal-2: #2fb4bd;
+  --c-sky: #a9d6e5;
+  --c-sky-rgb: 169, 214, 229;
+  --c-ice: #b6e7fa;
+  --c-accent: #46e6e1;
+  --c-accent-rgb: 70, 230, 225;
+  --c-deep-rgb: 42, 111, 151;
+
+  /* Primary pill button: light fill with dark label */
+  --c-fill: #ffffff;
+  --c-fill-hover: #f0f3f7;
+  --c-on-fill: #0a0a2e;
+
+  /* Status */
+  --c-danger: #ffb4b4;
+  --c-danger-rgb: 255, 180, 180;
+  --c-danger-2: #ff8f8f;
+  --c-danger-2-rgb: 255, 143, 143;
+  --c-warn: #f5c26b;
+  --c-ok: #5ee0a8;
+
+  /* Depth */
+  --c-shadow-rgb: 0, 0, 0;
+  --c-shadow-k: 1;
+
+  /* Translucent ink: alpha lift toward opaque (text) and hairline gain */
+  --c-text-lift: 0;
+  --c-line-k: 1;
+
+  --color-text-primary: #eef1f7;
+  --color-text-secondary: #aab2c4;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Cool paper tinted toward the brand navy, never pure gray */
+  --color-ground: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-surface-card: rgba(255, 255, 255, 0.82);
+  --c-ground: #f3f5f9;
+  --c-ground-rgb: 243, 245, 249;
+  --c-media: #e3e8f0;
+  --c-card-rgb: 255, 255, 255;
+  --c-card2-rgb: 255, 255, 255;
+  --c-card-boost: 0.42;
+  --c-panel: #ffffff;
+  --c-panel-2: #eef1f6;
+  --c-panel-rgb: 255, 255, 255;
+
+  --c-strong: #070b18;
+  --c-ink: #0e1528;
+  --c-ink-rgb: 14, 21, 40;
+  --c-ink-0: #1f2738;
+  --c-ink-1: #343e52;
+  --c-ink-2: #4a5468;
+  --c-ink-3: #3c475c;
+  --c-ink-3b: #3f4c66;
+  --c-ink-4: #5a6478;
+  --c-ink-5: #687286;
+  --c-fg-rgb: 14, 21, 40;
+  --c-line-strong: #c7cfdc;
+
+  /* Accent shifted darker so it holds 4.5:1 as text on paper */
+  --color-teal: #0f8a7c;
+  --color-teal-soft: #0f7468;
+  --color-sky: #175a73;
+  --c-teal: #0f8a7c;
+  --c-teal-rgb: 15, 138, 124;
+  --c-teal-soft: #0f7468;
+  --c-teal-soft-rgb: 15, 116, 104;
+  --c-teal-2: #0f7f87;
+  --c-sky: #175a73;
+  --c-sky-rgb: 23, 90, 115;
+  --c-ice: #176a8a;
+  --c-accent: #08736e;
+  --c-accent-rgb: 8, 115, 110;
+  --c-deep-rgb: 42, 111, 151;
+
+  /* Primary pill inverts: navy fill, white label */
+  --c-fill: #0e1528;
+  --c-fill-hover: #1f2a44;
+  --c-on-fill: #ffffff;
+
+  --c-danger: #b42318;
+  --c-danger-rgb: 180, 35, 24;
+  --c-danger-2: #c0362c;
+  --c-danger-2-rgb: 192, 54, 44;
+  --c-warn: #9a6700;
+  --c-ok: #127a4f;
+
+  --c-shadow-rgb: 20, 32, 66;
+  --c-shadow-k: 0.32;
+
+  /* Dimmed ink that read fine on navy washes out on paper */
+  --c-text-lift: 0.72;
+  --c-line-k: 1.8;
+
+  --color-text-primary: #0e1528;
+  --color-text-secondary: #4a5468;
+  --color-border-subtle: rgba(14, 21, 40, 0.1);
+
+  /*
+   * Light-only tokens. Components read them as var(--lt-x, <dark literal>),
+   * so they exist only here and dark keeps its original one-off colors.
+   */
+  --lt-panel-rgb: 255, 255, 255;
+  --lt-scrim-rgb: 14, 21, 40;
+  --lt-scrim-k: 0.5;
+  --lt-surface: #ffffff;
+  --lt-surface-2: #eaeff5;
+  --lt-chip: #e8eef4;
+  --lt-field: #ffffff;
+  --lt-code: #eef1f6;
+  --lt-ink: #0e1528;
+  --lt-ink-2: #4a5468;
+  --lt-ink-2-rgb: 44, 52, 70;
+  --lt-ink-muted: #4f596d;
+  --lt-link: #2f44b8;
+  --lt-link-hover: #1f2f8a;
+  --lt-link-teal: #08736e;
+  --lt-link-hover-teal: #075e5a;
+  --lt-on-fill: #ffffff;
+  --lt-on-fill-rgb: 255, 255, 255;
+  --lt-fill-hover: #1f2a44;
+  --lt-primary-hover: #12536b;
+  --lt-danger: #b42318;
+  --lt-warn: #8a5a00;
+  --lt-warn-ink: #5c3d00;
+  --lt-warn-ink-2: #6e4a00;
+  --lt-seg-a: #0b7368;
+  --lt-err-a: #d9e6ee;
+  --lt-err-b: #e8eef4;
+}
+
+/*
+ * Light theme: white cards on cool paper need an edge. A soft offset shadow
+ * gives them lift without changing any layout. Component hover shadows keep
+ * winning (their :hover selectors are more specific).
+ */
+html[data-theme="light"]
+  :is(.card, .hservices__card, .hprocess__timeline-wrap, .faq__item, .faq__details,
+      .scard, .ucard, .value, .tool, .review, .contact__info-item, .compare__card) {
+  box-shadow:
+    0 1px 2px rgba(20, 32, 66, 0.05),
+    0 8px 24px -12px rgba(20, 32, 66, 0.14);
+}
+
+/* Browser surfaces carry the palette in both themes */
+::selection {
+  background: rgba(var(--c-accent-rgb), 0.28);
+  color: var(--c-strong);
+}
+html {
+  accent-color: var(--c-accent);
+}
+
+/* Theme switch: crossfade colors only while toggling (class set by useTheme) */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.theme-switching,
+  html.theme-switching * {
+    transition: none !important;
+  }
+}

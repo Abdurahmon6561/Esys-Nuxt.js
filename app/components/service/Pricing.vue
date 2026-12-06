@@ -97,8 +97,8 @@ const plans = computed(() =>
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -126,8 +126,8 @@ const plans = computed(() =>
   gap: 1.75rem;
   padding: 2.5rem 2rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   transition:
     transform 0.35s ease,
@@ -137,8 +137,8 @@ const plans = computed(() =>
 
 .scard:hover {
   transform: translateY(-4px);
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .pricing__header {
@@ -146,14 +146,14 @@ const plans = computed(() =>
   flex-direction: column;
   gap: 0.75rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .pricing__name {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .pricing__price-box {
@@ -166,19 +166,19 @@ const plans = computed(() =>
 .pricing__price {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
-  color: #46e6e1;
+  color: var(--c-accent);
   letter-spacing: -0.02em;
 }
 
 .pricing__currency {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .pricing__period {
   font-size: 0.875rem;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 .pricing__includes {
@@ -197,14 +197,14 @@ const plans = computed(() =>
   gap: 0.75rem;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
 }
 
 .pricing__check {
   flex-shrink: 0;
   width: 1.125rem;
   height: 1.125rem;
-  color: #46e6e1;
+  color: var(--c-accent);
   margin-top: 0.15rem;
 }
 
@@ -215,10 +215,10 @@ const plans = computed(() =>
   gap: 0.5rem;
   width: 100%;
   padding: 0.85rem 1.5rem;
-  border: 1px solid rgba(169, 214, 229, 0.35);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.35 * var(--c-line-k)));
   border-radius: 999px;
-  background: rgba(42, 111, 151, 0.2);
-  color: #ffffff;
+  background: rgba(var(--c-deep-rgb), 0.2);
+  color: var(--c-strong);
   font-family: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -236,9 +236,9 @@ const plans = computed(() =>
 }
 
 .pricing__cta:hover {
-  background: #ffffff;
-  color: #05051a;
-  border-color: #ffffff;
+  background: var(--c-fill);
+  color: var(--c-on-fill);
+  border-color: var(--c-fill);
   transform: translateY(-2px);
 }
 
@@ -247,7 +247,7 @@ const plans = computed(() =>
 }
 
 .pricing__cta:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 2px;
 }
 
@@ -255,7 +255,7 @@ const plans = computed(() =>
   margin: 2.5rem 0 0;
   text-align: center;
   font-size: 0.875rem;
-  color: #aab2c4;
+  color: var(--c-ink-2);
   line-height: 1.6;
 }
 

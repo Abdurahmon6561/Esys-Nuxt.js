@@ -171,7 +171,7 @@ const submit = async () => {
   border: 1px solid rgba(var(--consultant-accent-rgb), .45);
   border-radius: 1rem;
   background: rgba(var(--consultant-accent-rgb), .07);
-  color: #eef1f7;
+  color: var(--c-ink);
   font-size: .8125rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -183,8 +183,8 @@ ul { margin: .25rem 0 .75rem; padding-left: 1.125rem; }
 li + li { margin-top: .25rem; }
 .estimate-card__price { font-size: 1.125rem; font-weight: 600; color: var(--consultant-accent-hi); }
 .estimate-card__notice, .estimate-card__success { padding: .625rem; border-radius: .5rem; background: rgba(var(--consultant-accent-rgb), .12); }
-.estimate-card__disclaimer { color: #bdc9dc; font-size: .75rem; }
-a { color: #a6eddf; text-decoration: underline; text-underline-offset: 2px; }
+.estimate-card__disclaimer { color: var(--c-ink-3); font-size: .75rem; }
+a { color: var(--lt-link-teal, #a6eddf); text-decoration: underline; text-underline-offset: 2px; }
 .estimate-card__actions, .estimate-card__channels { display: grid; gap: .5rem; margin-top: .75rem; }
 button { width: 100%; padding: .625rem .5rem; border: 1px solid rgba(var(--consultant-accent-rgb), .5); border-radius: .625rem; background: transparent; color: inherit; font: inherit; line-height: 1.4; cursor: pointer; }
 button:hover:not(:disabled) { background: rgba(var(--consultant-accent-rgb), .16); }
@@ -195,9 +195,9 @@ form { margin-top: 1rem; border-top: 1px solid rgba(var(--consultant-accent-rgb)
 fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
 legend { font-weight: 600; margin-bottom: .5rem; }
 label { display: block; margin: .5rem 0 .25rem; }
-input, select { box-sizing: border-box; min-width: 0; width: 100%; border: 1px solid #50617f; border-radius: .5rem; padding: .625rem; background: #131c31; color: #eef1f7; font: inherit; }
+input, select { box-sizing: border-box; min-width: 0; width: 100%; border: 1px solid var(--c-ink-5); border-radius: .5rem; padding: .625rem; background: var(--lt-field, #131c31); color: var(--c-ink); font: inherit; }
 .estimate-card__consent { display: flex; align-items: flex-start; gap: .5rem; margin-top: .75rem; }
 .estimate-card__consent input { flex: 0 0 1rem; width: 1rem; height: 1rem; margin-top: .2rem; accent-color: var(--consultant-accent); }
-.estimate-card__error { color: #ffbdc2; }
+.estimate-card__error { color: var(--lt-danger, #ffbdc2); }
 :focus-visible { outline: 2px solid var(--consultant-accent-hi); outline-offset: 2px; }
 </style>

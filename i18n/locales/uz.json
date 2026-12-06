@@ -361,6 +361,7 @@
     }
   },
   "nav": {
+    "theme_toggle": "Mavzuni almashtirish",
     "pricing": "Narxlar",
     "services": "Xizmatlar",
     "portfolio": "Portfolio",

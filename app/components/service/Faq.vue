@@ -58,8 +58,8 @@ const faqs = computed(() =>
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -77,8 +77,8 @@ const faqs = computed(() =>
 
 .faq__details {
   border-radius: 18px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   transition:
     border-color 0.3s ease,
@@ -86,8 +86,8 @@ const faqs = computed(() =>
 }
 
 .faq__details[open] {
-  border-color: rgba(169, 214, 229, 0.3);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .faq__summary {
@@ -101,7 +101,7 @@ const faqs = computed(() =>
   font-size: 1.0625rem;
   font-weight: 600;
   text-align: left;
-  color: #eef1f7;
+  color: var(--c-ink);
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -113,11 +113,11 @@ const faqs = computed(() =>
 }
 
 .faq__summary:hover {
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .faq__summary:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: -2px;
   border-radius: 18px;
 }
@@ -130,7 +130,7 @@ const faqs = computed(() =>
   flex-shrink: 0;
   width: 1.25rem;
   height: 1.25rem;
-  color: rgba(169, 214, 229, 0.7);
+  color: rgba(var(--c-sky-rgb), calc(0.7 + 0.3 * var(--c-text-lift)));
   transition: transform 0.3s ease;
 }
 
@@ -146,7 +146,7 @@ const faqs = computed(() =>
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 @media (max-width: 640px) {

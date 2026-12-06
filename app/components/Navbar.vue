@@ -7,6 +7,7 @@ const switchLocalePath = useSwitchLocalePath();
 const localePath = useLocalePath();
 const { open: openContact } = useContactModal();
 const track = useTrackEvent();
+const { toggleTheme } = useTheme();
 
 const phone = "+998 71 200 11 33";
 
@@ -92,7 +93,8 @@ onBeforeUnmount(() => {
   <header ref="nav" class="navbar" :class="{ 'is-scrolled': scrolled }">
     <div class="navbar__inner" :class="{ 'is-compact': scrolled }">
       <NuxtLink :to="localePath('/')" class="navbar__logo">
-        <img src="/images/logo.webp" alt="Evolution Systems" width="294" height="94" />
+        <img class="logo-dark" src="/images/logo.webp" alt="Evolution Systems" width="294" height="94" />
+        <img class="logo-light" src="/images/logo-color.svg" alt="Evolution Systems" width="144" height="48" />
       </NuxtLink>
 
       <div class="navbar__right">
@@ -131,6 +133,23 @@ onBeforeUnmount(() => {
 
         <button ref="cta" type="button" class="navbar__cta" @click="openContact">
           {{ $t("hero.cta_contact") }}
+        </button>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          :aria-label="$t('nav.theme_toggle')"
+          :title="$t('nav.theme_toggle')"
+          @click="toggleTheme"
+        >
+          <!-- Both icons render; html[data-theme] picks one, so SSR markup never mismatches -->
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" />
+          </svg>
         </button>
 
         <div ref="langRef" class="lang">
@@ -301,11 +320,11 @@ onBeforeUnmount(() => {
   padding: 8px 16px;
   gap: 16px;
   border-radius: 999px;
-  background: rgba(20, 28, 48, 0.5);
+  background: rgba(var(--c-card-rgb), calc(0.5 + var(--c-card-boost)));
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
+  box-shadow: 0 8px 32px rgba(var(--c-shadow-rgb), calc(0.25 * var(--c-shadow-k)));
 }
 
 .navbar__inner.is-compact .navbar__nav {
@@ -359,7 +378,7 @@ onBeforeUnmount(() => {
 }
 
 .navbar__link {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(var(--c-fg-rgb), calc(0.82 + 0.18 * var(--c-text-lift)));
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
@@ -367,8 +386,59 @@ onBeforeUnmount(() => {
 }
 
 .navbar__link:hover {
-  color: #fff;
+  color: var(--c-strong);
 }
+
+/* Theme toggle - same pill language as the globe, icon only */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.18 * var(--c-line-k)));
+  border-radius: 999px;
+  background: rgba(var(--c-fg-rgb), 0.06);
+  color: rgba(var(--c-fg-rgb), calc(0.9 + 0.1 * var(--c-text-lift)));
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.theme-toggle:hover {
+  background: rgba(var(--c-fg-rgb), 0.12);
+  border-color: rgba(var(--c-fg-rgb), calc(0.3 * var(--c-line-k)));
+}
+.theme-toggle:focus-visible,
+.lang__toggle:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.theme-toggle__icon {
+  grid-area: 1 / 1;
+  width: 18px;
+  height: 18px;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Shows the theme you switch to */
+.theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.6);
+}
+html[data-theme="light"] .theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.6);
+}
+html[data-theme="light"] .theme-toggle__icon--moon {
+  opacity: 1;
+  transform: none;
+}
+/* Light theme swaps the white wordmark for the brand-color one */
+.navbar__logo .logo-light { display: none; }
+html[data-theme="light"] .navbar__logo .logo-dark { display: none; }
+html[data-theme="light"] .navbar__logo .logo-light { display: block; }
 
 /* Language globe dropdown */
 .lang {
@@ -380,10 +450,10 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.18 * var(--c-line-k)));
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(var(--c-fg-rgb), 0.06);
+  color: rgba(var(--c-fg-rgb), calc(0.9 + 0.1 * var(--c-text-lift)));
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -394,8 +464,8 @@ onBeforeUnmount(() => {
 }
 
 .lang__toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(var(--c-fg-rgb), 0.12);
+  border-color: rgba(var(--c-fg-rgb), calc(0.3 * var(--c-line-k)));
 }
 
 .lang__globe {
@@ -413,13 +483,13 @@ onBeforeUnmount(() => {
   padding: 6px;
   list-style: none;
   border-radius: 16px;
-  background: rgba(16, 22, 40, 0.7);
+  background: rgba(var(--lt-panel-rgb, 16, 22, 40), calc(0.7 + var(--c-card-boost)));
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 16px 40px rgba(var(--c-shadow-rgb), calc(0.45 * var(--c-shadow-k))),
+    inset 0 1px 0 rgba(var(--c-fg-rgb), 0.08);
 }
 
 .lang__item {
@@ -429,7 +499,7 @@ onBeforeUnmount(() => {
   gap: 10px;
   padding: 9px 12px;
   border-radius: 10px;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--c-fg-rgb), calc(0.72 + 0.28 * var(--c-text-lift)));
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -440,14 +510,14 @@ onBeforeUnmount(() => {
 }
 
 .lang__item:hover {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background: rgba(var(--c-fg-rgb), 0.09);
+  color: var(--c-strong);
   padding-left: 18px;
 }
 
 .lang__item.is-active {
-  color: #fff;
-  background: rgba(169, 214, 229, 0.12);
+  color: var(--c-strong);
+  background: rgba(var(--c-sky-rgb), 0.12);
 }
 
 .lang__name {
@@ -457,7 +527,7 @@ onBeforeUnmount(() => {
 .lang__check {
   width: 16px;
   height: 16px;
-  color: #a9d6e5;
+  color: var(--c-sky);
   flex-shrink: 0;
 }
 
@@ -480,10 +550,10 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 7px;
   padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.18 * var(--c-line-k)));
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(var(--c-fg-rgb), 0.06);
+  color: rgba(var(--c-fg-rgb), calc(0.9 + 0.1 * var(--c-text-lift)));
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
@@ -494,9 +564,9 @@ onBeforeUnmount(() => {
 }
 
 .navbar__phone:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
+  background: rgba(var(--c-fg-rgb), 0.12);
+  border-color: rgba(var(--c-fg-rgb), calc(0.3 * var(--c-line-k)));
+  color: var(--c-strong);
 }
 
 .navbar__phone-icon {
@@ -525,11 +595,11 @@ onBeforeUnmount(() => {
   font-family: inherit;
   font-size: 15px;
   font-weight: 600;
-  color: #0a0a2e;
+  color: var(--c-on-fill);
   text-decoration: none;
-  background: #fff;
+  background: var(--c-fill);
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 6px 18px rgba(var(--c-shadow-rgb), calc(0.18 * var(--c-shadow-k)));
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -538,8 +608,8 @@ onBeforeUnmount(() => {
 
 .navbar__cta:hover {
   transform: translateY(-2px);
-  background: #f0f3f7;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  background: var(--c-fill-hover);
+  box-shadow: 0 10px 26px rgba(var(--c-shadow-rgb), calc(0.28 * var(--c-shadow-k)));
 }
 
 .navbar__cta:active {
@@ -557,18 +627,18 @@ onBeforeUnmount(() => {
   height: 44px;
   padding: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(var(--c-fg-rgb), 0.06);
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.18 * var(--c-line-k)));
   cursor: pointer;
-  color: #fff;
+  color: var(--c-strong);
   transition:
     background 0.2s ease,
     border-color 0.2s ease;
 }
 
 .navbar__burger:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(var(--c-fg-rgb), 0.12);
+  border-color: rgba(var(--c-fg-rgb), calc(0.3 * var(--c-line-k)));
 }
 
 .navbar__burger-line {
@@ -604,7 +674,7 @@ onBeforeUnmount(() => {
 .mobile-nav__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(3, 4, 15, 0.7);
+  background: rgba(var(--lt-scrim-rgb, 3, 4, 15), calc(0.7 * var(--lt-scrim-k, 1)));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -615,11 +685,11 @@ onBeforeUnmount(() => {
   margin: 8px 16px 0;
   padding: 18px 20px 24px;
   border-radius: 24px;
-  background: rgba(14, 20, 38, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(var(--lt-panel-rgb, 14, 20, 38), calc(0.96 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.12 * var(--c-line-k)));
   box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 20px 50px rgba(var(--c-shadow-rgb), calc(0.6 * var(--c-shadow-k))),
+    inset 0 1px 0 rgba(var(--c-fg-rgb), 0.08);
 }
 
 .mobile-nav__list {
@@ -637,7 +707,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   padding: 14px 16px;
   border-radius: 12px;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(var(--c-fg-rgb), calc(0.88 + 0.12 * var(--c-text-lift)));
   text-decoration: none;
   font-size: 16px;
   font-weight: 500;
@@ -649,26 +719,26 @@ onBeforeUnmount(() => {
 
 .mobile-nav__link:hover,
 .mobile-nav__link:active {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: rgba(var(--c-fg-rgb), 0.08);
+  color: var(--c-strong);
 }
 
 .mobile-nav__arrow {
   width: 18px;
   height: 18px;
-  color: rgba(169, 214, 229, 0.7);
+  color: rgba(var(--c-sky-rgb), calc(0.7 + 0.3 * var(--c-text-lift)));
   transition: transform 0.2s ease;
 }
 
 .mobile-nav__link:hover .mobile-nav__arrow {
   transform: translateX(4px);
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .mobile-nav__footer {
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .mobile-nav__cta {
@@ -678,18 +748,18 @@ onBeforeUnmount(() => {
   justify-content: center;
   padding: 12px 20px;
   border-radius: 999px;
-  background: #fff;
-  color: #0a0a2e;
+  background: var(--c-fill);
+  color: var(--c-on-fill);
   font-size: 15px;
   font-weight: 600;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 16px rgba(var(--c-shadow-rgb), calc(0.2 * var(--c-shadow-k)));
   transition: background 0.2s ease;
 }
 
 .mobile-nav__cta:hover {
-  background: #f0f3f7;
+  background: var(--c-fill-hover);
 }
 
 .mobile-nav-enter-active,

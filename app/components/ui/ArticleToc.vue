@@ -130,9 +130,9 @@ onBeforeUnmount(stopObserving);
 
 .article-toc__mobile {
   padding: 0.9rem 1rem;
-  color: #eef1f7;
-  background: rgba(70, 230, 225, 0.06);
-  border: 1px solid rgba(70, 230, 225, 0.2);
+  color: var(--c-ink);
+  background: rgba(var(--c-accent-rgb), 0.06);
+  border: 1px solid rgba(var(--c-accent-rgb), calc(0.2 * var(--c-line-k)));
   border-radius: 0.75rem;
 }
 
@@ -152,7 +152,7 @@ onBeforeUnmount(stopObserving);
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .article-toc__list {
@@ -171,7 +171,7 @@ onBeforeUnmount(stopObserving);
   display: block;
   font-size: 0.8125rem;
   line-height: 1.45;
-  color: rgba(195, 202, 216, 0.72);
+  color: rgba(var(--lt-ink-2-rgb, 195, 202, 216), 0.72);
   text-decoration: none;
   overflow-wrap: anywhere;
   transition: color 0.15s ease;
@@ -179,12 +179,12 @@ onBeforeUnmount(stopObserving);
 
 .article-toc__link:hover,
 .article-toc__link--active {
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 .article-toc__link:focus-visible,
 .article-toc__mobile summary:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: 4px;
   border-radius: 0.125rem;
 }

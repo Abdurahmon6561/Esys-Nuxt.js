@@ -85,8 +85,8 @@ const dateLine = computed(() =>
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: rgba(238, 241, 247, 0.04);
-  border: 1px solid rgba(238, 241, 247, 0.08);
+  background: rgba(var(--c-ink-rgb), 0.04);
+  border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.25rem;
   text-decoration: none;
   color: inherit;
@@ -109,7 +109,7 @@ const dateLine = computed(() =>
   height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #46e6e1, rgba(70, 230, 225, 0));
+  background: linear-gradient(90deg, var(--c-accent), rgba(var(--c-accent-rgb), 0));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -119,9 +119,9 @@ const dateLine = computed(() =>
 
 .ucard:hover {
   transform: translateY(-6px);
-  border-color: rgba(169, 214, 229, 0.45);
-  background: rgba(238, 241, 247, 0.07);
-  box-shadow: 0 18px 40px -24px rgba(42, 111, 151, 0.6);
+  border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
+  background: rgba(var(--c-ink-rgb), 0.07);
+  box-shadow: 0 18px 40px -24px rgba(var(--c-deep-rgb), 0.6);
 }
 
 /* ---------- Media ---------- */
@@ -129,7 +129,7 @@ const dateLine = computed(() =>
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0a0a2e;
+  background: var(--c-media);
 }
 
 .ucard--featured .ucard__media {
@@ -153,8 +153,8 @@ const dateLine = computed(() =>
   pointer-events: none;
   background: linear-gradient(
     to top,
-    rgba(5, 5, 26, 0.55) 0%,
-    rgba(5, 5, 26, 0) 45%
+    rgba(var(--c-ground-rgb), 0.55) 0%,
+    rgba(var(--c-ground-rgb), 0) 45%
   );
   opacity: 0.6;
   transition: opacity 0.3s ease;
@@ -203,9 +203,9 @@ const dateLine = computed(() =>
   width: 2rem;
   height: 2rem;
   border-radius: 999px;
-  color: #a9d6e5;
-  background: rgba(42, 111, 151, 0.18);
-  border: 1px solid rgba(42, 111, 151, 0.3);
+  color: var(--c-sky);
+  background: rgba(var(--c-deep-rgb), 0.18);
+  border: 1px solid rgba(var(--c-deep-rgb), 0.3);
   transform: translate(4px, -2px);
   opacity: 0.55;
   transition:
@@ -217,14 +217,14 @@ const dateLine = computed(() =>
 .ucard:hover .ucard__arrow {
   transform: translate(0, 0);
   opacity: 1;
-  background: rgba(42, 111, 151, 0.35);
+  background: rgba(var(--c-deep-rgb), 0.35);
 }
 
 .ucard__text {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
-  color: #c3cad8;
+  color: var(--c-ink-1);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   line-clamp: 3;
@@ -243,7 +243,7 @@ const dateLine = computed(() =>
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: rgba(169, 214, 229, 0.75);
+  color: rgba(var(--c-sky-rgb), calc(0.75 + 0.25 * var(--c-text-lift)));
 }
 
 .ucard__tags {

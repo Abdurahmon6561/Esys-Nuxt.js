@@ -103,8 +103,8 @@ useHead(() => ({
 
 <style scoped>
 .faq {
-  background: var(--color-ground, #05051a);
-  color: var(--color-text-primary, #eef1f7);
+  background: var(--color-ground, var(--c-ground));
+  color: var(--color-text-primary, var(--c-ink));
 }
 
 .faq__inner {
@@ -121,15 +121,15 @@ useHead(() => ({
 
 .faq__item {
   border-radius: 18px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .faq__item.is-open {
-  border-color: rgba(169, 214, 229, 0.3);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .faq__question {
@@ -145,17 +145,17 @@ useHead(() => ({
   font-size: 1.0625rem;
   font-weight: 600;
   text-align: left;
-  color: #eef1f7;
+  color: var(--c-ink);
   cursor: pointer;
   transition: color 0.25s ease;
 }
 
 .faq__question:hover {
-  color: #a9d6e5;
+  color: var(--c-sky);
 }
 
 .faq__question:focus-visible {
-  outline: 2px solid #46e6e1;
+  outline: 2px solid var(--c-accent);
   outline-offset: -2px;
   border-radius: 18px;
 }
@@ -164,7 +164,7 @@ useHead(() => ({
   flex-shrink: 0;
   width: 1.25rem;
   height: 1.25rem;
-  color: rgba(169, 214, 229, 0.7);
+  color: rgba(var(--c-sky-rgb), calc(0.7 + 0.3 * var(--c-text-lift)));
   transition: transform 0.3s ease;
 }
 
@@ -193,7 +193,7 @@ useHead(() => ({
   padding: 0 1.5rem 1.35rem;
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: #aab2c4;
+  color: var(--c-ink-2);
 }
 
 @media (prefers-reduced-motion: reduce) {

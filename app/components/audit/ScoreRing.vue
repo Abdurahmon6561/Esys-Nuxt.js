@@ -32,7 +32,7 @@ const offset = computed(() =>
 
 <style scoped>
 .ring {
-  --ring-color: rgba(238, 241, 247, 0.4);
+  --ring-color: rgba(var(--c-ink-rgb), 0.4);
   position: relative;
   display: grid;
   place-items: center;
@@ -57,7 +57,7 @@ const offset = computed(() =>
 }
 
 .ring__track {
-  stroke: rgba(169, 214, 229, 0.12);
+  stroke: rgba(var(--c-sky-rgb), calc(0.12 + 0.88 * var(--c-text-lift)));
 }
 
 .ring__value {
@@ -72,14 +72,14 @@ const offset = computed(() =>
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .ring__out {
   position: absolute;
   bottom: 2.15rem;
   font-size: 0.75rem;
-  color: var(--color-text-secondary, #aab2c4);
+  color: var(--color-text-secondary, var(--c-ink-2));
 }
 
 @media (prefers-reduced-motion: reduce) {

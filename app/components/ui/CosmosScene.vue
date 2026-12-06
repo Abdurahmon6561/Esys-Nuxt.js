@@ -1,4 +1,5 @@
 <script setup>
+import { THEME_EVENT, currentTheme } from "~/composables/useTheme";
 // Three.js cosmos: shader starfield (twinkle + slow drift), a rocket with the
 // site logo following a continuous upward arc, and an ISS-style
 // station with the logo drifting across the upper sky.
@@ -72,11 +73,12 @@ const TRAIL_VERTEX = `
 `;
 
 const TRAIL_FRAGMENT = `
+  uniform vec3 uColor;
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.0, d);
-    gl_FragColor = vec4(0.49, 0.91, 0.89, a * vAlpha);
+    gl_FragColor = vec4(uColor, a * vAlpha);
   }
 `;
 
@@ -814,7 +816,10 @@ async function initScene(container) {
   trailGeo.setAttribute("aAlpha", new THREE.BufferAttribute(trailAlpha, 1));
   trailGeo.setAttribute("aSize", new THREE.BufferAttribute(trailSize, 1));
   const trailMat = new THREE.ShaderMaterial({
-    uniforms: { uPixelRatio: { value: pixelRatio } },
+    uniforms: {
+      uPixelRatio: { value: pixelRatio },
+      uColor: { value: new THREE.Color(0.49, 0.91, 0.89) },
+    },
     vertexShader: TRAIL_VERTEX,
     fragmentShader: TRAIL_FRAGMENT,
     transparent: true,
@@ -1064,8 +1069,43 @@ async function initScene(container) {
   const hero = container.closest(".hero");
   hero?.querySelectorAll(".hero__text, .hero__actions").forEach((el) => resizeObserver.observe(el));
 
+  // ---------- Theme ----------
+  // Additive glow vanishes on the light sky, so light mode draws ink-colored
+  // stars, a teal exhaust and a navy meteor with normal blending instead.
+  const darkStarColors = colors.slice();
+  const LIGHT_PALETTE = [
+    [0.12, 0.17, 0.3], // navy ink
+    [0.12, 0.17, 0.3],
+    [0.2, 0.27, 0.42],
+    [0.14, 0.31, 0.52], // deep blue
+    [0.52, 0.4, 0.2], // warm
+    [0.04, 0.5, 0.48], // brand teal
+  ];
+  const lightStarColors = new Float32Array(STAR_COUNT * 3);
+  for (let i = 0; i < STAR_COUNT; i++) {
+    lightStarColors.set(LIGHT_PALETTE[i % LIGHT_PALETTE.length], i * 3);
+  }
+  const glowMats = [starMat, trailMat, streakMat, haloMat, flameMat];
+  const applyTheme = (theme) => {
+    const light = theme === "light";
+    starGeo.attributes.aColor.array.set(light ? lightStarColors : darkStarColors);
+    starGeo.attributes.aColor.needsUpdate = true;
+    for (const m of glowMats) {
+      m.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      m.needsUpdate = true;
+    }
+    trailMat.uniforms.uColor.value.setRGB(...(light ? [0.04, 0.5, 0.48] : [0.49, 0.91, 0.89]));
+    streakMat.color.set(light ? 0x1b3550 : 0xffffff);
+    if (reducedMotion) renderStatic();
+    else if (!running) renderFrame();
+  };
+  const onThemeChange = (e) => applyTheme(e.detail);
+  applyTheme(currentTheme());
+  window.addEventListener(THEME_EVENT, onThemeChange);
+
   return () => {
     stop();
+    window.removeEventListener(THEME_EVENT, onThemeChange);
     document.removeEventListener("visibilitychange", syncPlayback);
     motionQuery.removeEventListener("change", onMotionChange);
     observer.disconnect();

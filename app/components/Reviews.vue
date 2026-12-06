@@ -112,8 +112,8 @@ const initials = (name) =>
   position: relative;
   width: 100%;
   padding: 6rem 1.5rem;
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
 }
 
 .reviews__inner {
@@ -144,8 +144,8 @@ const initials = (name) =>
   padding: 2rem;
   border-radius: 1.25rem;
   overflow: hidden;
-  background: rgba(20, 28, 50, 0.45);
-  border: 1px solid rgba(169, 214, 229, 0.12);
+  background: rgba(var(--lt-panel-rgb, 20, 28, 50), calc(0.45 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.12 * var(--c-line-k)));
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: border-color 0.3s ease, transform 0.3s ease,
@@ -162,7 +162,7 @@ const initials = (name) =>
   height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #46e6e1, rgba(70, 230, 225, 0));
+  background: linear-gradient(90deg, var(--c-accent), rgba(var(--c-accent-rgb), 0));
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -171,9 +171,9 @@ const initials = (name) =>
 }
 
 .review:hover {
-  border-color: rgba(169, 214, 229, 0.3);
+  border-color: rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px -24px rgba(42, 111, 151, 0.5);
+  box-shadow: 0 18px 40px -24px rgba(var(--c-deep-rgb), 0.5);
 }
 
 /* Oversized watermark quote - sits behind the text, top-right */
@@ -183,7 +183,7 @@ const initials = (name) =>
   right: 1.5rem;
   width: 4.5rem;
   height: 4.5rem;
-  color: rgba(169, 214, 229, 0.08);
+  color: rgba(var(--c-sky-rgb), calc(0.08 + 0.92 * var(--c-text-lift)));
   pointer-events: none;
 }
 
@@ -191,11 +191,11 @@ const initials = (name) =>
   display: flex;
   gap: 0.2rem;
   margin-bottom: 1rem;
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 .review__stars svg {
-  filter: drop-shadow(0 0 6px rgba(70, 230, 225, 0.35));
+  filter: drop-shadow(0 0 6px rgba(var(--c-accent-rgb), 0.35));
 }
 
 .review__text {
@@ -204,7 +204,7 @@ const initials = (name) =>
   margin: 0 0 1.75rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(238, 241, 247, 0.9);
+  color: rgba(var(--c-ink-rgb), calc(0.9 + 0.1 * var(--c-text-lift)));
 }
 
 .review__author {
@@ -215,7 +215,7 @@ const initials = (name) =>
 
 .review__author {
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(169, 214, 229, 0.1);
+  border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.1 * var(--c-line-k)));
 }
 
 .review__avatar {
@@ -224,8 +224,8 @@ const initials = (name) =>
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid rgba(169, 214, 229, 0.35);
-  box-shadow: 0 0 0 3px rgba(169, 214, 229, 0.08);
+  border: 1px solid rgba(var(--c-sky-rgb), calc(0.35 * var(--c-line-k)));
+  box-shadow: 0 0 0 3px rgba(var(--c-sky-rgb), 0.08);
 }
 
 .review__avatar--fallback {
@@ -233,8 +233,8 @@ const initials = (name) =>
   place-items: center;
   font-size: 0.875rem;
   font-weight: 700;
-  color: #05051a;
-  background: linear-gradient(135deg, #a9d6e5, #46e6e1);
+  color: var(--c-on-fill);
+  background: linear-gradient(135deg, var(--c-sky), var(--c-accent));
 }
 
 .review__meta {
@@ -246,12 +246,12 @@ const initials = (name) =>
 .review__name {
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--c-strong);
 }
 
 .review__company {
   font-size: 0.8125rem;
-  color: rgba(238, 241, 247, 0.55);
+  color: rgba(var(--c-ink-rgb), calc(0.55 + 0.45 * var(--c-text-lift)));
 }
 
 .review__text--collapsed {
@@ -269,15 +269,15 @@ const initials = (name) =>
   padding: 0.5rem 0;
   border: 0;
   background: transparent;
-  color: #a9d6e5;
+  color: var(--c-sky);
   font: inherit;
   text-align: left;
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.review__toggle:focus-visible { outline: 2px solid #46e6e1; outline-offset: 4px; }
-.review__toggle:hover { color: #fff; }
+.review__toggle:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 4px; }
+.review__toggle:hover { color: var(--c-strong); }
 
 /* ── Skeleton ── */
 .reviews__skeleton {
@@ -285,9 +285,9 @@ const initials = (name) =>
   border-radius: 1.25rem;
   background: linear-gradient(
     100deg,
-    rgba(255, 255, 255, 0.04) 40%,
-    rgba(255, 255, 255, 0.09) 50%,
-    rgba(255, 255, 255, 0.04) 60%
+    rgba(var(--c-fg-rgb), 0.04) 40%,
+    rgba(var(--c-fg-rgb), 0.09) 50%,
+    rgba(var(--c-fg-rgb), 0.04) 60%
   );
   background-size: 200% 100%;
   animation: reviews-shimmer 1.4s ease infinite;

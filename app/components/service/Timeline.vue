@@ -43,8 +43,8 @@ const items = computed(() =>
 
 <style scoped>
 .sblock {
-  background: #05051a;
-  color: #eef1f7;
+  background: var(--c-ground);
+  color: var(--c-ink);
   padding: 4rem 0;
 }
 
@@ -73,8 +73,8 @@ const items = computed(() =>
   gap: 0.75rem;
   padding: 2.25rem 2rem;
   border-radius: 24px;
-  background: rgba(20, 28, 48, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
+  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
   overflow: hidden;
   transition:
     transform 0.35s ease,
@@ -84,14 +84,14 @@ const items = computed(() =>
 
 .scard:hover {
   transform: translateY(-4px);
-  border-color: rgba(169, 214, 229, 0.32);
-  background: rgba(24, 34, 58, 0.55);
+  border-color: rgba(var(--c-sky-rgb), calc(0.32 * var(--c-line-k)));
+  background: rgba(var(--c-card2-rgb), calc(0.55 + var(--c-card-boost)));
 }
 
 .timeline__label {
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #aab2c4;
+  color: var(--c-ink-2);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -100,7 +100,7 @@ const items = computed(() =>
   font-size: clamp(1.4rem, 2.5vw, 1.85rem);
   font-weight: 700;
   line-height: 1.25;
-  color: #46e6e1;
+  color: var(--c-accent);
 }
 
 @media (max-width: 640px) {

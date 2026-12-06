@@ -36,13 +36,13 @@ const target = computed(() => localePath(props.to));
   gap: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 500;
-  color: #a9d6e5;
+  color: var(--c-sky);
   text-decoration: none;
   transition: color 0.2s ease, gap 0.2s ease;
 }
 
 .alink:hover {
-  color: #eef1f7;
+  color: var(--c-ink);
 }
 
 .alink--back:hover {
