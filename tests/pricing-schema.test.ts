@@ -281,7 +281,3 @@ test("pricing template keeps one h1 and uses the shared schema with safe script 
     assert.equal(pathFor(locale), expected);
   }
 });
-
-test("assembled pricing sitemap contains each published locale once with x-default alternates", {
-  skip: "Final deduplication and hreflang assembly depend on Nuxt/Nitro and @nuxtjs/sitemap; no standalone pure entry point. The opt-in live test checks sitemap URL inclusion.",
-}, () => {});
