@@ -42,7 +42,7 @@ Score (frontend, pure + tested): 35% Lighthouse performance, 25% Lighthouse
 SEO, 40% our checks (good=1, warn=0.5, fail=0; critical weight 3; info and
 skipped excluded). No PSI → checks only. 85+ good, 50-84 average, <50 poor.
 
-## Page (/tools/proverka-sayta, /uz/tools/saytni-tekshirish, /en/tools/website-seo-checker)
+## Page (/tools/website-seo-checker in every locale; old ru/uz slugs 301)
 
 Primary keyword "проверка сайта" (140/mo UZ, the largest in the cluster),
 secondary "анализ сайта", "проверить сайт онлайн", "seo анализ сайта",

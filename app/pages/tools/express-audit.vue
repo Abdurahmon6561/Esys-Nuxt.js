@@ -4,15 +4,15 @@ import { GROUP_ORDER, displayHost } from "../../utils/audit/score.ts";
 
 defineI18nRoute({
   paths: {
-    ru: "/tools/proverka-sayta",
-    uz: "/tools/saytni-tekshirish",
+    ru: "/tools/website-seo-checker",
+    uz: "/tools/website-seo-checker",
     en: "/tools/website-seo-checker",
   },
 });
 
 const ALTERNATE_PATHS = {
-  ru: "/tools/proverka-sayta",
-  uz: "/uz/tools/saytni-tekshirish",
+  ru: "/tools/website-seo-checker",
+  uz: "/uz/tools/website-seo-checker",
   en: "/en/tools/website-seo-checker",
 };
 const SERVICE_LINKS = ["support", "websites"] as const;

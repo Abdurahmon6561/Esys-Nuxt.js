@@ -921,13 +921,13 @@
         "google_analytics": {
           "name": "Google Analytics yoki Tag Manager",
           "good": "Google kodi topildi.",
-          "bad": "Google Analytics kodi topilmadi.",
-          "fix": "Analitikasiz mijozlar qayerdan kelişi va qaysi sahifalar buyurtma keltirişi nomaʼlum. GA4 ni ulang va maqsadlarni sozlang."
+          "bad": "Sahifa HTML kodida Google Analytics yoki Tag Manager topilmadi.",
+          "fix": "Analitikasiz mijozlar qayerdan kelişi va qaysi sahifalar buyurtma keltirişi nomaʼlum. GA4 ni ulang va maqsadlarni sozlang. Agar hisoblagiç faqat JS-fayldan yuklansa, uni Google Tag Assistant orqali tekşiring."
         },
         "yandex_metrika": {
           "name": "Yandex Metrika",
           "good": "Metrika hisoblagiçi topildi.",
-          "bad": "Yandex Metrika topilmadi.",
+          "bad": "Sahifa HTML kodida Metrika hisoblagiçi topilmadi.",
           "fix": "Özbekistonda trafikning sezilarli qismi Yandexdan keladi. Vebvizorli Metrika foydalanuvçilar sahifani qayerda taşlab ketişini körsatadi."
         },
         "meta_pixel": {

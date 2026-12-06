@@ -35,5 +35,5 @@ test("includes the about page and the uz alphabet converter", () => {
   const locs = staticPageEntries().map((entry) => entry.loc);
   assert.ok(locs.includes("/about"));
   assert.ok(locs.includes("/uz/tools/yangi-alifbo-konvertor"));
-  assert.ok(locs.includes("/tools/proverka-sayta"));
+  assert.ok(locs.includes("/tools/website-seo-checker"));
 });

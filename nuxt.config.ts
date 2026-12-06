@@ -158,6 +158,10 @@ export default defineNuxtConfig({
     "/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
     "/en/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
     "/uz/blog/**": { headers: { "X-Robots-Tag": "all" }, swr: 300 },
+    // Express audit launched on 2026-12-06 with localized slugs, moved to one
+    // English slug the same day.
+    "/tools/proverka-sayta": { redirect: { to: "/tools/website-seo-checker", statusCode: 301 } },
+    "/uz/tools/saytni-tekshirish": { redirect: { to: "/uz/tools/website-seo-checker", statusCode: 301 } },
     "/**": {
       headers: {
         "X-Content-Type-Options": "nosniff",

@@ -921,13 +921,13 @@
         "google_analytics": {
           "name": "Google Analytics or Tag Manager",
           "good": "Google tag found.",
-          "bad": "No Google Analytics tag found.",
-          "fix": "Without analytics you cannot see where customers come from or which pages bring leads. Set up GA4 with conversion goals."
+          "bad": "No Google Analytics or Tag Manager code found in the page HTML.",
+          "fix": "Without analytics you cannot see where customers come from or which pages bring leads. Set up GA4 with conversion goals. If the tag loads only from a JS bundle, verify it with Google Tag Assistant."
         },
         "yandex_metrika": {
           "name": "Yandex Metrica",
           "good": "Metrica counter found.",
-          "bad": "Yandex Metrica not found.",
+          "bad": "No Metrica counter found in the page HTML.",
           "fix": "In Uzbekistan and the CIS a large share of search traffic comes from Yandex. Metrica with Session Replay shows where visitors leave."
         },
         "meta_pixel": {
