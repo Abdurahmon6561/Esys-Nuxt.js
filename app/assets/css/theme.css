@@ -134,7 +134,7 @@ html[data-theme="light"] {
   --c-danger-rgb: 180, 35, 24;
   --c-danger-2: #c0362c;
   --c-danger-2-rgb: 192, 54, 44;
-  --c-warn: #9a6700;
+  --c-warn: #8a5c00;
   --c-ok: #127a4f;
 
   --c-shadow-rgb: 20, 32, 66;
@@ -179,6 +179,10 @@ html[data-theme="light"] {
   --lt-seg-a: #0b7368;
   --lt-err-a: #d9e6ee;
   --lt-err-b: #e8eef4;
+
+  /* Raised surfaces: dark washes the navy with ink, paper needs white */
+  --lt-raise-rgb: 255, 255, 255;
+  --lt-raise-k: 0.8;
 }
 
 /*
@@ -188,7 +192,8 @@ html[data-theme="light"] {
  */
 html[data-theme="light"]
   :is(.card, .hservices__card, .hprocess__timeline-wrap, .faq__item, .faq__details,
-      .scard, .ucard, .value, .tool, .review, .contact__info-item, .compare__card) {
+      .scard, .ucard, .value, .tool, .review, .contact__info-item, .compare__card,
+      .contact__form-card, .results__item, .case__review, .case__contact) {
   box-shadow:
     0 1px 2px rgba(20, 32, 66, 0.05),
     0 8px 24px -12px rgba(20, 32, 66, 0.14);

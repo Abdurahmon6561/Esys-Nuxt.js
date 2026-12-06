@@ -422,7 +422,7 @@ useHead(() => ({
   padding: 1.25rem 1.25rem 1.375rem;
   border: 1px solid rgba(var(--c-ink-rgb), calc(0.1 * var(--c-line-k)));
   border-radius: 1rem;
-  background: rgba(var(--c-fg-rgb), 0.03);
+  background: rgba(var(--lt-raise-rgb, var(--c-fg-rgb)), calc(0.03 + var(--lt-raise-k, 0)));
 }
 
 .results__value {
@@ -462,7 +462,7 @@ useHead(() => ({
   padding: 2rem;
   border-left: 3px solid var(--c-accent);
   border-radius: 0 1rem 1rem 0;
-  background: rgba(var(--c-fg-rgb), 0.03);
+  background: rgba(var(--lt-raise-rgb, var(--c-fg-rgb)), calc(0.03 + var(--lt-raise-k, 0)));
 }
 
 .review__title {
@@ -655,7 +655,7 @@ useHead(() => ({
   padding: 3rem 2rem;
   text-align: center;
   border-radius: 1.5rem;
-  background: rgba(var(--c-ink-rgb), 0.04);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.04 + var(--lt-raise-k, 0)));
   border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
 }
 

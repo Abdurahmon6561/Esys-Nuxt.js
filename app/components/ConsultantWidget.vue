@@ -803,7 +803,7 @@ const newSession = () => {
   justify-content: center;
   border-radius: 0.625rem;
   background: #ff4d4f;
-  color: var(--c-strong);
+  color: var(--lt-on-fill, var(--c-strong));
   font-size: 0.7rem;
   font-weight: 700;
   line-height: 1;

@@ -819,7 +819,7 @@ select {
   border: 1px solid var(--color-border-subtle, rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k))));
   border-radius: 10px;
   color: var(--c-ink-1);
-  background: rgba(var(--c-fg-rgb), 0.025);
+  background: rgba(var(--lt-raise-rgb, var(--c-fg-rgb)), calc(0.025 + var(--lt-raise-k, 0)));
   font-size: 0.8125rem;
   line-height: 1.25;
   cursor: pointer;

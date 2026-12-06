@@ -122,7 +122,7 @@ useHead(() => ({
 
 .contact__form-card {
   padding: 2.5rem 2.25rem;
-  background: rgba(var(--c-ink-rgb), 0.04);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.04 + var(--lt-raise-k, 0)));
   border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.5rem;
 }
@@ -139,7 +139,7 @@ useHead(() => ({
   gap: 0.5rem;
   padding: 1.75rem;
   text-decoration: none;
-  background: rgba(var(--c-ink-rgb), 0.04);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.04 + var(--lt-raise-k, 0)));
   border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.25rem;
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
@@ -147,7 +147,7 @@ useHead(() => ({
 
 .contact__info-item:hover {
   border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
-  background: rgba(var(--c-ink-rgb), 0.07);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.07 + var(--lt-raise-k, 0)));
   transform: translateY(-3px);
 }
 

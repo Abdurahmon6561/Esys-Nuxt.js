@@ -85,7 +85,7 @@ const dateLine = computed(() =>
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: rgba(var(--c-ink-rgb), 0.04);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.04 + var(--lt-raise-k, 0)));
   border: 1px solid rgba(var(--c-ink-rgb), calc(0.08 * var(--c-line-k)));
   border-radius: 1.25rem;
   text-decoration: none;
@@ -120,7 +120,7 @@ const dateLine = computed(() =>
 .ucard:hover {
   transform: translateY(-6px);
   border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
-  background: rgba(var(--c-ink-rgb), 0.07);
+  background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.07 + var(--lt-raise-k, 0)));
   box-shadow: 0 18px 40px -24px rgba(var(--c-deep-rgb), 0.6);
 }
 

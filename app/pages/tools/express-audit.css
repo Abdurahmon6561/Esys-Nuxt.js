@@ -299,8 +299,8 @@
   border: 1px solid rgba(var(--c-fg-rgb), calc(0.1 * var(--c-line-k)));
   border-radius: 18px;
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(var(--c-deep-rgb), 0.28), transparent 60%),
-    #0b1029;
+    radial-gradient(120% 120% at 100% 0%, rgba(var(--c-deep-rgb), calc(0.28 - 0.18 * var(--c-card-boost))), transparent 60%),
+    var(--c-panel);
   box-shadow: 0 30px 60px -20px rgba(var(--c-shadow-rgb), calc(0.85 * var(--c-shadow-k))), 0 10px 20px -10px rgba(var(--c-shadow-rgb), calc(0.6 * var(--c-shadow-k)));
   animation: audit-card 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.2s 1 both;
 }
