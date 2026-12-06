@@ -9,7 +9,7 @@ Production server: `root@109.199.108.93` (SSH key auth already configured).
 
 | Target | Server path | Method |
 |---|---|---|
-| frontend (this repo) | `/var/www/esys.pro` | git pull → npm ci → nuxt build → `pm2 restart esys-app` |
+| frontend (this repo) | `/var/www/esys.pro` | git pull → npm ci → nuxt build → copy `.output` to `releases/<ts>-<sha>` → switch `current` symlink → `pm2 reload` (zero downtime) |
 | admin (`../admin.esys`) | `/var/www/admin.esys.pro` | git pull → composer install → vite build → artisan migrate + optimize |
 
 ## How to deploy
@@ -20,9 +20,13 @@ All logic lives in `./deploy.sh` (gitignored, repo root). Run ONE command — do
 ./deploy.sh frontend   # frontend only
 ./deploy.sh admin      # admin only
 ./deploy.sh all        # both
+./deploy.sh rollback-frontend   # point current at the previous release + pm2 reload, no rebuild
 ```
 
 ## Rules
+
+- **Frontend release layout.** pm2 runs `/var/www/esys.pro/current/.output/server/index.mjs` (cwd `current`) from `ecosystem.config.cjs`, which deploy.sh rewrites each run. The build in the repo's `.output` never touches the live workers; each release gets its own empty `.output/cache` (cwd-relative fs storage), so stale i18n/swr entries cannot cross releases. 5 newest releases are kept. Keep this in any recreated script.
+- **Run the frontend deploy in the background** (`run_in_background`): build + copy takes ~10 min, over the foreground tool timeout — a killed foreground run drops the ssh log mid-way even though the server finishes.
 
 - **Push first.** Server deploys via `git pull --ff-only` — unpushed commits will not deploy. Check `git status` / push before running.
 - Admin repo (`../admin.esys`) pushes to Bitbucket; frontend to GitHub. Push whichever target(s) you're deploying.
