@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
-import { GROUP_ORDER, displayHost } from "../../utils/audit/score.ts";
+import { GROUP_CHECK_COUNTS, GROUP_ORDER, displayHost } from "../../utils/audit/score.ts";
 
 defineI18nRoute({
   paths: {
@@ -56,6 +56,8 @@ const updatedLabel = computed(() => formatBlogDate(tool.updatedAt, locale.value)
 const audit = useExpressAudit();
 const input = ref(typeof route.query.url === "string" ? route.query.url.slice(0, 2048) : "");
 const resultsEl = ref<HTMLElement | null>(null);
+// Group under the pointer in the check list; its segment in the map lights up.
+const activeGroup = ref<string | null>(null);
 const formEl = ref<HTMLElement | null>(null);
 
 const running = computed(() => audit.phase.value === "running");
@@ -288,20 +290,38 @@ useHead(() => ({
 
     <div class="info">
       <section class="info__section" aria-labelledby="audit-groups-title">
-        <p class="info__eyebrow">{{ $t("tools.audit.groupsInfo.eyebrow") }}</p>
         <h2 id="audit-groups-title" class="info__title">{{ $t("tools.audit.groupsInfo.title") }}</h2>
         <p class="info__lead">{{ $t("tools.audit.groupsInfo.text") }}</p>
-        <ol class="groups">
-          <li v-for="(group, index) in GROUP_ORDER" :key="group" class="groups__item">
-            <span class="groups__num" aria-hidden="true">{{ String(index + 1).padStart(2, "0") }}</span>
-            <h3 class="groups__name">{{ $t(`tools.audit.groups.${group}`) }}</h3>
+        <div class="checkmap" aria-hidden="true">
+          <span
+            v-for="(group, index) in GROUP_ORDER"
+            :key="group"
+            class="checkmap__seg"
+            :class="[`checkmap__seg--${index % 2 ? 'b' : 'a'}`, { 'checkmap__seg--dim': activeGroup && activeGroup !== group }]"
+            :style="{ flexGrow: GROUP_CHECK_COUNTS[group] }"
+          >
+            <span v-for="n in GROUP_CHECK_COUNTS[group]" :key="n" class="checkmap__cell" />
+          </span>
+        </div>
+        <ul class="groups">
+          <li
+            v-for="(group, index) in GROUP_ORDER"
+            :key="group"
+            class="groups__item"
+            :class="`groups__item--${index % 2 ? 'b' : 'a'}`"
+            @mouseenter="activeGroup = group"
+            @mouseleave="activeGroup = null"
+          >
+            <h3 class="groups__name">
+              {{ $t(`tools.audit.groups.${group}`) }}
+              <span class="groups__count">{{ GROUP_CHECK_COUNTS[group] }}</span>
+            </h3>
             <p class="groups__text">{{ $t(`tools.audit.groupsInfo.items.${group}`) }}</p>
           </li>
-        </ol>
+        </ul>
       </section>
 
       <section class="info__section" aria-labelledby="audit-scoring-title">
-        <p class="info__eyebrow">{{ $t("tools.audit.scoring.eyebrow") }}</p>
         <h2 id="audit-scoring-title" class="info__title">{{ $t("tools.audit.scoring.title") }}</h2>
         <dl class="scoring">
           <div v-for="item in scoringItems" :key="item.title" class="scoring__item">
@@ -312,7 +332,6 @@ useHead(() => ({
       </section>
 
       <section class="info__section" aria-labelledby="audit-compare-title">
-        <p class="info__eyebrow">{{ $t("tools.audit.compare.eyebrow") }}</p>
         <h2 id="audit-compare-title" class="info__title">{{ $t("tools.audit.compare.title") }}</h2>
         <div class="compare">
           <article v-for="plan in ['express', 'expert']" :key="plan" class="compare__card" :class="`compare__card--${plan}`">

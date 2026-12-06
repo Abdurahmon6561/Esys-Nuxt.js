@@ -99,3 +99,14 @@ test("looksLikeSite accepts domains and rejects junk", () => {
   for (const ok of ["example.uz", "https://www.example.uz/page?x=1", "домен.рф"]) assert.ok(looksLikeSite(ok), ok);
   for (const bad of ["", "localhost", "hello world.uz", "127.0.0.1", "example"]) assert.ok(!looksLikeSite(bad), bad);
 });
+
+test("check map counts cover every group and add up to the number in the heading", async () => {
+  const { GROUP_CHECK_COUNTS, GROUP_ORDER } = await import("../app/utils/audit/score.ts");
+  const { readFileSync } = await import("node:fs");
+  assert.deepEqual(Object.keys(GROUP_CHECK_COUNTS).sort(), [...GROUP_ORDER].sort());
+  const total = Object.values(GROUP_CHECK_COUNTS).reduce((sum, n) => sum + n, 0);
+  for (const locale of ["ru", "en", "uz"]) {
+    const messages = JSON.parse(readFileSync(new URL(`../i18n/locales/${locale}.json`, import.meta.url), "utf8"));
+    assert.match(messages.tools.audit.groupsInfo.title, new RegExp(`\\b${total}\\b`), locale);
+  }
+});

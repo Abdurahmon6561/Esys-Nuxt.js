@@ -52,6 +52,19 @@ export const GROUP_ORDER: CheckGroup[] = [
   "analytics",
 ];
 
+// Checks per group as the backend (PageChecks) and speedChecks() produce
+// them with full PageSpeed data: 39 in total, the number the page promises.
+// Update together with the "39" in tools.audit.groupsInfo.title (tested).
+export const GROUP_CHECK_COUNTS: Record<CheckGroup, number> = {
+  availability: 8,
+  indexing: 6,
+  content: 9,
+  social: 6,
+  mobile: 2,
+  speed: 5,
+  analytics: 3,
+};
+
 const STATUS_POINTS: Partial<Record<CheckStatus, number>> = {
   good: 1,
   warn: 0.5,

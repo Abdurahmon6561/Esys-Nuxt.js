@@ -42,3 +42,8 @@ deploy.sh
 
 # SEO audit artifacts (local only)
 esys.pro-audit/
+
+# Server release layout (deploy.sh): app runs from current -> releases/<id>
+/releases/
+/current
+/current.next

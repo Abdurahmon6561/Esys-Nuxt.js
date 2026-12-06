@@ -106,9 +106,26 @@
 .showcase::before {
   content: "";
   position: absolute;
-  inset: -8% -12% 10%;
+  inset: -22% -18% -4%;
   z-index: -1;
-  background: radial-gradient(50% 50% at 55% 45%, rgba(42, 111, 151, 0.32), transparent 70%);
+  background:
+    radial-gradient(38% 40% at 55% 42%, rgba(95, 212, 196, 0.26), transparent 100%),
+    radial-gradient(50% 50% at 55% 44%, rgba(62, 146, 196, 0.5), transparent 100%);
+  pointer-events: none;
+}
+
+/* Light from the panel falling on the desk in front of the laptop. */
+.device::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -9%;
+  z-index: -1;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(95, 212, 196, 0.45), transparent);
+  filter: blur(12px);
   pointer-events: none;
 }
 
@@ -155,7 +172,9 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0.07) 0%, transparent 38%);
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, transparent 38%),
+    radial-gradient(90% 70% at 50% 40%, rgba(169, 214, 229, 0.08), transparent 70%);
   pointer-events: none;
 }
 
@@ -410,15 +429,6 @@
   margin-top: 0;
 }
 
-.info__eyebrow {
-  margin: 0 0 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--color-sky, #a9d6e5);
-}
-
 .info__title {
   margin: 0 0 1rem;
   max-width: 24ch;
@@ -437,22 +447,60 @@
   color: var(--color-text-secondary, #aab2c4);
 }
 
+/* 39 cells, one per check, split into the seven groups. */
+.checkmap {
+  display: flex;
+  gap: 0.6rem;
+  margin: 2rem 0 2.5rem;
+}
+
+.checkmap__seg {
+  display: flex;
+  flex-basis: 0;
+  gap: 3px;
+  transition: opacity 0.25s ease;
+}
+
+.checkmap__seg--dim {
+  opacity: 0.25;
+}
+
+.checkmap__cell {
+  flex: 1;
+  height: 2.25rem;
+  border-radius: 4px;
+  background: var(--seg-color);
+}
+
+.checkmap__seg--a,
+.groups__item--a { --seg-color: #5fd4c4; }
+
+.checkmap__seg--b,
+.groups__item--b { --seg-color: #a9d6e5; }
+
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 2.5rem 2rem;
+  gap: 2.25rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.groups__num {
-  display: block;
-  margin-bottom: 0.75rem;
+.groups__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.5rem;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--seg-color);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--color-teal-soft, #9ae2d6);
+  color: #05051a;
+  vertical-align: 0.15em;
 }
 
 .groups__name {
@@ -764,6 +812,19 @@
     padding-top: 1rem;
   }
 
+  .checkmap {
+    gap: 0.35rem;
+  }
+
+  .checkmap__seg {
+    gap: 2px;
+  }
+
+  .checkmap__cell {
+    height: 1.75rem;
+    border-radius: 3px;
+  }
+
   .scoring,
   .compare,
   .services {
@@ -781,6 +842,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .checkmap__seg {
+    transition: none;
+  }
+
   .device__beam {
     display: none;
   }
