@@ -9,6 +9,10 @@ useSeoMeta({
   ogTitle: () => t("home.seo.title"),
   ogDescription: () => t("home.seo.description"),
 });
+
+// home.seo.title already carries the "| ESYS" brand suffix, so the global
+// "- Evolution Systems" titleTemplate is bypassed here.
+useHead({ titleTemplate: "%s" });
 </script>
 
 <template>
@@ -16,6 +20,7 @@ useSeoMeta({
     <Hero />
     <Portfolio />
     <HomeServices />
+    <HomeStudio />
     <HomeAbout />
     <HomeProcess />
     <Reviews />

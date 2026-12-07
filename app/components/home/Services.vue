@@ -1,16 +1,9 @@
 <script setup>
 // Homepage services grid: pulls the same CMS list as /services, but renders
-// a compact 5-card teaser with h3 titles linking to the service pages.
-const { servicesApi } = useApiService();
-const { locale } = useI18n();
+// a compact card teaser with h3 titles linking to the service pages.
 const localePath = useLocalePath();
 
-// getServices() → { data: [{ title, alias, short_text, image }] }.
-const { data, pending, error } = await useAsyncData(
-  "home-services",
-  () => servicesApi.getServices(),
-  { watch: [locale] }
-);
+const { data, pending, error } = await useHomeServices();
 
 const items = computed(() => data.value?.data ?? []);
 

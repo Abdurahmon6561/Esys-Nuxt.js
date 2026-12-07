@@ -20,9 +20,44 @@ export const schemaImage = (url, fallback) => {
   return url;
 };
 
+// TODO(owner): office coordinates and working hours are not confirmed yet.
+// Fill these in (numbers for latitude/longitude, "HH:MM" for opens/closes);
+// until then geo and openingHoursSpecification stay out of the JSON-LD so the
+// markup never carries placeholder values.
+export const BUSINESS_DETAILS = Object.freeze({
+  geo: Object.freeze({
+    latitude: null, // TODO: latitude
+    longitude: null, // TODO: longitude
+  }),
+  openingHours: Object.freeze({
+    days: Object.freeze(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]),
+    opens: null, // TODO_OPEN, e.g. "09:00"
+    closes: null, // TODO_CLOSE, e.g. "18:00"
+  }),
+});
+
+const geoNode = ({ latitude, longitude } = {}) =>
+  Number.isFinite(latitude) && Number.isFinite(longitude)
+    ? { geo: { "@type": "GeoCoordinates", latitude, longitude } }
+    : {};
+
+const openingHoursNode = ({ days, opens, closes } = {}) =>
+  days?.length && opens && closes
+    ? {
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [...days],
+            opens,
+            closes,
+          },
+        ],
+      }
+    : {};
+
 // Site-wide Organization node. ProfessionalService makes it eligible as a local
-// business; add streetAddress/geo/openingHours only from owner-confirmed data.
-export const organizationNode = (siteUrl) => ({
+// business; streetAddress/geo/openingHours come only from owner-confirmed data.
+export const organizationNode = (siteUrl, business = BUSINESS_DETAILS) => ({
   "@type": ["Organization", "ProfessionalService"],
   "@id": orgId(siteUrl),
   name: "Evolution Systems",
@@ -57,6 +92,8 @@ export const organizationNode = (siteUrl) => ({
     availableLanguage: ["ru", "uz", "en"],
   },
   sameAs: socialProfileUrls(),
+  ...geoNode(business.geo),
+  ...openingHoursNode(business.openingHours),
 });
 
 // CMS media lives on the admin host. For og:image and JSON-LD, serve

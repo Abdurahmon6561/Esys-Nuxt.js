@@ -7,6 +7,30 @@
 // encodes the fact itself, so the row reads as four scenes, not four
 // copies of one icon tile.
 const STATS = ["s1", "s2", "s3", "s4"];
+
+// s1 counts the service lines from the same CMS list as the cards above
+// (shared useHomeServices request), so the number can never drift from them.
+// Without data it shows a generic value instead of a number.
+const { t, te, locale } = useI18n();
+const { data: services } = await useHomeServices();
+const serviceCount = computed(() => services.value?.data?.length ?? 0);
+
+const statValue = (key) => {
+  if (key !== "s1") return t(`homeAbout.stats.${key}.value`);
+  return serviceCount.value
+    ? String(serviceCount.value)
+    : t("homeAbout.stats.s1.fallback");
+};
+
+const statLabel = (key) => {
+  if (key !== "s1") return t(`homeAbout.stats.${key}.label`);
+  const form = serviceCount.value
+    ? new Intl.PluralRules(locale.value).select(serviceCount.value)
+    : "other";
+  return te(`homeAbout.stats.s1.label.${form}`)
+    ? t(`homeAbout.stats.s1.label.${form}`)
+    : t("homeAbout.stats.s1.label.other");
+};
 </script>
 
 <template>
@@ -24,10 +48,10 @@ const STATS = ["s1", "s2", "s3", "s4"];
             <HomeAboutFactArt :kind="key" :index="i" />
           </span>
           <span class="habout__stat-value">
-            {{ $t(`homeAbout.stats.${key}.value`) }}
+            {{ statValue(key) }}
           </span>
           <span class="habout__stat-label">
-            {{ $t(`homeAbout.stats.${key}.label`) }}
+            {{ statLabel(key) }}
           </span>
         </li>
       </UiReveal>

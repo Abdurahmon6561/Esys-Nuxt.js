@@ -1,8 +1,8 @@
 {
   "home": {
     "seo": {
-      "title": "Toshkentdagi veb-studiya - sayt yaratish",
-      "description": "Toshkentdagi veb-studiya: saytlar, landinglar va internet-doʻkonlar yaratish. Vizitka yoki korporativ sayt tayyor holda - brifdan ishga tushirishgacha."
+      "title": "Toshkentdagi veb-studiya — saytlar, ilovalar va CRM {'|'} ESYS",
+      "description": "Toshkentdagi veb-studiya Evolution Systems: saytlar, veb va mobil ilovalar, CRM, oʻz kodimizda qoʻllab-quvvatlash. Keyslar, narx 4,5 mln soʻmdan, demo 48 soatda"
     }
   },
   "errorPage": {
@@ -24,9 +24,14 @@
   "homeServices": {
     "eyebrow": "Xizmatlar",
     "title": "Toşkentdagi veb-studiya xizmatlari",
-    "subtitle": "Beş yönaliş - vizitka saytdan CRM tizimgaça. Yeçimni şablon sotmasdan, sizning vazifangizga qarab quramiz.",
+    "subtitle": "Vizitka saytdan CRM tizimgaça. Yeçimni şablon sotmasdan, sizning vazifangizga qarab quramiz.",
     "all_link": "Barça xizmatlar",
     "error": "Xizmatlarni yuklaşda xatolik. Sahifani yangilab köring."
+  },
+  "homeStudio": {
+    "title": "Studiya haqida",
+    "text": "Evolution Systems — Toşkentdagi veb-studiya. Saytlar, ilovalar va CRM tizimlarini konstruktorsiz, öz kodimizda yaratamiz: Laravel va Vue. Har bir loyiha ustida jamoa işlaydi, narx va muddatlarni şartnomada belgilaymiz, işga tuşirgandan keyin ham qöllab-quvvatlaymiz.",
+    "link": "Studiya haqida batafsil"
   },
   "homeAbout": {
     "eyebrow": "Studiya haqida",
@@ -45,8 +50,11 @@
     "stats_title": "Qisqaça biz haqimizda",
     "stats": {
       "s1": {
-        "value": "5",
-        "label": "xizmat yönalişi"
+        "label": {
+          "one": "xizmat yönalişi",
+          "other": "xizmat yönalişi"
+        },
+        "fallback": "Saytlar · ilovalar · CRM"
       },
       "s2": {
         "value": "RU · UZ · EN",
@@ -456,6 +464,33 @@
       "title": "Loyihangizni muhokama qilişga tayyormisiz?",
       "text": "Ğoyangizni aytib bering - yeçim, muddat va narxni bepul taklif qilamiz.",
       "button": "Biz bilan boğlaniş"
+    },
+    "sections": {
+      "intro": {
+        "title": "Biz kimmiz"
+      },
+      "approach": {
+        "title": "Yondaşuv va stek",
+        "text": "TODO: текст"
+      },
+      "team": {
+        "title": "Jamoa",
+        "text": "TODO: текст",
+        "roles": {
+          "r1": "Analitik",
+          "r2": "Dizayner",
+          "r3": "Dasturçilar"
+        }
+      },
+      "cases": {
+        "title": "Keyslar",
+        "text": "TODO: текст"
+      },
+      "contacts": {
+        "title": "Kontaktlar",
+        "text": "TODO: текст",
+        "link": "Bizga yozing"
+      }
     }
   },
   "tools": {

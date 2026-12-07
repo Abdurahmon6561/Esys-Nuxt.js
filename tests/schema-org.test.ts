@@ -78,3 +78,37 @@ test("organization sameAs lists the official Telegram and Instagram profiles", (
     "https://www.instagram.com/esysuz",
   ]);
 });
+
+test("organizationNode omits geo and opening hours while they are unconfirmed TODOs", () => {
+  const node = organizationNode("https://esys.pro", {
+    geo: { latitude: null, longitude: null },
+    openingHours: { days: ["Monday"], opens: null, closes: null },
+  });
+  assert.equal("geo" in node, false);
+  assert.equal("openingHoursSpecification" in node, false);
+  assert.doesNotThrow(() => JSON.parse(JSON.stringify(node)));
+});
+
+test("organizationNode adds geo and opening hours once the owner fills them in", () => {
+  const node = organizationNode("https://esys.pro", {
+    geo: { latitude: 41.3, longitude: 69.2 },
+    openingHours: {
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  });
+  assert.deepEqual(node.geo, {
+    "@type": "GeoCoordinates",
+    latitude: 41.3,
+    longitude: 69.2,
+  });
+  assert.deepEqual(node.openingHoursSpecification, [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
+  ]);
+});

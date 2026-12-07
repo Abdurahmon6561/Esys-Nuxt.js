@@ -1,8 +1,8 @@
 {
   "home": {
     "seo": {
-      "title": "Web studio in Tashkent - website development",
-      "description": "Web studio in Tashkent: website development, landing pages and online stores. Turnkey business card or corporate websites - from brief to launch."
+      "title": "Web studio in Tashkent — websites, apps and CRM {'|'} ESYS",
+      "description": "Evolution Systems, a Tashkent web studio: websites, web and mobile apps, CRM and support on our own code. Case studies, prices from 4.5M UZS, demo in 48 hours."
     }
   },
   "errorPage": {
@@ -24,9 +24,14 @@
   "homeServices": {
     "eyebrow": "Services",
     "title": "Web studio services in Tashkent",
-    "subtitle": "Five directions - from a business card website to a CRM system. We build the solution around your task instead of selling a template.",
+    "subtitle": "From a business card website to a CRM system. We build the solution around your task instead of selling a template.",
     "all_link": "All services",
     "error": "Failed to load services. Please refresh the page."
+  },
+  "homeStudio": {
+    "title": "About the studio",
+    "text": "Evolution Systems is a web studio from Tashkent. We build websites, apps and CRM systems on our own code with Laravel and Vue, no site builders. A team works on every project, the price and timeline are fixed in the contract, and we stay on to support the project after launch.",
+    "link": "More about the studio"
   },
   "homeAbout": {
     "eyebrow": "About the studio",
@@ -45,8 +50,11 @@
     "stats_title": "At a glance",
     "stats": {
       "s1": {
-        "value": "5",
-        "label": "service directions"
+        "label": {
+          "one": "service direction",
+          "other": "service directions"
+        },
+        "fallback": "Websites · apps · CRM"
       },
       "s2": {
         "value": "RU · UZ · EN",
@@ -456,6 +464,33 @@
       "title": "Ready to discuss your project?",
       "text": "Tell us about your idea - we'll propose a solution, timeline and estimate for free.",
       "button": "Contact us"
+    },
+    "sections": {
+      "intro": {
+        "title": "Who we are"
+      },
+      "approach": {
+        "title": "Approach and stack",
+        "text": "TODO: текст"
+      },
+      "team": {
+        "title": "Team",
+        "text": "TODO: текст",
+        "roles": {
+          "r1": "Analyst",
+          "r2": "Designer",
+          "r3": "Developers"
+        }
+      },
+      "cases": {
+        "title": "Case studies",
+        "text": "TODO: текст"
+      },
+      "contacts": {
+        "title": "Contacts",
+        "text": "TODO: текст",
+        "link": "Write to us"
+      }
     }
   },
   "tools": {
