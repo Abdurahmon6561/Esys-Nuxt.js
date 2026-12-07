@@ -191,6 +191,7 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
   border-radius: 1.25rem;
   text-decoration: none;
   color: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 /* Cyan hairline sweep - signature accent on hover */
@@ -213,7 +214,7 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
 }
 
 .card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
   box-shadow: 0 18px 40px -24px rgba(var(--c-deep-rgb), 0.6);
 }
