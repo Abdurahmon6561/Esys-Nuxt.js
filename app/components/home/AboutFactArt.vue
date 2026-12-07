@@ -8,6 +8,11 @@
 // SSR and no-JS render the finished drawing; JS only "arms" (hides) the
 // strokes while the art is still below the fold, so nothing visible ever
 // blinks out. Reduced-motion users get the static drawing.
+//
+// After the draw, each scene keeps a quiet idle loop that repeats its fact
+// (layers breathe, voices float, a line retypes, the pulse keeps beating).
+// Loops run only while the art is on screen (`is-live`), so four cells cost
+// nothing once scrolled past.
 const props = defineProps({
   kind: { type: String, required: true },
   // position in the row, staggers the draw across the four facts
@@ -18,13 +23,21 @@ const LAYERS = [0, 1, 2, 3, 4];
 const root = ref(null);
 const armed = ref(false);
 const drawn = ref(false);
+const live = ref(false);
 
 let observer;
+let liveObserver;
 
 onMounted(() => {
   const el = root.value;
   if (!el || !("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  liveObserver = new IntersectionObserver(([entry]) => {
+    live.value = entry.isIntersecting;
+  });
+  liveObserver.observe(el);
+
   // Already on screen at mount: keep it drawn rather than flash it away.
   if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
 
@@ -40,14 +53,20 @@ onMounted(() => {
   observer.observe(el);
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+  observer?.disconnect();
+  liveObserver?.disconnect();
+});
 </script>
 
 <template>
   <svg
     ref="root"
     class="fact-art"
-    :class="[`fact-art--${props.kind}`, { 'is-armed': armed, 'is-drawn': drawn }]"
+    :class="[
+      `fact-art--${props.kind}`,
+      { 'is-armed': armed, 'is-drawn': drawn, 'is-live': live },
+    ]"
     :style="{ '--fa-cell': props.index }"
     viewBox="0 0 132 80"
     fill="none"
@@ -72,12 +91,19 @@ onBeforeUnmount(() => observer?.disconnect());
 
     <!-- s2: three overlapping speech bubbles, one per language -->
     <g v-else-if="kind === 's2'">
-      <path class="fa-draw fa-ghost" style="--d: 0" pathLength="1" d="M16 14h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30l-8 7v-7h-6a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" />
-      <path class="fa-draw fa-line" style="--d: 3" pathLength="1" d="M18 25h26M18 33h18" />
-      <path class="fa-draw fa-ghost" style="--d: 1" pathLength="1" d="M80 30h36a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-4v7l-8-7H80a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" />
-      <path class="fa-draw fa-line" style="--d: 4" pathLength="1" d="M82 40h30M82 48h16" />
-      <path class="fa-draw fa-main" style="--d: 2" pathLength="1" d="M46 22h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H72l-8 8v-8H46a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" />
-      <path class="fa-draw fa-accent-line" style="--d: 5" pathLength="1" d="M48 33h30M48 41h20" />
+      <g class="fa-bubble" style="--b: 0">
+        <path class="fa-draw fa-ghost" style="--d: 0" pathLength="1" d="M16 14h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H30l-8 7v-7h-6a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" />
+        <path class="fa-draw fa-line" style="--d: 3" pathLength="1" d="M18 25h26M18 33h18" />
+      </g>
+      <g class="fa-bubble" style="--b: 2">
+        <path class="fa-draw fa-ghost" style="--d: 1" pathLength="1" d="M80 30h36a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-4v7l-8-7H80a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" />
+        <path class="fa-draw fa-line" style="--d: 4" pathLength="1" d="M82 40h30M82 48h16" />
+      </g>
+      <g class="fa-bubble fa-bubble--main" style="--b: 1">
+        <path class="fa-draw fa-main" style="--d: 2" pathLength="1" d="M46 22h40a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H72l-8 8v-8H46a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" />
+        <path class="fa-draw fa-accent-line fa-type" style="--d: 5" pathLength="1" d="M48 33h30" />
+        <path class="fa-draw fa-accent-line fa-type fa-type--2" style="--d: 5.4" pathLength="1" d="M48 41h20" />
+      </g>
     </g>
 
     <!-- s3: a code window whose lines stack like the framework layers -->
@@ -102,6 +128,8 @@ onBeforeUnmount(() => observer?.disconnect());
       <path class="fa-draw fa-ghost" style="--d: 1" pathLength="1" d="M44 58V22" />
       <path class="fa-draw fa-flag" style="--d: 2" pathLength="1" d="M44 22h16l-4 6 4 6H44" />
       <path class="fa-draw fa-pulse" style="--d: 3" pathLength="1" d="M44 52h14l5-14 7 26 6-18 4 6h18l4-8 5 14 3-6h14" />
+      <path class="fa-pop fa-spark" style="--d: 8" pathLength="1" d="M44 52h14l5-14 7 26 6-18 4 6h18l4-8 5 14 3-6h14" />
+      <circle class="fa-pop fa-ring" style="--d: 8" cx="124" cy="52" r="3" />
       <circle class="fa-pop fa-beat" style="--d: 8" cx="124" cy="52" r="3" />
     </g>
   </svg>
@@ -214,6 +242,156 @@ onBeforeUnmount(() => observer?.disconnect());
   opacity: 1;
   transition: opacity 0.5s var(--fa-ease);
   transition-delay: calc(var(--fa-cell) * 0.14s + var(--d, 0) * var(--fa-step));
+}
+
+/* ── Idle loops: start once the draw has finished, pause off screen. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .fact-art {
+    /* the draw ends ~1.4s after this cell's stagger slot */
+    --fa-loop-delay: calc(var(--fa-cell) * 0.14s + 1.6s);
+  }
+  .fact-art .fa-layer,
+  .fact-art .fa-dot,
+  .fact-art .fa-bubble,
+  .fact-art .fa-type,
+  .fact-art .fa-caret,
+  .fact-art .fa-code--2,
+  .fact-art .fa-spark,
+  .fact-art .fa-ring,
+  .fact-art .fa-beat {
+    animation-delay: var(--fa-loop-delay);
+  }
+
+  /* s1: the stack breathes, planes spread apart and settle back */
+  .fact-art:not(.is-armed) .fa-layer,
+  .fact-art.is-drawn .fa-layer {
+    animation-name: fa-breathe;
+    animation-duration: 4.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .fact-art .fa-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .fact-art:not(.is-armed) .fa-dot,
+  .fact-art.is-drawn .fa-dot {
+    animation: fa-dot 4.8s ease-in-out infinite;
+    animation-delay: var(--fa-loop-delay);
+  }
+
+  /* s2: three voices float out of phase; the main one keeps typing */
+  .fact-art:not(.is-armed) .fa-bubble,
+  .fact-art.is-drawn .fa-bubble {
+    animation: fa-float 5.4s ease-in-out infinite;
+    animation-delay: calc(var(--fa-loop-delay) + var(--b) * -1.8s);
+  }
+  .fact-art:not(.is-armed) .fa-type,
+  .fact-art.is-drawn .fa-type {
+    stroke-dasharray: 1;
+    animation: fa-retype 5.4s var(--fa-ease) infinite;
+    animation-delay: calc(var(--fa-loop-delay) + 1.2s);
+  }
+  .fact-art:not(.is-armed) .fa-type--2,
+  .fact-art.is-drawn .fa-type--2 {
+    animation-delay: calc(var(--fa-loop-delay) + 1.5s);
+  }
+
+  /* s3: caret blinks, the highlighted line is rewritten */
+  .fact-art:not(.is-armed) .fa-caret,
+  .fact-art.is-drawn .fa-caret {
+    animation: fa-blink 1.1s steps(1, end) infinite;
+    animation-delay: var(--fa-loop-delay);
+  }
+  .fact-art:not(.is-armed) .fa-code--2,
+  .fact-art.is-drawn .fa-code--2 {
+    stroke-dasharray: 1;
+    animation: fa-retype 4.4s var(--fa-ease) infinite;
+    animation-delay: calc(var(--fa-loop-delay) + 0.6s);
+  }
+
+  /* s4: a spark runs along the pulse, the end point pings */
+  .fact-art .fa-spark {
+    stroke: var(--c-accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 0.08 1;
+    stroke-dashoffset: 0.08;
+    opacity: 0;
+    filter: drop-shadow(0 0 3px rgba(var(--c-accent-rgb), 0.8));
+  }
+  .fact-art:not(.is-armed) .fa-spark,
+  .fact-art.is-drawn .fa-spark {
+    animation: fa-spark 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite backwards;
+    animation-delay: var(--fa-loop-delay);
+  }
+  .fact-art .fa-ring {
+    fill: none;
+    stroke: var(--c-accent);
+    stroke-width: 1.25;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .fact-art:not(.is-armed) .fa-ring,
+  .fact-art.is-drawn .fa-ring {
+    animation: fa-ring 2.6s ease-out infinite backwards;
+    animation-delay: calc(var(--fa-loop-delay) + 1.9s);
+  }
+  .fact-art .fa-beat {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .fact-art:not(.is-armed) .fa-beat,
+  .fact-art.is-drawn .fa-beat {
+    animation: fa-beat 2.6s ease-out infinite;
+    animation-delay: calc(var(--fa-loop-delay) + 1.9s);
+  }
+
+  /* Last and doubled class: wins over the `animation` shorthands above,
+     which would otherwise reset play-state to running off screen. */
+  .fact-art.fact-art:not(.is-live) * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fa-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(calc((var(--i) - 2) * 1.6px)); }
+}
+@keyframes fa-dot {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3.2px) scale(1.25); }
+}
+@keyframes fa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+/* opacity hides the round cap that a zero-length dash still paints */
+@keyframes fa-retype {
+  0%, 55% { stroke-dashoffset: 0; opacity: 1; }
+  68% { opacity: 1; }
+  70%, 72% { stroke-dashoffset: 1; opacity: 0; }
+  74% { opacity: 1; }
+  92%, 100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes fa-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes fa-spark {
+  0% { stroke-dashoffset: 0.08; opacity: 0; }
+  8% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes fa-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+@keyframes fa-beat {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.35); }
+  30% { transform: scale(1); }
 }
 
 /* ── Hover: a small lift; the art's subject fills in. Eases both ways. ── */

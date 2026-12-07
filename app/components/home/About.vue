@@ -15,11 +15,55 @@ const { t, te, locale } = useI18n();
 const { data: services } = await useHomeServices();
 const serviceCount = computed(() => services.value?.data?.length ?? 0);
 
+// Count-up for the s1 number, in step with the illustration's draw-on.
+// SSR and no-JS render the final number; JS only rewinds it to 0 while the
+// facts are still below the fold, so a visible number never jumps back.
+const statsEl = ref(null);
+const shownCount = ref(null);
+const COUNT_MS = 900;
+let countObserver;
+let countFrame;
+
+const runCount = (target) => {
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min((now - start) / COUNT_MS, 1);
+    const eased = 1 - (1 - p) ** 3;
+    shownCount.value = Math.round(target * eased);
+    if (p < 1) countFrame = requestAnimationFrame(tick);
+    else shownCount.value = null;
+  };
+  countFrame = requestAnimationFrame(tick);
+};
+
+onMounted(() => {
+  const el = statsEl.value?.$el ?? statsEl.value;
+  const target = serviceCount.value;
+  if (!el || !target || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+
+  shownCount.value = 0;
+  countObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      countObserver.disconnect();
+      runCount(target);
+    },
+    { threshold: 0.5 },
+  );
+  countObserver.observe(el);
+});
+
+onBeforeUnmount(() => {
+  countObserver?.disconnect();
+  if (countFrame) cancelAnimationFrame(countFrame);
+});
+
 const statValue = (key) => {
   if (key !== "s1") return t(`homeAbout.stats.${key}.value`);
-  return serviceCount.value
-    ? String(serviceCount.value)
-    : t("homeAbout.stats.s1.fallback");
+  if (!serviceCount.value) return t("homeAbout.stats.s1.fallback");
+  return String(shownCount.value ?? serviceCount.value);
 };
 
 const statLabel = (key) => {
@@ -42,7 +86,7 @@ const statLabel = (key) => {
         <p class="habout__p">{{ $t("homeAbout.p2") }}</p>
       </UiReveal>
 
-      <UiReveal class="habout__stats" tag="ul">
+      <UiReveal ref="statsEl" class="habout__stats" tag="ul">
         <li v-for="(key, i) in STATS" :key="key" class="habout__stat" :class="`habout__stat--${key}`">
           <span class="habout__stat-art">
             <HomeAboutFactArt :kind="key" :index="i" />
