@@ -45,8 +45,9 @@ const saveState = () => {
       STORAGE_KEY,
       JSON.stringify({
         session_id: sessionId.value,
-        // Don't persist the transient "typing" placeholder.
-        messages: messages.value.filter((m) => m.role !== "typing"),
+        // Don't persist the transient "typing" placeholder or error bubbles:
+        // a restored error would look like a fresh outage on the next visit.
+        messages: messages.value.filter((m) => m.role !== "typing" && m.role !== "error"),
         ts: Date.now(),
       })
     );
@@ -90,7 +91,7 @@ onBeforeUnmount(dismissInvitation);
 watch(contactOpen, (open) => { if (open) dismissInvitation(); });
 const input = ref("");
 const loading = ref(false);
-const messages = ref(persisted?.messages ?? []);
+const messages = ref((persisted?.messages ?? []).filter((m) => m?.role !== "error"));
 const hasConversation = computed(() => messages.value.some((msg) => msg.role === "user"));
 const messagesEl = ref(null);
 const inputEl = ref(null);
