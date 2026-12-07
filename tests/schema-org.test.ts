@@ -71,3 +71,10 @@ test("organizationNode is a ProfessionalService with a stable @id and no invente
     alternateName: ["Ташкент", "Toshkent"],
   });
 });
+
+test("organization sameAs lists the official Telegram and Instagram profiles", () => {
+  assert.deepEqual(organizationNode("https://esys.pro").sameAs, [
+    "https://t.me/esys_pro",
+    "https://www.instagram.com/esysuz",
+  ]);
+});

@@ -8,6 +8,7 @@ const siteUrl = config.public.siteUrl || "https://esys.pro";
 
 const email = "hi@esys.pro";
 const phone = "+998 71 200 11 33";
+const socials = [SOCIAL_LINKS.telegram, SOCIAL_LINKS.instagram];
 
 useSeoMeta({
   title: () => t("contact.seo.title"),
@@ -82,6 +83,18 @@ useHead(() => ({
         >
           <span class="contact__info-label">{{ $t("contact.infoPhone") }}</span>
           <span class="contact__info-value">{{ phone }}</span>
+        </a>
+        <a
+          v-for="s in socials"
+          :key="s.name"
+          :href="s.href"
+          class="contact__info-item"
+          target="_blank"
+          rel="noopener noreferrer me"
+          @click="track(`${s.name.toLowerCase()}_click`)"
+        >
+          <span class="contact__info-label">{{ s.name }}</span>
+          <span class="contact__info-value">{{ s.handle }}</span>
         </a>
       </aside>
     </div>

@@ -1,3 +1,5 @@
+import { socialProfileUrls } from "./socialLinks.js";
+
 export const orgId = (siteUrl) => `${siteUrl}/#org`;
 
 export const websiteId = (siteUrl) => `${siteUrl}/#website`;
@@ -54,7 +56,7 @@ export const organizationNode = (siteUrl) => ({
     contactType: "sales",
     availableLanguage: ["ru", "uz", "en"],
   },
-  sameAs: ["https://t.me/esys_pro", "https://www.instagram.com/esysuz"],
+  sameAs: socialProfileUrls(),
 });
 
 // CMS media lives on the admin host. For og:image and JSON-LD, serve
