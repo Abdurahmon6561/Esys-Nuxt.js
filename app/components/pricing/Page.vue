@@ -115,6 +115,8 @@ a { color:var(--c-ice); text-decoration:none; text-underline-offset:4px; } a:hov
 .primary { background:var(--c-ice); color:var(--lt-on-fill, #09172c); } .primary:hover { background:var(--lt-primary-hover, #d6f1fc); text-decoration:none; }
 .hero-discuss { border:1px solid var(--c-ink-5); background:transparent; color:var(--c-ink); cursor:pointer; font-size:.9rem; } .hero-discuss:hover { background:var(--lt-surface-2, #131c31); text-decoration:none; }
 section { margin-top:4rem; } .overview { margin-top:2.5rem; }
+/* Shared Faq paints its own solid ground; here it must sit on the page's painted ground. */
+[data-pricing-faq] { background:transparent; }
 h2 { font-size:clamp(1.65rem,3vw,2.5rem); letter-spacing:-.025em; line-height:1.15; font-weight:600; margin:0 0 1.25rem; }
 .overview-intro { color:var(--c-ink-3); line-height:1.6; margin:0 0 1.25rem; max-width:72ch; }
 .package { border-top:1px solid var(--c-line-strong); scroll-margin-top:100px; }

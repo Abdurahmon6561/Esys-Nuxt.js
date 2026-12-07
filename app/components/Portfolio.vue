@@ -109,11 +109,7 @@ const initials = (title) => title.split(/\s+/).filter(Boolean).slice(0, 2).map(w
         </div>
 
         <div class="portfolio__more">
-          <UiArrowLink
-            to="/portfolio"
-            :text="$t('portfolio.all')"
-            direction="forward"
-          />
+          <UiPillLink to="/portfolio" :text="$t('portfolio.all')" />
         </div>
       </div>
     </div>

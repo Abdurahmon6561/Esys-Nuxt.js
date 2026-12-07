@@ -77,21 +77,7 @@ const cardText = (item) => plainText(item.short_text);
         </UiReveal>
 
         <UiReveal class="hservices__footer">
-          <NuxtLink :to="localePath('/services')" class="hservices__all">
-            {{ $t("homeServices.all_link") }}
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </NuxtLink>
+          <UiPillLink to="/services" :text="$t('homeServices.all_link')" />
         </UiReveal>
       </template>
     </div>
@@ -273,39 +259,13 @@ const cardText = (item) => plainText(item.short_text);
 
 .hservices__footer {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   margin-top: 2.5rem;
-  text-align: left;
 }
 
-.hservices__all {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.875rem 2rem;
-  border: 1px solid rgba(var(--c-ink-rgb), calc(0.4 * var(--c-line-k)));
-  border-radius: 999px;
-  font-size: 1rem;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--c-ink);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
 
-.hservices__all:hover {
-  border-color: var(--c-ink);
-  background: rgba(var(--c-ink-rgb), 0.08);
-}
 
-.hservices__all:focus-visible {
-  outline: 2px solid var(--c-accent);
-  outline-offset: 3px;
-}
 
-.hservices__all svg {
-  width: 1rem;
-  height: 1rem;
-}
 
 /* ── Skeleton ── */
 .hservices__skeleton {
@@ -339,19 +299,13 @@ const cardText = (item) => plainText(item.short_text);
   .hservices__footer {
     width: 100%;
   }
-
-  .hservices__all {
-    justify-content: center;
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hservices__card,
   .hservices__card::before,
   .hservices__more,
-  .hservices__more svg,
-  .hservices__all {
+  .hservices__more svg {
     transition: none;
   }
   .hservices__card:hover,
