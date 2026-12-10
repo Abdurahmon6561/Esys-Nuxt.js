@@ -12,9 +12,14 @@ const title = computed(() =>
   isNotFound.value ? t("errorPage.notFound") : t("errorPage.serverError")
 );
 
+// noindex only for errors the server rendered (real 4xx/5xx). useState carries
+// "server" through the payload; a client-only error starts it as false, so a
+// stale-chunk failure while Googlebot renders a 200 service page cannot turn
+// that page into noindex (GSC BLOCKED_BY_META_TAG, 2026-09-26 / 2026-11-12).
+const renderedOnServer = useState("error-page-ssr", () => import.meta.server);
 useSeoMeta({
   title: () => title.value,
-  robots: "noindex",
+  robots: () => errorPageRobots(renderedOnServer.value),
 });
 
 const goHome = () => clearError({ redirect: localePath("/") });

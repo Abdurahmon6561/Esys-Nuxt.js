@@ -209,7 +209,9 @@
     "toc": "Содержание",
     "tags": "Теги",
     "similar": "Ещё статьи",
-    "services_title": "Услуги по теме",
+    "relatedService": "Связанная услуга",
+    "relatedServices": "Связанные услуги",
+    "relatedServiceCta": "Подробнее об услуге",
     "share": "Поделиться",
     "shareOn": "Поделиться в {network}",
     "copyLink": "Скопировать ссылку",
@@ -397,6 +399,7 @@
       "compareText": "Сравните базовые пакеты, сроки и включённые работы на странице цен.",
       "compareLink": "Сравнить пакеты и цены"
     },
+    "relatedArticles": "Статьи по теме",
     "blocks": {
       "hero": "Об услуге",
       "problems": "Проблемы",

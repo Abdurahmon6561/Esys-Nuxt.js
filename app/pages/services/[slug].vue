@@ -41,7 +41,15 @@ onBeforeRouteLeave(() => { suggestedService.value = null; });
 const blocks = computed(() => serviceContentBlocks(data.value?.blocks, pricing.value));
 const faqs = computed(() => data.value?.faqs ?? []);
 const cases = computed(() => data.value?.cases ?? []);
-const articles = computed(() => data.value?.articles ?? []);
+const articles = computed(() => relatedArticles(data.value?.articles));
+// Linked blog posts render on their own unless the CMS placed an articles block.
+const showRelatedArticles = computed(
+  () => articles.value.length > 0 && !hasBlockType(blocks.value, "articles")
+);
+const relatedArticlesBlock = computed(() => ({
+  type: "articles",
+  payload: { title: t("services.relatedArticles"), limit: 3 },
+}));
 const similar = computed(() => data.value?.similar ?? []);
 
 const leadText = computed(() => plainText(service.value?.short_text));
@@ -99,7 +107,9 @@ useSeoMeta({
       ? undefined
       : resolved.value?.og_image_alt || undefined,
   twitterImage: () => ogImage.value,
-  robots: () => resolved.value?.robots || seo.value?.robots || "index",
+  // One rule, see app/utils/robots.js: index unless the translation's own
+  // SEO fields say noindex.
+  robots: () => serviceRobots(seo.value),
 });
 
 const localizedPath = (loc, section, alias) =>
@@ -201,10 +211,7 @@ useHead(() => ({
     {
       rel: "canonical",
       key: "i18n-canonical",
-      href:
-        resolved.value?.canonical ||
-        seo.value?.canonical ||
-        `${siteUrl}${route.path}`,
+      href: serviceCanonical(seo.value, siteUrl, route.path),
     },
   ],
   script: serviceJsonLd.value
@@ -294,6 +301,13 @@ const similarTitle = computed(() => {
           :context="{ cases, articles, faqs }"
         />
       </div>
+
+      <!-- Blog posts linked to this service (admin blog_service) -->
+      <ServiceArticles
+        v-if="showRelatedArticles"
+        :block="relatedArticlesBlock"
+        :context="{ articles }"
+      />
 
       <!-- Similar services -->
       <section v-if="similar.length" class="service__similar">

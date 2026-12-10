@@ -74,8 +74,7 @@ useHead(() => ({
   htmlAttrs: localeHead.value.htmlAttrs,
   link: headLinks.value,
   meta: localeHead.value.meta,
-  titleTemplate: (chunk) =>
-    chunk ? `${chunk} - Evolution Systems` : "Evolution Systems",
+  titleTemplate: (chunk) => formatPageTitle(chunk),
   script: [
     {
       key: "site-schema",

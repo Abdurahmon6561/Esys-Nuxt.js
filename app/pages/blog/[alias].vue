@@ -49,13 +49,9 @@ const readingTime = computed(() =>
     : null
 );
 
-// Additive API field: locale-aware {title, alias} pairs. May be missing on
-// old cached responses - treated as an empty list.
-const serviceLinks = computed(() =>
-  (blog.value?.service_links ?? [])
-    .filter((s) => s?.title && s?.alias)
-    .map((s) => ({ label: s.title, to: localePath(`/services/${s.alias}`) }))
-);
+// Additive API field: published services linked to the post, locale-aware
+// {title, alias, short_text}. May be missing on old cached responses.
+const relatedServices = computed(() => relatedServiceCards(blog.value?.service_links));
 const tagsText = computed(() => blog.value?.tags?.join(" · ") || "");
 
 // Article + BreadcrumbList structured data for search engines
@@ -326,20 +322,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Related services linked to this blog post -->
-        <section v-if="serviceLinks.length" class="article__services">
-          <h2 class="similar__title">{{ $t("blog.services_title") }}</h2>
-          <UiReveal tag="nav" class="services__list">
-            <NuxtLink
-              v-for="link in serviceLinks"
-              :key="link.to"
-              :to="link.to"
-              class="services__pill"
-            >
-              <span>{{ link.label }}</span>
-              <span class="services__arrow" aria-hidden="true">→</span>
-            </NuxtLink>
-          </UiReveal>
-        </section>
+        <BlogRelatedServices :services="relatedServices" />
 
         <!-- Related portfolio projects linked to this blog post -->
         <section v-if="blog.portfolio?.length" class="article__related">
@@ -666,7 +649,6 @@ onBeforeUnmount(() => {
 }
 
 .article__related,
-.article__services,
 .article__similar {
   max-width: 1100px;
   margin-right: auto;
@@ -674,39 +656,6 @@ onBeforeUnmount(() => {
   margin-top: 4rem;
   border-top: 1px solid rgba(var(--c-sky-rgb), calc(0.14 * var(--c-line-k)));
   padding-top: 3rem;
-}
-
-.services__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.services__pill {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  max-width: 100%;
-  padding: 0.65rem 1.25rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--c-ink);
-  text-decoration: none;
-  border: 1px solid rgba(var(--c-sky-rgb), calc(0.3 * var(--c-line-k)));
-  border-radius: 999px;
-  overflow-wrap: anywhere;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.services__pill:hover {
-  border-color: var(--c-accent);
-  transform: translateY(-2px);
-}
-
-.services__arrow {
-  color: var(--c-accent);
 }
 
 .similar__title {
@@ -768,8 +717,7 @@ onBeforeUnmount(() => {
 
 @media (prefers-reduced-motion: reduce) {
   .article__text :deep(a),
-  .article__cta,
-  .services__pill {
+  .article__cta {
     transition: none;
   }
 }

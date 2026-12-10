@@ -207,7 +207,9 @@
     "toc": "Mundarija",
     "tags": "Teglar",
     "similar": "Yana maqolalar",
-    "services_title": "Mavzuga oid xizmatlar",
+    "relatedService": "Bogʻliq xizmat",
+    "relatedServices": "Bogʻliq xizmatlar",
+    "relatedServiceCta": "Xizmat haqida batafsil",
     "share": "Ulaşiş",
     "shareOn": "{network} orqali ulaşiş",
     "copyLink": "Havolani nusxalaş",
@@ -395,6 +397,7 @@
       "compareText": "Narxlar sahifasida asosiy paketlar, muddatlar va paketga kiradigan ishlarni solishtiring.",
       "compareLink": "Paketlar va narxlarni solishtirish"
     },
+    "relatedArticles": "Mavzuga oid maqolalar",
     "blocks": {
       "hero": "Xizmat haqida",
       "problems": "Muammolar",

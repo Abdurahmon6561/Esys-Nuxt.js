@@ -207,7 +207,9 @@
     "toc": "Contents",
     "tags": "Tags",
     "similar": "More articles",
-    "services_title": "Related services",
+    "relatedService": "Related service",
+    "relatedServices": "Related services",
+    "relatedServiceCta": "Learn about the service",
     "share": "Share",
     "shareOn": "Share on {network}",
     "copyLink": "Copy link",
@@ -395,6 +397,7 @@
       "compareText": "Compare base packages, timelines and included work on the pricing page.",
       "compareLink": "Compare packages and prices"
     },
+    "relatedArticles": "Related articles",
     "blocks": {
       "hero": "Overview",
       "problems": "Problems",

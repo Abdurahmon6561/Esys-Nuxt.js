@@ -11,7 +11,7 @@ useSeoMeta({
 });
 
 // home.seo.title already carries the "| ESYS" brand suffix, so the global
-// "- Evolution Systems" titleTemplate is bypassed here.
+// titleTemplate (formatPageTitle) is bypassed here.
 useHead({ titleTemplate: "%s" });
 </script>
 
