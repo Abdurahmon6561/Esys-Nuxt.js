@@ -17,7 +17,9 @@ const { data, pending, error } = await useAsyncData(
   async () => {
     const first = await blogApi.getBlogs();
     const lastPage = first?.meta?.last_page ?? 1;
-    if (lastPage <= 1) return first;
+    // Only `data` goes into the payload: the API's `links`/`meta` carry
+    // absolute backend URLs that would otherwise ship in the HTML.
+    if (lastPage <= 1) return { data: first?.data ?? [] };
 
     const rest = await Promise.allSettled(
       Array.from({ length: lastPage - 1 }, (_, i) =>
@@ -25,7 +27,6 @@ const { data, pending, error } = await useAsyncData(
       )
     );
     return {
-      ...first,
       data: [
         ...(first?.data ?? []),
         ...rest.flatMap((result) =>
