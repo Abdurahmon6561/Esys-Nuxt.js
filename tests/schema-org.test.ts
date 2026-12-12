@@ -124,3 +124,11 @@ test("organizationNode ships the confirmed weekday hours 10:00–19:00", () => {
     },
   ]);
 });
+
+test("organizationNode ships the confirmed office coordinates", () => {
+  assert.deepEqual(organizationNode("https://esys.pro").geo, {
+    "@type": "GeoCoordinates",
+    latitude: 41.326624,
+    longitude: 69.244834,
+  });
+});

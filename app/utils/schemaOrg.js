@@ -21,13 +21,12 @@ export const schemaImage = (url, fallback) => {
 };
 
 // Owner-confirmed office details (2026-12-12, matches the Yandex Maps card).
-// TODO(owner): coordinates are not confirmed yet; until both numbers are set,
-// geo stays out of the JSON-LD so the markup never carries placeholders.
+// geo is emitted only when both coordinates are numbers.
 export const BUSINESS_DETAILS = Object.freeze({
   streetAddress: "ул. Себзар, 5, Шайхантахурский район",
   geo: Object.freeze({
-    latitude: null, // TODO: latitude
-    longitude: null, // TODO: longitude
+    latitude: 41.326624,
+    longitude: 69.244834,
   }),
   openingHours: Object.freeze({
     days: Object.freeze(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]),
