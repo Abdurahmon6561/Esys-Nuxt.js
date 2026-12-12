@@ -256,8 +256,8 @@
     "emailInvalid": "Emailni name{'@'}example.com formatida kiriting.",
     "nameRequired": "Ismingizni kiriting.",
     "seo": {
-      "title": "Keling, ajoyib narsa yaratamiz",
-      "description": "Loyihangiz haqida soʻzlab bering - bir ish kuni ichida javob beramiz."
+      "title": "Toshkentdagi veb-studiya kontaktlari",
+      "description": "Evolution Systems: Toshkent, Sebzor ko‘chasi, 5. Du–Ju 10:00–19:00, +998 71 200 11 33. Loyihangiz haqida yozing — bir ish kuni ichida javob beramiz."
     },
     "eyebrow": "Aloqa",
     "title": "Keling, ajoyib narsa yaratamiz",
@@ -279,7 +279,11 @@
     "error": "Xabarni yuborib bölmadi. Maʼlumotlaringiz saqlandi — qayta urinib köring yoki hi{'@'}esys.pro manziliga yozing.",
     "close": "Yopiş",
     "infoEmail": "Bizga yozing",
-    "infoPhone": "Qönğiroq qiling"
+    "infoPhone": "Qönğiroq qiling",
+    "infoAddress": "Ofis",
+    "address": "Toşkent, Sebzor köçasi, 5, Şayxontohur tumani",
+    "infoHours": "Iş vaqti",
+    "hours": "Du–Ju 10:00–19:00, Şa–Ya dam oliş kuni"
   },
   "reviews": {
     "readLess": "Fikrni qisqartiriş",

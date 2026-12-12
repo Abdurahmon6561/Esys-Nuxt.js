@@ -9,6 +9,8 @@ const siteUrl = config.public.siteUrl || "https://esys.pro";
 const email = "hi@esys.pro";
 const phone = "+998 71 200 11 33";
 const socials = [SOCIAL_LINKS.telegram, SOCIAL_LINKS.instagram];
+// Yandex Maps business card; same office as BUSINESS_DETAILS in schemaOrg.js.
+const mapUrl = "https://yandex.uz/maps/org/evolution_systems/8304496559/";
 
 useSeoMeta({
   title: () => t("contact.seo.title"),
@@ -85,6 +87,20 @@ useHead(() => ({
           <span class="contact__info-value">{{ phone }}</span>
         </a>
         <a
+          :href="mapUrl"
+          class="contact__info-item"
+          target="_blank"
+          rel="noopener noreferrer"
+          @click="track('map_click')"
+        >
+          <span class="contact__info-label">{{ $t("contact.infoAddress") }}</span>
+          <span class="contact__info-value contact__info-value--text">{{ $t("contact.address") }}</span>
+        </a>
+        <div class="contact__info-item">
+          <span class="contact__info-label">{{ $t("contact.infoHours") }}</span>
+          <span class="contact__info-value contact__info-value--text">{{ $t("contact.hours") }}</span>
+        </div>
+        <a
           v-for="s in socials"
           :key="s.name"
           :href="s.href"
@@ -158,7 +174,7 @@ useHead(() => ({
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 
-.contact__info-item:hover {
+a.contact__info-item:hover {
   border-color: rgba(var(--c-sky-rgb), calc(0.45 * var(--c-line-k)));
   background: rgba(var(--lt-raise-rgb, var(--c-ink-rgb)), calc(0.07 + var(--lt-raise-k, 0)));
   transform: translateY(-3px);
@@ -176,6 +192,12 @@ useHead(() => ({
   font-size: 1.125rem;
   font-weight: 500;
   color: var(--c-ink);
+}
+
+/* Multi-word values (address, hours) wrap; keep them a step quieter. */
+.contact__info-value--text {
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 @media (max-width: 640px) {

@@ -55,13 +55,14 @@ test("schemaImage replaces empty and SVG image URLs", () => {
   assert.equal(schemaImage("https://esys.pro/image.SVG?width=1200", fallback), fallback);
 });
 
-test("organizationNode is a ProfessionalService with a stable @id and no invented address", () => {
+test("organizationNode is a ProfessionalService with the confirmed office address", () => {
   const node = organizationNode("https://esys.pro");
   assert.deepEqual(node["@type"], ["Organization", "ProfessionalService"]);
   assert.equal(node["@id"], "https://esys.pro/#org");
   assert.equal(node.telephone, "+998712001133");
   assert.deepEqual(node.address, {
     "@type": "PostalAddress",
+    streetAddress: "ул. Себзар, 5, Шайхантахурский район",
     addressLocality: "Tashkent",
     addressCountry: "UZ",
   });
@@ -109,6 +110,17 @@ test("organizationNode adds geo and opening hours once the owner fills them in",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       opens: "09:00",
       closes: "18:00",
+    },
+  ]);
+});
+
+test("organizationNode ships the confirmed weekday hours 10:00–19:00", () => {
+  assert.deepEqual(organizationNode("https://esys.pro").openingHoursSpecification, [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "10:00",
+      closes: "19:00",
     },
   ]);
 });

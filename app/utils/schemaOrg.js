@@ -20,19 +20,19 @@ export const schemaImage = (url, fallback) => {
   return url;
 };
 
-// TODO(owner): office coordinates and working hours are not confirmed yet.
-// Fill these in (numbers for latitude/longitude, "HH:MM" for opens/closes);
-// until then geo and openingHoursSpecification stay out of the JSON-LD so the
-// markup never carries placeholder values.
+// Owner-confirmed office details (2026-12-12, matches the Yandex Maps card).
+// TODO(owner): coordinates are not confirmed yet; until both numbers are set,
+// geo stays out of the JSON-LD so the markup never carries placeholders.
 export const BUSINESS_DETAILS = Object.freeze({
+  streetAddress: "ул. Себзар, 5, Шайхантахурский район",
   geo: Object.freeze({
     latitude: null, // TODO: latitude
     longitude: null, // TODO: longitude
   }),
   openingHours: Object.freeze({
     days: Object.freeze(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]),
-    opens: null, // TODO_OPEN, e.g. "09:00"
-    closes: null, // TODO_CLOSE, e.g. "18:00"
+    opens: "10:00",
+    closes: "19:00",
   }),
 });
 
@@ -77,6 +77,7 @@ export const organizationNode = (siteUrl, business = BUSINESS_DETAILS) => ({
   telephone: "+998712001133",
   address: {
     "@type": "PostalAddress",
+    ...(business.streetAddress ? { streetAddress: business.streetAddress } : {}),
     addressLocality: "Tashkent",
     addressCountry: "UZ",
   },

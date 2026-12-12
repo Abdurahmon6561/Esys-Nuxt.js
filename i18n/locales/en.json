@@ -256,8 +256,8 @@
     "emailInvalid": "Enter an email such as name{'@'}example.com.",
     "nameRequired": "Enter your name.",
     "seo": {
-      "title": "Let's build something great",
-      "description": "Tell us about your project - we'll get back to you within one business day."
+      "title": "Contact our web studio in Tashkent",
+      "description": "Evolution Systems: 5 Sebzar St, Tashkent. Mon–Fri 10:00–19:00, +998 71 200 11 33. Tell us about your project and we'll reply within one business day."
     },
     "eyebrow": "Contact",
     "title": "Let's build something great",
@@ -279,7 +279,11 @@
     "error": "We could not send your message. Your details are still here — try again or email hi{'@'}esys.pro.",
     "close": "Close",
     "infoEmail": "Email us",
-    "infoPhone": "Call us"
+    "infoPhone": "Call us",
+    "infoAddress": "Office",
+    "address": "5 Sebzar St, Shaykhantakhur district, Tashkent",
+    "infoHours": "Opening hours",
+    "hours": "Mon–Fri 10:00–19:00, weekends off"
   },
   "reviews": {
     "readLess": "Collapse review",
