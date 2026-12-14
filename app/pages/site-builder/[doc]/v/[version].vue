@@ -21,7 +21,9 @@ const { data, error } = await useAsyncData(
   { watch: [locale, slug, version] }
 );
 
-if (error.value?.statusCode === 404 || (!error.value && !data.value?.doc)) {
+// 5xx/timeouts must not render an empty 200 (indexable, swr-cached).
+if (error.value) throw createError(legalPageError(error.value));
+if (!data.value?.doc) {
   throw createError({ statusCode: 404, message: "Version not found", fatal: true });
 }
 
@@ -39,10 +41,22 @@ useHead(() => ({
     {
       rel: "canonical",
       key: "i18n-canonical",
-      href: `${siteUrl}${legalDocPath(locale.value, slug.value)}`,
+      href: `${siteUrl}${legalDocPath(doc.value?.locale || locale.value, slug.value)}`,
     },
   ],
 }));
+
+// hreflang only for locales that have their own text of this document.
+usePageAlternates(() =>
+  doc.value?.available_locales?.length
+    ? Object.fromEntries(
+        doc.value.available_locales.map((loc) => [
+          loc,
+          legalDocPath(loc, slug.value, version.value),
+        ])
+      )
+    : null
+);
 </script>
 
 <template>

@@ -6,6 +6,7 @@ import {
   legalDocPath,
   formatLegalDate,
   isFutureDate,
+  resolveLegalError,
 } from "../app/utils/legalDocs.js";
 
 test("isLegalDoc accepts only the four public slugs", () => {
@@ -36,4 +37,10 @@ test("isFutureDate compares against a given now", () => {
   assert.equal(isFutureDate("2026-12-20T00:00:00Z", now), true);
   assert.equal(isFutureDate("2026-12-01T00:00:00Z", now), false);
   assert.equal(isFutureDate(null, now), false);
+});
+
+test("resolveLegalError keeps 404 and maps other failures to 503", () => {
+  assert.equal(resolveLegalError(404), 404);
+  assert.equal(resolveLegalError(500), 503);
+  assert.equal(resolveLegalError(undefined), 503);
 });

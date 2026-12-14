@@ -34,3 +34,15 @@ export function isFutureDate(value, now = new Date()) {
   const time = new Date(value).getTime();
   return !Number.isNaN(time) && time > now.getTime();
 }
+
+/** Maps an API failure status to the page error: 404 stays 404, anything else is a 503. */
+export const resolveLegalError = (status) => (Number(status) === 404 ? 404 : 503);
+
+export function legalPageError(error) {
+  const statusCode = resolveLegalError(error?.statusCode ?? error?.status);
+  return {
+    statusCode,
+    statusMessage: statusCode === 404 ? "Not Found" : "Service Unavailable",
+    fatal: true,
+  };
+}

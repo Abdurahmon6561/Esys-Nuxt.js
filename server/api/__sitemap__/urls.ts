@@ -65,34 +65,32 @@ export default defineSitemapEventHandler(
     // its own text. The API falls back (requested -> uz -> ru), so a locale
     // counts only when the served locale matches. Archived /v/ pages are noindex.
     const fetchLegalEntries = async (): Promise<SitemapUrlInput[]> => {
-      const entries: SitemapUrlInput[] = [];
-      for (const slug of LEGAL_DOC_SLUGS) {
-        const found = await Promise.all(
-          LEGAL_LOCALES.map(async (locale) => {
-            try {
-              const res = await $fetch<LegalDocResponse>(`${apiUrl}legal/${slug}`, {
-                headers: { Authorization: `Basic ${credentials}`, "Content-Language": locale },
-              });
-              return res?.data?.locale === locale
-                ? { locale, lastmod: res.data.published_at }
-                : null;
-            } catch {
-              return null;
-            }
-          }),
-        );
-        const present = found.filter((f): f is { locale: string; lastmod: string | undefined } => !!f);
+      const pairs = LEGAL_DOC_SLUGS.flatMap((slug) => LEGAL_LOCALES.map((locale) => ({ slug, locale })));
+      const results = await Promise.all(
+        pairs.map(async ({ slug, locale }) => {
+          try {
+            const res = await $fetch<LegalDocResponse>(`${apiUrl}legal/${slug}`, {
+              headers: { Authorization: `Basic ${credentials}`, "Content-Language": locale },
+            });
+            return res?.data?.locale === locale
+              ? { slug, locale, lastmod: res.data.published_at }
+              : null;
+          } catch {
+            return null;
+          }
+        }),
+      );
+      const found = results.filter((r): r is { slug: string; locale: string; lastmod: string | undefined } => !!r);
+      return found.map((entry) => {
+        const present = found.filter((f) => f.slug === entry.slug);
         const alternatives = [
           ...(present.some((p) => p.locale === "ru")
-            ? [{ hreflang: "x-default", href: legalDocPath("ru", slug) }]
+            ? [{ hreflang: "x-default", href: legalDocPath("ru", entry.slug) }]
             : []),
-          ...present.map((p) => ({ hreflang: p.locale, href: legalDocPath(p.locale, slug) })),
+          ...present.map((p) => ({ hreflang: p.locale, href: legalDocPath(p.locale, entry.slug) })),
         ];
-        for (const p of present) {
-          entries.push({ loc: legalDocPath(p.locale, slug), lastmod: p.lastmod, alternatives });
-        }
-      }
-      return entries;
+        return { loc: legalDocPath(entry.locale, entry.slug), lastmod: entry.lastmod, alternatives };
+      });
     };
 
     const [legalEntries, blogEntries, portfolioEntries, serviceEntries, pricingEntries] = await Promise.all([

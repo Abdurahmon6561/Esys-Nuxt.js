@@ -21,7 +21,9 @@ const { data, error } = await useAsyncData(
   { watch: [locale, slug] }
 );
 
-if (error.value?.statusCode === 404 || (!error.value && !data.value?.doc)) {
+// 5xx/timeouts must not render an empty 200 (indexable, swr-cached).
+if (error.value) throw createError(legalPageError(error.value));
+if (!data.value?.doc) {
   throw createError({ statusCode: 404, message: "Document not found", fatal: true });
 }
 
