@@ -2,6 +2,10 @@ import { defineSitemapEventHandler } from "#imports";
 import type { SitemapUrlInput } from "#sitemap/types";
 import { staticPageEntries } from "../../utils/static-page-lastmod";
 import { sitemapAlternatives } from "../../utils/sitemap-alternates";
+import { LEGAL_DOC_SLUGS, legalDocPath } from "../../../app/utils/legalDocs.js";
+
+const LEGAL_LOCALES = ["ru", "uz", "en"];
+type LegalDocResponse = { data?: { locale?: string; published_at?: string } };
 
 // services/sitemap rows: one per published locale+alias pair, with the
 // service's other published translations pre-grouped by the backend.
@@ -57,7 +61,42 @@ export default defineSitemapEventHandler(
       }
     };
 
-    const [blogEntries, portfolioEntries, serviceEntries, pricingEntries] = await Promise.all([
+    // Current version of each legal document, one entry per locale that has
+    // its own text. The API falls back (requested -> uz -> ru), so a locale
+    // counts only when the served locale matches. Archived /v/ pages are noindex.
+    const fetchLegalEntries = async (): Promise<SitemapUrlInput[]> => {
+      const entries: SitemapUrlInput[] = [];
+      for (const slug of LEGAL_DOC_SLUGS) {
+        const found = await Promise.all(
+          LEGAL_LOCALES.map(async (locale) => {
+            try {
+              const res = await $fetch<LegalDocResponse>(`${apiUrl}legal/${slug}`, {
+                headers: { Authorization: `Basic ${credentials}`, "Content-Language": locale },
+              });
+              return res?.data?.locale === locale
+                ? { locale, lastmod: res.data.published_at }
+                : null;
+            } catch {
+              return null;
+            }
+          }),
+        );
+        const present = found.filter((f): f is { locale: string; lastmod: string | undefined } => !!f);
+        const alternatives = [
+          ...(present.some((p) => p.locale === "ru")
+            ? [{ hreflang: "x-default", href: legalDocPath("ru", slug) }]
+            : []),
+          ...present.map((p) => ({ hreflang: p.locale, href: legalDocPath(p.locale, slug) })),
+        ];
+        for (const p of present) {
+          entries.push({ loc: legalDocPath(p.locale, slug), lastmod: p.lastmod, alternatives });
+        }
+      }
+      return entries;
+    };
+
+    const [legalEntries, blogEntries, portfolioEntries, serviceEntries, pricingEntries] = await Promise.all([
+      fetchLegalEntries(),
       fetchLocalizedEntries("blog/sitemap", blogLoc),
       fetchLocalizedEntries("portfolio/sitemap", portfolioLoc),
       fetchLocalizedEntries("services/sitemap", serviceLoc),
@@ -102,6 +141,7 @@ export default defineSitemapEventHandler(
       ...portfolioEntries,
       ...serviceEntries,
       ...pricingEntries,
+      ...legalEntries,
       ...listingEntries,
       ...staticPageEntries(),
     ];

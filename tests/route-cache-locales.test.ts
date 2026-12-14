@@ -10,6 +10,11 @@ const hasSwr = (path: string) =>
   new RegExp(`"${path.replace(/[*/]/g, "\\$&")}":\\s*\\{[^}]*swr:\\s*\\d+`, "s").test(routeRules)
   || new RegExp(`"${path.replace(/[*/]/g, "\\$&")}":\\s*\\{(?:[^{}]|\\{[^{}]*\\})*swr:\\s*\\d+`, "s").test(routeRules);
 
+test("cached SSR covers the public legal pages in ru, en and uz", () => {
+  const missing = ["/site-builder/**", "/en/site-builder/**", "/uz/site-builder/**"].filter((p) => !hasSwr(p));
+  assert.deepEqual(missing, []);
+});
+
 test("cached SSR covers home, listings and record pages in ru, en and uz", () => {
   const missing: string[] = [];
   for (const prefix of ["", "/en", "/uz"]) {

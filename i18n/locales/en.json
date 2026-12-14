@@ -339,6 +339,29 @@
       "pricingFallback": "View pricing"
     }
   },
+  "legal": {
+    "eyebrow": "Legal documents",
+    "meta": "Version {version}, effective {date}",
+    "metaUpcoming": "Version {version}, effective {date}",
+    "archiveTitle": "Version archive",
+    "upcomingNotice": "A new version {version} takes effect on {date}.",
+    "upcomingLink": "View the new version",
+    "inForce": "in force",
+    "willBeInForce": "takes effect {date}",
+    "inForceFrom": "Effective from",
+    "versionLabel": "Version",
+    "changes": "What changed",
+    "archivedNotice": "This is an archived version and is no longer in force.",
+    "currentLink": "Go to the current version",
+    "otherDocs": "Other documents",
+    "docs": {
+      "terms": "Terms of Service",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy",
+      "subprocessors": "Subprocessors"
+    },
+    "error": "Failed to load the document. Please try again later."
+  },
   "privacy": {
     "eyebrow": "Legal",
     "title": "Privacy Policy",

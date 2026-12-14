@@ -241,6 +241,10 @@ export default defineNuxtConfig({
     // Purged by admin on publish/rollback/recovery. Errors (unpublished
     // locale -> 404) are never cached by Nitro. Preview stays uncached.
     "/pricing": { swr: 300 },
+    // Legal documents (current + archived versions), see pages/site-builder.
+    "/site-builder/**": { swr: 300 },
+    "/en/site-builder/**": { swr: 300 },
+    "/uz/site-builder/**": { swr: 300 },
     "/en/pricing": { swr: 300 },
     "/uz/pricing": { swr: 300 },
   },

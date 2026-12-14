@@ -339,6 +339,29 @@
       "pricingFallback": "Narxlarni ko‘rish"
     }
   },
+  "legal": {
+    "eyebrow": "Huquqiy hujjatlar",
+    "meta": "{version}-tahrir, {date} dan amal qiladi",
+    "metaUpcoming": "{version}-tahrir, {date} da kuchga kiradi",
+    "archiveTitle": "Tahrirlar arxivi",
+    "upcomingNotice": "Yangi {version}-tahrir {date} da kuchga kiradi.",
+    "upcomingLink": "Yangi tahrirni ko'rish",
+    "inForce": "amal qiladi",
+    "willBeInForce": "{date} da kuchga kiradi",
+    "inForceFrom": "Amal qilish boshlanishi",
+    "versionLabel": "Tahrir",
+    "changes": "Nima o'zgardi",
+    "archivedNotice": "Bu arxivdagi tahrir, u amalda emas.",
+    "currentLink": "Amaldagi tahrirga o'tish",
+    "otherDocs": "Boshqa hujjatlar",
+    "docs": {
+      "terms": "Foydalanish shartlari",
+      "privacy": "Maxfiylik siyosati",
+      "cookies": "Cookie siyosati",
+      "subprocessors": "Subprotsessorlar"
+    },
+    "error": "Hujjatni yuklab bo'lmadi. Keyinroq urinib ko'ring."
+  },
   "privacy": {
     "eyebrow": "Hujjatlar",
     "title": "Maxfiylik siyosati",

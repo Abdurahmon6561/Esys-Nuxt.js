@@ -341,6 +341,29 @@
       "pricingFallback": "Посмотреть цены"
     }
   },
+  "legal": {
+    "eyebrow": "Юридические документы",
+    "meta": "Редакция {version}, действует с {date}",
+    "metaUpcoming": "Редакция {version}, вступит в силу {date}",
+    "archiveTitle": "Архив редакций",
+    "upcomingNotice": "Новая редакция {version} вступит в силу {date}.",
+    "upcomingLink": "Посмотреть новую редакцию",
+    "inForce": "действует",
+    "willBeInForce": "вступит в силу {date}",
+    "inForceFrom": "Действует с",
+    "versionLabel": "Редакция",
+    "changes": "Что изменилось",
+    "archivedNotice": "Это архивная редакция, она не является действующей.",
+    "currentLink": "Перейти к действующей редакции",
+    "otherDocs": "Другие документы",
+    "docs": {
+      "terms": "Условия использования",
+      "privacy": "Политика конфиденциальности",
+      "cookies": "Политика cookie",
+      "subprocessors": "Субпроцессоры"
+    },
+    "error": "Не удалось загрузить документ. Попробуйте позже."
+  },
   "privacy": {
     "eyebrow": "Документы",
     "title": "Политика конфиденциальности",
