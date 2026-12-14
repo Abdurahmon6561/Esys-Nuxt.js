@@ -9,8 +9,10 @@ import {
   resolveLegalError,
 } from "../app/utils/legalDocs.js";
 
-test("isLegalDoc accepts only the four public slugs", () => {
-  assert.deepEqual(LEGAL_DOC_SLUGS, ["terms", "privacy", "cookies", "subprocessors"]);
+test("isLegalDoc accepts only the five public slugs", () => {
+  assert.deepEqual(LEGAL_DOC_SLUGS, ["terms", "privacy", "cookies", "subprocessors", "ai-terms"]);
+  assert.equal(isLegalDoc("ai-terms"), true);
+  assert.equal(isLegalDoc("ai_terms"), false);
   assert.equal(isLegalDoc("terms"), true);
   assert.equal(isLegalDoc("ai_terms"), false);
   assert.equal(isLegalDoc(undefined), false);

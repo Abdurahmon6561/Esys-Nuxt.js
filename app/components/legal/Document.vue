@@ -53,7 +53,7 @@ const otherDocs = computed(() =>
   LEGAL_DOC_SLUGS.filter((s) => s !== props.slug).map((s) => ({
     slug: s,
     to: legalDocPath(locale.value, s),
-    label: t(`legal.docs.${s}`),
+    label: t(`legal.docs.${s.replaceAll("-", "_")}`),
   }))
 );
 </script>
