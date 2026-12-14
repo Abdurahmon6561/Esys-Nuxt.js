@@ -86,7 +86,7 @@ const acceptAll = () => {
           </NuxtLink>
         </template>
         <template #terms>
-          <NuxtLink :to="localePath('/site-builder/terms')" class="cookie__link">
+          <NuxtLink :to="localePath('/privacy')" class="cookie__link">
             {{ t("cookie.terms") }}
           </NuxtLink>
         </template>
@@ -101,7 +101,7 @@ const acceptAll = () => {
           </NuxtLink>
         </template>
         <template #terms>
-          <NuxtLink :to="localePath('/site-builder/terms')" class="cookie__link">
+          <NuxtLink :to="localePath('/privacy')" class="cookie__link">
             {{ t("cookie.terms") }}
           </NuxtLink>
         </template>
