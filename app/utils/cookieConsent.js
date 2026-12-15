@@ -79,3 +79,52 @@ export function readStoredConsent() {
     return null;
   }
 }
+
+// ---- withdrawal: tracker cookies ----
+
+const TRACKER_COOKIES = {
+  analytics: [/^_ga$/, /^_ga_/, /^_gid$/, /^_gat/, /^_ym/, /^yandexuid$/, /^yuidss$/, /^ymex$/, /^yabs-sid$/],
+  marketing: [/^_gcl_/],
+};
+
+/** True when `name` is a tracker cookie of one of `categories`. */
+export function isTrackerCookie(name, categories) {
+  return categories.some((c) => (TRACKER_COOKIES[c] || []).some((re) => re.test(name)));
+}
+
+/** Categories that were allowed before and are not allowed now. */
+export function downgradedCategories(previous, next) {
+  return ["analytics", "marketing"].filter((c) => allows(previous, c) && !allows(next, c));
+}
+
+/**
+ * Cookie Domain attributes to try: "" (host-only), the host, and every parent
+ * domain with and without the leading dot, never the bare TLD. IPs and
+ * single-label hosts only get host-only.
+ */
+export function cookieDomains(hostname) {
+  const host = String(hostname || "").toLowerCase();
+  const labels = host.split(".");
+  if (labels.length < 2 || /^[\d.]+$/.test(host) || host.includes(":")) return [""];
+  const out = [""];
+  for (let i = 0; i <= labels.length - 2; i++) {
+    const domain = labels.slice(i).join(".");
+    out.push(domain, `.${domain}`);
+  }
+  return out;
+}
+
+/** Expires tracker cookies of the given categories on the host and parent domains. */
+export function clearTrackerCookies(categories, doc, hostname) {
+  const names = String(doc.cookie || "")
+    .split(";")
+    .map((part) => part.split("=")[0].trim())
+    .filter((name) => name && isTrackerCookie(name, categories));
+  for (const name of names) {
+    for (const domain of cookieDomains(hostname)) {
+      const domainPart = domain ? `; domain=${domain}` : "";
+      doc.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/${domainPart}`;
+    }
+  }
+  return names;
+}

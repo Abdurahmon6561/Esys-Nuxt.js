@@ -2,6 +2,8 @@
 import { ref, reactive, onBeforeUnmount, onMounted, nextTick, watch } from "vue";
 import {
   CONSENT_EVENT,
+  clearTrackerCookies,
+  downgradedCategories,
   readStoredConsent,
   writeConsent,
 } from "../utils/cookieConsent.js";
@@ -33,6 +35,7 @@ const observe = async () => {
   await nextTick();
   resizeObserver?.disconnect();
   measureBanner();
+  if (!customizing.value) bannerEl.value?.focus({ preventScroll: true });
   if (typeof ResizeObserver !== "undefined" && bannerEl.value) {
     resizeObserver = new ResizeObserver(measureBanner);
     resizeObserver.observe(bannerEl.value);
@@ -72,7 +75,13 @@ onBeforeUnmount(() => {
   bannerHeight.value = 0;
 });
 
+const trackerLoaded = () =>
+  !!document.querySelector(
+    'script[src*="mc.yandex.ru/metrika/tag.js"], script[src*="googletagmanager.com/gtag/js"]',
+  );
+
 const decide = (value) => {
+  const previous = readStoredConsent();
   let consent = { v: 2, ...value, ts: "" };
   try {
     consent = writeConsent(localStorage, value);
@@ -81,6 +90,15 @@ const decide = (value) => {
   }
   // Plugins (Metrika, gtag) gate on this event.
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: consent }));
+  // Withdrawal: expire tracker cookies; a loaded tag cannot be unloaded, so reload.
+  const withdrawn = downgradedCategories(previous, consent);
+  if (withdrawn.length) {
+    clearTrackerCookies(withdrawn, document, location.hostname);
+    if (trackerLoaded()) {
+      location.reload();
+      return;
+    }
+  }
   visible.value = false;
   customizing.value = false;
 };
@@ -104,7 +122,7 @@ const showCustomize = () => {
       :class="{ 'cookie--panel': customizing }"
       role="dialog"
       :aria-label="t('cookie.ariaLabel')"
-      aria-live="polite"
+      tabindex="-1"
     >
       <div v-if="!customizing" class="cookie__main">
         <i18n-t keypath="cookie.text" tag="p" class="cookie__text cookie__text--full" scope="global">
@@ -193,6 +211,7 @@ const showCustomize = () => {
    of the consultant mascot (right: 140px) so it never covers hero forms
    or the mascot. Was a 300x260 card over the bottom-left of every hero. */
 .cookie {
+  outline: none;
   position: fixed;
   left: 20px;
   right: 140px;
@@ -415,7 +434,7 @@ const showCustomize = () => {
 /* ── Mobile: slim bar pinned to the bottom edge ──
    On small screens the floating card covered both hero CTA buttons, so
    below 640px it becomes a full-width bar of at most ~96px (a shorter
-   cookie copy keeps the privacy/terms links inside the visible text
+   cookie copy keeps the privacy/cookie links inside the visible text
    instead of clamping them away). */
 @media (max-width: 639px) {
   .cookie {

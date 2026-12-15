@@ -26,14 +26,20 @@ export const useTrackEvent = () => {
 
   return (name, params = {}) => {
     if (import.meta.server) return;
-    if (gtagId && typeof window.gtag === "function") {
+    const consent = readStoredConsent();
+    // No consent yet: do not queue events in dataLayer.
+    if (
+      gtagId &&
+      typeof window.gtag === "function" &&
+      (allows(consent, "analytics") || allows(consent, "marketing"))
+    ) {
       window.gtag("event", name, params);
     }
     // Metrika sets its own cookies: only with analytics consent.
     if (
       metrikaId &&
       typeof window.ym === "function" &&
-      allows(readStoredConsent(), "analytics")
+      allows(consent, "analytics")
     ) {
       window.ym(metrikaId, "reachGoal", name, params);
     }

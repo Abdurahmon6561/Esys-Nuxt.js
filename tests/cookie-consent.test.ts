@@ -8,6 +8,10 @@ import {
   writeConsent,
   allows,
   gtagConsentState,
+  isTrackerCookie,
+  downgradedCategories,
+  cookieDomains,
+  clearTrackerCookies,
 } from "../app/utils/cookieConsent.js";
 
 const memoryStorage = (initial: Record<string, string> = {}) => {
@@ -173,4 +177,50 @@ test("useTrackEvent skips ym without analytics consent", async () => {
   } finally {
     env.restore();
   }
+});
+
+test("cookieDomains covers host and parents, never the bare TLD", () => {
+  assert.deepEqual(cookieDomains("esys.pro"), ["", "esys.pro", ".esys.pro"]);
+  assert.deepEqual(cookieDomains("www.esys.pro"), ["", "www.esys.pro", ".www.esys.pro", "esys.pro", ".esys.pro"]);
+  assert.deepEqual(cookieDomains("localhost"), [""]);
+  assert.deepEqual(cookieDomains("127.0.0.1"), [""]);
+  for (const host of ["esys.pro", "www.esys.pro"]) {
+    assert.ok(!cookieDomains(host).some((d) => d === "pro" || d === ".pro"));
+  }
+});
+
+test("tracker cookie names per category", () => {
+  for (const n of ["_ga", "_ga_ABC123", "_gid", "_gat_gtag_X", "_ym_uid", "_ym_d", "yandexuid", "yuidss", "ymex", "yabs-sid"]) {
+    assert.equal(isTrackerCookie(n, ["analytics"]), true, n);
+    assert.equal(isTrackerCookie(n, ["marketing"]), false, n);
+  }
+  assert.equal(isTrackerCookie("_gcl_au", ["marketing"]), true);
+  assert.equal(isTrackerCookie("_gcl_au", ["analytics"]), false);
+  assert.equal(isTrackerCookie("cookie_consent_v2", ["analytics", "marketing"]), false);
+  assert.equal(isTrackerCookie("locale", ["analytics", "marketing"]), false);
+});
+
+test("downgradedCategories lists only withdrawn categories", () => {
+  const all = { v: 2, analytics: true, marketing: true, ts: "" };
+  const none = { v: 2, analytics: false, marketing: false, ts: "" };
+  assert.deepEqual(downgradedCategories(all, none), ["analytics", "marketing"]);
+  assert.deepEqual(downgradedCategories(all, { ...all, marketing: false }), ["marketing"]);
+  assert.deepEqual(downgradedCategories(none, all), []);
+  assert.deepEqual(downgradedCategories(null, none), []);
+});
+
+test("clearTrackerCookies expires matching cookies on every domain variant", () => {
+  const writes: string[] = [];
+  const doc = { cookie: "_ga=1; _ym_uid=2; _gcl_au=3; keep=4" };
+  Object.defineProperty(doc, "cookie", {
+    get: () => "_ga=1; _ym_uid=2; _gcl_au=3; keep=4",
+    set: (v: string) => void writes.push(v),
+  });
+  const names = clearTrackerCookies(["analytics"], doc, "www.esys.pro");
+  assert.deepEqual(names, ["_ga", "_ym_uid"]);
+  assert.equal(writes.length, 2 * 5);
+  assert.ok(writes.every((w) => /max-age=0; path=\//.test(w)));
+  assert.ok(writes.some((w) => w.startsWith("_ga=;") && w.endsWith("domain=.esys.pro")));
+  assert.ok(!writes.some((w) => w.startsWith("keep=") || w.startsWith("_gcl_au=")));
+  assert.ok(!writes.some((w) => /domain=\.?pro$/.test(w)));
 });
