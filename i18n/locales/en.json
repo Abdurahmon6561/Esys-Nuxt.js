@@ -186,12 +186,23 @@
     "rights": "Evolution Systems. All rights reserved."
   },
   "cookie": {
-    "text": "This site uses cookies to enhance your experience. By continuing, you agree to our use of cookies as outlined in our {privacy} and {terms}.",
-    "textShort": "We use cookies to improve this site. See our {privacy} and {terms}.",
+    "text": "We use cookies to make the site work and to understand how it is used. Optional cookies are enabled only with your consent. Details: {privacy} and {cookies}.",
+    "textShort": "Optional cookies only with your consent. {privacy}, {cookies}.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "acceptAll": "Accept",
-    "ariaLabel": "Cookie consent notice"
+    "cookies": "Cookie Policy",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "customize": "Customize",
+    "save": "Save choices",
+    "back": "Back",
+    "settings": "Cookie settings",
+    "necessaryTitle": "Necessary",
+    "necessaryDesc": "Language, theme and your choice in this banner. The site cannot work without them, so they cannot be turned off.",
+    "analyticsTitle": "Analytics",
+    "analyticsDesc": "Yandex Metrika and Google Analytics: which pages are read and where visitors come from.",
+    "marketingTitle": "Marketing",
+    "marketingDesc": "Google advertising tags: measuring ad performance and conversions.",
+    "ariaLabel": "Cookie settings"
   },
   "blog": {
     "eyebrow": "Blog",

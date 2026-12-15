@@ -186,12 +186,23 @@
     "rights": "Evolution Systems. Barça huquqlar himoyalangan."
   },
   "cookie": {
-    "text": "Uşbu sayt tajribangizni yaxşilaş uçun cookieʼlardan foydalanadi. Davom etib, {privacy} va {terms} şartlariga muvofiq ulardan foydalanişga rozilik bildirasiz.",
-    "textShort": "Sayt cookieʼlardan foydalanadi. Batafsil - {privacy} va {terms}da.",
+    "text": "Biz saytning işlaşi va undan qanday foydalanilayotganini tuşunuş uçun cookieʼlardan foydalanamiz. Ixtiyoriy cookieʼlar faqat roziligingiz bilan yoqiladi. Batafsil: {privacy} va {cookies}.",
+    "textShort": "Ixtiyoriy cookieʼlar faqat roziligingiz bilan. {privacy}, {cookies}.",
     "privacy": "Maxfiylik siyosati",
-    "terms": "Foydalaniş şartlari",
-    "acceptAll": "Qabul qiliş",
-    "ariaLabel": "Cookie fayllardan foydalaniş haqida bildirişnoma"
+    "cookies": "Cookie siyosati",
+    "acceptAll": "Hammasini qabul qiliş",
+    "necessaryOnly": "Faqat zarurlari",
+    "customize": "Sozlaş",
+    "save": "Tanlovni saqlaş",
+    "back": "Orqaga",
+    "settings": "Cookie sozlamalari",
+    "necessaryDesc": "Til, mavzu va ushbu bannerdagi tanlovingiz. Ularsiz sayt işlamaydi, oʻçirib boʻlmaydi.",
+    "necessaryTitle": "Zarur",
+    "analyticsTitle": "Analitika",
+    "analyticsDesc": "Yandex Metrika va Google Analytics: qaysi sahifalar oʻqilayotgani va tashrif buyuruvçilar qayerdan kelayotgani.",
+    "marketingTitle": "Marketing",
+    "marketingDesc": "Google reklama teglari: reklama samaradorligi va konversiyalarni oʻlçaş.",
+    "ariaLabel": "Cookie sozlamalari"
   },
   "blog": {
     "eyebrow": "Blog",

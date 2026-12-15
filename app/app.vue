@@ -4,7 +4,6 @@ const localeHead = useLocaleHead();
 const config = useRuntimeConfig();
 
 const siteUrl = config.public.siteUrl || "https://esys.pro";
-const metrikaId = config.public.metrikaId;
 const route = useRoute();
 const pageAlternates = usePageAlternatesState();
 const { isOpen: contactOpen } = useContactModal();
@@ -82,15 +81,7 @@ useHead(() => ({
       innerHTML: JSON.stringify(organizationJsonLd.value),
     },
   ],
-  // Yandex Metrika fallback for JS-less clients. Must be server-rendered
-  // HTML - the client plugin cannot provide it.
-  noscript: metrikaId
-    ? [
-        {
-          innerHTML: `<div><img src="https://mc.yandex.ru/watch/${metrikaId}" style="position:absolute;left:-9999px" alt="" /></div>`,
-        },
-      ]
-    : [],
+  // No Metrika noscript pixel: it would hit mc.yandex.ru without consent.
 }));
 
 // Default social sharing image - pages with their own ogImage override it

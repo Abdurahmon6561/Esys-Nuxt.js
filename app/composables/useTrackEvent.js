@@ -19,6 +19,8 @@
 //   consultant_estimate_error           - chat failed during an estimate flow
 //   consultant_estimate_contact_started - inline estimate lead form opened
 //   consultant_estimate_lead_submitted  - estimate lead accepted (no contact data in analytics)
+import { allows, readStoredConsent } from "../utils/cookieConsent.js";
+
 export const useTrackEvent = () => {
   const { gtagId, metrikaId } = useRuntimeConfig().public;
 
@@ -27,7 +29,12 @@ export const useTrackEvent = () => {
     if (gtagId && typeof window.gtag === "function") {
       window.gtag("event", name, params);
     }
-    if (metrikaId && typeof window.ym === "function") {
+    // Metrika sets its own cookies: only with analytics consent.
+    if (
+      metrikaId &&
+      typeof window.ym === "function" &&
+      allows(readStoredConsent(), "analytics")
+    ) {
       window.ym(metrikaId, "reachGoal", name, params);
     }
   };
