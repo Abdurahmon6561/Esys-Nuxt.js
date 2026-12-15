@@ -21,6 +21,7 @@ const categoryId = useId();
 const descriptionId = useId();
 const emailId = useId();
 const formEl = ref(null);
+const successEl = ref(null);
 
 const form = reactive({
   url: prefillReportUrl(route.query.url),
@@ -60,6 +61,8 @@ const handleSubmit = async () => {
       ...(email ? { email } : {}),
     });
     status.value = "success";
+    await nextTick();
+    successEl.value?.focus();
   } catch (error) {
     errorKind.value = reportErrorKind(error);
     status.value = "error";
@@ -73,14 +76,15 @@ const failureText = computed(() =>
 </script>
 <template>
   <main class="report page--dark">
-    <UiPageHeader :eyebrow="$t('report.eyebrow')" :title="$t('report.title')" :subtitle="''">
-      <template #aside>
-        <p class="report__intro">{{ $t("report.intro", { email: abuseEmail }) }}</p>
-      </template>
-    </UiPageHeader>
+    <UiPageHeader :eyebrow="$t('report.eyebrow')" :title="$t('report.title')" />
     <div class="report__inner">
+      <i18n-t keypath="report.intro" tag="p" class="report__intro" scope="global">
+        <template #email>
+          <a :href="`mailto:${abuseEmail}`" class="report__link">{{ abuseEmail }}</a>
+        </template>
+      </i18n-t>
       <div class="report__card">
-        <div v-if="status === 'success'" class="report__success" role="status">
+        <div v-if="status === 'success'" ref="successEl" class="report__success" role="status" tabindex="-1">
           <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
             <path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -171,7 +175,7 @@ const failureText = computed(() =>
   min-height: 100vh;
 }
 .report__intro {
-  margin: 0;
+  margin: 0 0 2rem;
   max-width: 50ch;
   font-size: clamp(1rem, 2vw, 1.25rem);
   line-height: 1.5;
@@ -284,6 +288,14 @@ const failureText = computed(() =>
   padding: 2rem 1rem;
   text-align: center;
   color: var(--c-accent);
+}
+.report__success:focus {
+  outline: none;
+}
+.report__link {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 .report__success p {
   margin: 0;
