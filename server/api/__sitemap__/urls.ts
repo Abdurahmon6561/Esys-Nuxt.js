@@ -2,7 +2,7 @@ import { defineSitemapEventHandler } from "#imports";
 import type { SitemapUrlInput } from "#sitemap/types";
 import { staticPageEntries } from "../../utils/static-page-lastmod";
 import { sitemapAlternatives } from "../../utils/sitemap-alternates";
-import { LEGAL_DOC_SLUGS, legalDocPath } from "../../../app/utils/legalDocs.js";
+import { LEGAL_DOC_SLUGS, legalDocPath } from "~~/app/utils/legalDocs.js";
 
 const LEGAL_LOCALES = ["ru", "uz", "en"];
 type LegalDocResponse = { data?: { locale?: string; published_at?: string } };

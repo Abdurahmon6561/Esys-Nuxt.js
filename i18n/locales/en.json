@@ -186,12 +186,23 @@
     "rights": "Evolution Systems. All rights reserved."
   },
   "cookie": {
-    "text": "This site uses cookies to enhance your experience. By continuing, you agree to our use of cookies as outlined in our {privacy} and {terms}.",
-    "textShort": "We use cookies to improve this site. See our {privacy} and {terms}.",
+    "text": "We use cookies to make the site work and to understand how it is used. Optional cookies are enabled only with your consent. Details: {privacy} and {cookies}.",
+    "textShort": "Optional cookies only with your consent. {privacy}, {cookies}.",
     "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "acceptAll": "Accept",
-    "ariaLabel": "Cookie consent notice"
+    "cookies": "Cookie Policy",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "customize": "Customize",
+    "save": "Save choices",
+    "back": "Back",
+    "settings": "Cookie settings",
+    "necessaryTitle": "Necessary",
+    "necessaryDesc": "Language, theme and your choice in this banner. The site cannot work without them, so they cannot be turned off.",
+    "analyticsTitle": "Analytics",
+    "analyticsDesc": "Yandex Metrika and Google Analytics: which pages are read and where visitors come from.",
+    "marketingTitle": "Marketing",
+    "marketingDesc": "Google advertising tags: measuring ad performance and conversions.",
+    "ariaLabel": "Cookie settings"
   },
   "blog": {
     "eyebrow": "Blog",
@@ -339,6 +350,50 @@
       "pricingFallback": "View pricing"
     }
   },
+  "report": {
+    "title": "Report a website",
+    "eyebrow": "Website report",
+    "intro": "If a website built on the ESYS site builder contains prohibited content, let us know. We will review the report and take action. You can also write to {email}.",
+    "url": "Website or page address",
+    "urlPlaceholder": "https://example.com/page",
+    "category": "Type of violation",
+    "categoryPlaceholder": "Select a category",
+    "description": "Description",
+    "descriptionPlaceholder": "Describe what exactly breaks the law or the rules",
+    "email": "Your email",
+    "emailHint": "optional, only used to tell you the outcome",
+    "submit": "Send report",
+    "sending": "Sending...",
+    "success": "Thank you, your report was received. We will review it shortly.",
+    "rateLimited": "Too many requests. Wait a minute and try again.",
+    "error": "Could not send the report. Please try again or write to {email}.",
+    "errors": {
+      "required": "This field is required.",
+      "urlInvalid": "Enter an address starting with http:// or https://.",
+      "categoryInvalid": "Choose a category from the list.",
+      "tooShort": "Please add detail: at least 10 characters.",
+      "tooLong": "Description is too long: 5000 characters maximum.",
+      "emailInvalid": "Enter an email like name{'@'}example.com."
+    },
+    "seo": "Report a website built on the ESYS site builder: complaint form",
+    "categories": {
+      "violent_overthrow": "Calls to violently change the constitutional order, breach integrity or riot",
+      "extremism": "Propaganda of war, terrorism, extremism, separatism",
+      "hatred": "Material inciting national, racial or religious hatred",
+      "false_info": "Knowingly false information threatening public order",
+      "secrets": "State or other legally protected secrets",
+      "defamation_privacy": "Defamatory information, invasion of privacy",
+      "porn_drugs_suicide": "Pornography, promotion of drugs and violence, incitement to suicide",
+      "disrespect_state": "Open disrespect for society, the state and its symbols",
+      "ip_infringement": "Third-party intellectual property without the owner's permission",
+      "illegal_personal_data": "Unlawfully processed personal data of third parties",
+      "phishing_malware": "Phishing, site impersonation, malware, hidden redirects",
+      "unlicensed_goods": "Unlicensed financial services, gambling, medicines, weapons",
+      "spam": "Spam and advertising sent without recipients' consent",
+      "other_illegal": "Other information prohibited by the law of Uzbekistan",
+      "other": "Other"
+    }
+  },
   "legal": {
     "eyebrow": "Legal documents",
     "meta": "Version {version}, effective {date}",
@@ -358,7 +413,8 @@
       "terms": "Terms of Service",
       "privacy": "Privacy Policy",
       "cookies": "Cookie Policy",
-      "subprocessors": "Subprocessors"
+      "subprocessors": "Subprocessors",
+      "ai_terms": "AI generation terms"
     },
     "error": "Failed to load the document. Please try again later."
   },

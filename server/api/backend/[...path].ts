@@ -5,8 +5,10 @@ const ALLOWED_POST_PATHS = new Set([
   "pricing/leads",
   ...AUDIT_RUN_PATHS,
   AUDIT_LEAD_PATH,
+  "sites/reports",
 ]);
-const LEAD_POST_PATHS = new Set(["feedback", "pricing/leads", AUDIT_LEAD_PATH]);
+// Same 5/min per-IP budget as the backend throttle on sites/reports.
+const LEAD_POST_PATHS = new Set(["feedback", "pricing/leads", AUDIT_LEAD_PATH, "sites/reports"]);
 // Three calls per audit (page + speed + desktop shot); the backend also caps per hour.
 const isAuditRateLimited = createRateLimiter(60_000, 18);
 

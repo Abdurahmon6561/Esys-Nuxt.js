@@ -1,6 +1,6 @@
 // Public legal documents served by the backend at legal/{type}. Pages live
 // under /site-builder/{doc} (the documents belong to the site-builder product).
-export const LEGAL_DOC_SLUGS = ["terms", "privacy", "cookies", "subprocessors"];
+export const LEGAL_DOC_SLUGS = ["terms", "privacy", "cookies", "subprocessors", "ai-terms"];
 
 export const LEGAL_TIME_ZONE = "Asia/Tashkent";
 

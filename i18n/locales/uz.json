@@ -186,12 +186,23 @@
     "rights": "Evolution Systems. Barça huquqlar himoyalangan."
   },
   "cookie": {
-    "text": "Uşbu sayt tajribangizni yaxşilaş uçun cookieʼlardan foydalanadi. Davom etib, {privacy} va {terms} şartlariga muvofiq ulardan foydalanişga rozilik bildirasiz.",
-    "textShort": "Sayt cookieʼlardan foydalanadi. Batafsil - {privacy} va {terms}da.",
+    "text": "Biz saytning işlaşi va undan qanday foydalanilayotganini tuşunuş uçun cookieʼlardan foydalanamiz. Ixtiyoriy cookieʼlar faqat roziligingiz bilan yoqiladi. Batafsil: {privacy} va {cookies}.",
+    "textShort": "Ixtiyoriy cookieʼlar faqat roziligingiz bilan. {privacy}, {cookies}.",
     "privacy": "Maxfiylik siyosati",
-    "terms": "Foydalaniş şartlari",
-    "acceptAll": "Qabul qiliş",
-    "ariaLabel": "Cookie fayllardan foydalaniş haqida bildirişnoma"
+    "cookies": "Cookie siyosati",
+    "acceptAll": "Hammasini qabul qiliş",
+    "necessaryOnly": "Faqat zarurlari",
+    "customize": "Sozlaş",
+    "save": "Tanlovni saqlaş",
+    "back": "Orqaga",
+    "settings": "Cookie sozlamalari",
+    "necessaryDesc": "Til, mavzu va ushbu bannerdagi tanlovingiz. Ularsiz sayt işlamaydi, oʻçirib boʻlmaydi.",
+    "necessaryTitle": "Zarur",
+    "analyticsTitle": "Analitika",
+    "analyticsDesc": "Yandex Metrika va Google Analytics: qaysi sahifalar oʻqilayotgani va tashrif buyuruvçilar qayerdan kelayotgani.",
+    "marketingTitle": "Marketing",
+    "marketingDesc": "Google reklama teglari: reklama samaradorligi va konversiyalarni oʻlçaş.",
+    "ariaLabel": "Cookie sozlamalari"
   },
   "blog": {
     "eyebrow": "Blog",
@@ -339,6 +350,50 @@
       "pricingFallback": "Narxlarni ko‘rish"
     }
   },
+  "report": {
+    "title": "Saytdan shikoyat qilish",
+    "eyebrow": "Sayt haqida shikoyat",
+    "intro": "Agar ESYS konstruktorida yaratilgan sayt taqiqlangan axborotni o'z ichiga olsa, bizga xabar bering. Shikoyatni ko'rib chiqib, choralar ko'ramiz. {email} manziliga ham yozishingiz mumkin.",
+    "url": "Sayt yoki sahifa manzili",
+    "urlPlaceholder": "https://example.com/page",
+    "category": "Buzilish turi",
+    "categoryPlaceholder": "Turkumni tanlang",
+    "description": "Tavsif",
+    "descriptionPlaceholder": "Qonun yoki qoidalarni aynan nima buzayotganini yozing",
+    "email": "Sizning email",
+    "emailHint": "majburiy emas, faqat natija haqida xabar berish uchun",
+    "submit": "Shikoyatni yuborish",
+    "sending": "Yuborilmoqda...",
+    "success": "Rahmat, shikoyat qabul qilindi. Uni tez orada ko'rib chiqamiz.",
+    "rateLimited": "Murojaatlar juda ko'p. Bir daqiqa kutib, qayta urinib ko'ring.",
+    "error": "Shikoyatni yuborib bo'lmadi. Qayta urinib ko'ring yoki {email} manziliga yozing.",
+    "errors": {
+      "required": "Majburiy maydon.",
+      "urlInvalid": "http:// yoki https:// bilan boshlanadigan manzilni kiriting.",
+      "categoryInvalid": "Ro'yxatdan turkumni tanlang.",
+      "tooShort": "Batafsilroq yozing: kamida 10 ta belgi.",
+      "tooLong": "Tavsif juda uzun: ko'pi bilan 5000 ta belgi.",
+      "emailInvalid": "Emailni name{'@'}example.com ko'rinishida kiriting."
+    },
+    "seo": "ESYS konstruktoridagi saytdan shikoyat qilish: shikoyat shakli",
+    "categories": {
+      "violent_overthrow": "Tuzumni zo'rlik bilan o'zgartirish, yaxlitlikni buzish, tartibsizlikka chaqiriq",
+      "extremism": "Urush, terrorizm, ekstremizm, separatizm targ'iboti",
+      "hatred": "Milliy, irqiy yoki diniy adovatni qo'zg'atuvchi materiallar",
+      "false_info": "Jamoat tartibiga tahdid soluvchi atayin yolg'on axborot",
+      "secrets": "Davlat yoki qonun bilan qo'riqlanadigan boshqa sir",
+      "defamation_privacy": "Obro'ga putur yetkazuvchi ma'lumotlar, shaxsiy hayot daxlsizligini buzish",
+      "porn_drugs_suicide": "Pornografiya, giyohvand va zo'ravonlik targ'iboti, o'zini o'ldirishga undash",
+      "disrespect_state": "Jamiyat, davlat va uning ramzlariga ochiq hurmatsizlik",
+      "ip_infringement": "Huquq egasining ruxsatisiz begona intellektual mulk",
+      "illegal_personal_data": "Uchinchi shaxslarning noqonuniy qayta ishlangan shaxsiy ma'lumotlari",
+      "phishing_malware": "Fishing, saytlar taqlidi, zararli kod, yashirin yo'naltirishlar",
+      "unlicensed_goods": "Litsenziyasiz moliyaviy xizmatlar, qimor, dori-darmon, qurol",
+      "spam": "Oluvchilar roziligisiz spam va reklama",
+      "other_illegal": "O'zbekiston qonunchiligi bilan taqiqlangan boshqa axborot",
+      "other": "Boshqa"
+    }
+  },
   "legal": {
     "eyebrow": "Huquqiy hujjatlar",
     "meta": "{version}-tahrir, {date} dan amal qiladi",
@@ -358,7 +413,8 @@
       "terms": "Foydalanish shartlari",
       "privacy": "Maxfiylik siyosati",
       "cookies": "Cookie siyosati",
-      "subprocessors": "Subprotsessorlar"
+      "subprocessors": "Subprotsessorlar",
+      "ai_terms": "Sun'iy intellekt shartlari"
     },
     "error": "Hujjatni yuklab bo'lmadi. Keyinroq urinib ko'ring."
   },

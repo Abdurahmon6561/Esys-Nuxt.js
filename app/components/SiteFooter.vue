@@ -9,6 +9,11 @@ const meshColors = computed(() =>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
 const localePath = useLocalePath();
+// Reopens the cookie banner so consent can be changed or withdrawn.
+const cookieBannerOpen = useState("cookie-banner-open", () => false);
+const openCookieSettings = () => {
+  cookieBannerOpen.value = true;
+};
 const { open: openContact } = useContactModal();
 const track = useTrackEvent();
 
@@ -246,6 +251,9 @@ onBeforeUnmount(() => {
       <!-- Bottom bar -->
       <div class="footer__bottom">
         <p class="footer__copy">© {{ year }} {{ $t("footer.rights") }}</p>
+        <button type="button" class="footer__cookie-settings" @click="openCookieSettings">
+          {{ $t("cookie.settings") }}
+        </button>
       </div>
     </div>
   </footer>
@@ -552,6 +560,22 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 0.8125rem;
   color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
+}
+
+.footer__cookie-settings {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: rgba(var(--c-ink-rgb), calc(0.5 + 0.5 * var(--c-text-lift)));
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.footer__cookie-settings:hover,
+.footer__cookie-settings:focus-visible {
+  color: var(--color-text-primary, var(--c-ink));
 }
 
 @media (max-width: 560px) {

@@ -90,7 +90,8 @@ export default defineNuxtConfig({
     sources: ["/api/__sitemap__/urls"],
     // The sitemap lists only canonical URLs we want indexed. /privacy renders
     // `noindex, follow`, so it must not be advertised here (all locales).
-    exclude: ["/privacy", "/en/privacy", "/uz/privacy", "/pricing-preview", "/en/pricing-preview", "/uz/pricing-preview"],
+    exclude: ["/privacy", "/en/privacy", "/uz/privacy", "/pricing-preview", "/en/pricing-preview", "/uz/pricing-preview",
+      "/site-builder/report", "/en/site-builder/report", "/uz/site-builder/report"],
   },
 
   i18n: {
@@ -245,6 +246,10 @@ export default defineNuxtConfig({
     "/site-builder/**": { swr: 300 },
     "/en/site-builder/**": { swr: 300 },
     "/uz/site-builder/**": { swr: 300 },
+    // Complaint form: query-prefilled and noindex, never cached.
+    "/site-builder/report": { swr: false },
+    "/en/site-builder/report": { swr: false },
+    "/uz/site-builder/report": { swr: false },
     "/en/pricing": { swr: 300 },
     "/uz/pricing": { swr: 300 },
   },
@@ -265,6 +270,8 @@ export default defineNuxtConfig({
       metrikaId: process.env.NUXT_PUBLIC_METRIKA_ID || "",
       // Google tag id (G-… for GA4 or AW-… for Ads) — disabled when empty
       gtagId: process.env.NUXT_PUBLIC_GTAG_ID || "",
+      // Abuse mailbox shown on the complaint form
+      abuseEmail: process.env.NUXT_PUBLIC_ABUSE_EMAIL || "abuse@esys.pro",
     },
   },
 });
