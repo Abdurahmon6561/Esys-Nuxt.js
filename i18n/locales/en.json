@@ -275,6 +275,9 @@
     "subtitle": "Tell us about your project - we'll get back to you within one business day.",
     "name": "Name",
     "namePlaceholder": "Your name",
+    "contact": "Phone or Telegram",
+    "contactPlaceholder": "+998… or {'@'}username",
+    "contactRequired": "Add a phone, Telegram or email so we can reply.",
     "email": "Email",
     "emailPlaceholder": "you{'@'}example.com",
     "subject": "Subject",
@@ -422,7 +425,7 @@
     "eyebrow": "Legal",
     "title": "Privacy Policy",
     "updatedLabel": "Updated",
-    "updatedDate": "July 5, 2026",
+    "updatedDate": "December 23, 2026",
     "intro": "This policy explains what data the esys.pro website (Evolution Systems) collects, why it is needed, and how we handle it. By using the website you agree to the terms of this policy.",
     "s1": {
       "title": "1. General",
@@ -430,7 +433,7 @@
     },
     "s2": {
       "title": "2. What data we collect",
-      "text": "Contact form data: name, email, subject and message text - only what you provide yourself.\nTechnical data: IP address, browser and device type, pages visited - collected automatically by the analytics service in anonymized form.\nCookies: small files in your browser required for the website to function and for statistics."
+      "text": "Contact form data: name, phone or Telegram, email, subject and message text - only what you provide yourself.\nTechnical data: IP address, browser and device type, pages visited - collected automatically by the analytics service in anonymized form.\nCookies: small files in your browser required for the website to function and for statistics."
     },
     "s3": {
       "title": "3. Purposes of processing",

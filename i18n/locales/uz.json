@@ -275,6 +275,9 @@
     "subtitle": "Loyihangiz haqida sözlab bering - bir iş kuni içida javob beramiz.",
     "name": "Ism",
     "namePlaceholder": "Ismingiz",
+    "contact": "Telefon yoki Telegram",
+    "contactPlaceholder": "+998… yoki {'@'}username",
+    "contactRequired": "Javob berişimiz uçun telefon, Telegram yoki email kiriting.",
     "email": "Email",
     "emailPlaceholder": "you{'@'}example.com",
     "subject": "Mavzu",
@@ -422,7 +425,7 @@
     "eyebrow": "Hujjatlar",
     "title": "Maxfiylik siyosati",
     "updatedLabel": "Yangilangan",
-    "updatedDate": "2026-yil 5-iyul",
+    "updatedDate": "2026-yil 23-dekabr",
     "intro": "Uşbu siyosat esys.pro sayti (Evolution Systems) qanday maʼlumotlarni töplaşi, ular nima uçun kerakligi va biz ular bilan qanday işlaşimizni tuşuntiradi. Saytdan foydalaniş orqali siz uşbu siyosat şartlariga rozilik bildirasiz.",
     "s1": {
       "title": "1. Umumiy qoidalar",
@@ -430,7 +433,7 @@
     },
     "s2": {
       "title": "2. Qanday maʼlumotlarni töplaymiz",
-      "text": "Aloqa formasi maʼlumotlari: ism, email, mavzu va xabar matni - faqat siz özingiz kiritgan maʼlumotlar.\nTexnik maʼlumotlar: IP-manzil, brauzer va qurilma turi, taşrif buyurilgan sahifalar - analitika xizmati tomonidan anonim körinişda avtomatik töplanadi.\nCookies: sayt işlaşi va statistika uçun zarur bölgan brauzeringizdagi kiçik fayllar."
+      "text": "Aloqa formasi maʼlumotlari: ism, telefon yoki Telegram, email, mavzu va xabar matni - faqat siz özingiz kiritgan maʼlumotlar.\nTexnik maʼlumotlar: IP-manzil, brauzer va qurilma turi, taşrif buyurilgan sahifalar - analitika xizmati tomonidan anonim körinişda avtomatik töplanadi.\nCookies: sayt işlaşi va statistika uçun zarur bölgan brauzeringizdagi kiçik fayllar."
     },
     "s3": {
       "title": "3. Qayta işlaş maqsadlari",

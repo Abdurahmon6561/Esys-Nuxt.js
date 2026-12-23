@@ -1,3 +1,5 @@
+import { isValidFeedbackBody } from "../../lib/feedback";
+
 // Proxies client requests to the backend API, attaching Basic Auth
 // server-side so credentials never reach the browser bundle.
 const ALLOWED_POST_PATHS = new Set([
@@ -12,7 +14,6 @@ const LEAD_POST_PATHS = new Set(["feedback", "pricing/leads", AUDIT_LEAD_PATH, "
 // Three calls per audit (page + speed + desktop shot); the backend also caps per hour.
 const isAuditRateLimited = createRateLimiter(60_000, 18);
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FEEDBACK_RATE_LIMIT_WINDOW_MS = 60_000;
 const FEEDBACK_RATE_LIMIT_MAX = 5;
 // Per-IP timestamps of recent feedback submissions. Resets on server restart -
@@ -27,20 +28,6 @@ function isFeedbackRateLimited(ip: string): boolean {
   recent.push(now);
   feedbackHits.set(ip, recent);
   return recent.length > FEEDBACK_RATE_LIMIT_MAX;
-}
-
-function isValidFeedbackBody(body: unknown): boolean {
-  if (!body || typeof body !== "object") return false;
-  const { name, email, subject, message } = body as Record<string, unknown>;
-  if (typeof name !== "string" || !name.trim() || name.length > 200)
-    return false;
-  if (typeof email !== "string" || email.length > 320 || !EMAIL_RE.test(email))
-    return false;
-  if (subject != null && (typeof subject !== "string" || subject.length > 200))
-    return false;
-  if (message != null && (typeof message !== "string" || message.length > 5000))
-    return false;
-  return true;
 }
 
 export default defineEventHandler(async (event) => {

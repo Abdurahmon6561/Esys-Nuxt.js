@@ -1,6 +1,6 @@
 <script setup>
 // Contact form - posts to the backend `feedback` endpoint
-// (PageController@feedback → { name, email, subject, message }).
+// (PageController@feedback → { name, contact, email, subject, message }).
 // Used both inside ContactModal and on the /contact page.
 import { ref, reactive, computed } from "vue";
 
@@ -9,6 +9,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 const consentErrorId = useId();
 const nameErrorId = useId();
+const contactErrorId = useId();
 const emailErrorId = useId();
 const formEl = ref(null);
 const track = useTrackEvent();
@@ -16,10 +17,9 @@ const track = useTrackEvent();
 // Emits `submitted` so a parent modal can close itself on success.
 const emit = defineEmits(["submitted"]);
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 const form = reactive({
   name: "",
+  contact: "",
   email: "",
   subject: "",
   message: "",
@@ -28,6 +28,7 @@ const form = reactive({
 
 const touched = reactive({
   name: false,
+  contact: false,
   email: false,
   consent: false,
 });
@@ -35,19 +36,13 @@ const touched = reactive({
 const status = ref("idle"); // idle | sending | success | error
 const errorMsg = ref("");
 
-const errors = computed(() => ({
-  name: !form.name.trim(),
-  email: !EMAIL_RE.test(form.email.trim()),
-  consent: !form.consent,
-}));
-
-const isInvalid = computed(
-  () => errors.value.name || errors.value.email || errors.value.consent,
-);
+const errors = computed(() => contactFormErrors(form));
+const isInvalid = computed(() => Object.values(errors.value).some(Boolean));
 
 const handleSubmit = async () => {
   if (status.value === "sending") return;
   touched.name = true;
+  touched.contact = true;
   touched.email = true;
   touched.consent = true;
   if (isInvalid.value) {
@@ -62,6 +57,7 @@ const handleSubmit = async () => {
   try {
     await api.post("feedback", {
       name: form.name.trim(),
+      contact: form.contact.trim(),
       email: form.email.trim(),
       subject: form.subject.trim(),
       message: form.message.trim(),
@@ -77,11 +73,13 @@ const handleSubmit = async () => {
 
 const reset = () => {
   form.name = "";
+  form.contact = "";
   form.email = "";
   form.subject = "";
   form.message = "";
   form.consent = false;
   touched.name = false;
+  touched.contact = false;
   touched.email = false;
   touched.consent = false;
   status.value = "idle";
@@ -119,6 +117,7 @@ defineExpose({ reset });
             :class="{ 'is-invalid': touched.name && errors.name }"
             :placeholder="t('contact.namePlaceholder')"
             autocomplete="name"
+            :maxlength="FEEDBACK_LIMITS.name"
             required
             :aria-invalid="touched.name && errors.name ? 'true' : undefined"
             :aria-describedby="touched.name && errors.name ? nameErrorId : undefined"
@@ -127,7 +126,25 @@ defineExpose({ reset });
         </label>
 
         <label class="cform__field">
-          <span class="cform__label">{{ t("contact.email") }} <span aria-hidden="true">*</span></span>
+          <span class="cform__label">{{ t("contact.contact") }} <span aria-hidden="true">*</span></span>
+          <input
+            v-model="form.contact"
+            type="text"
+            class="cform__input"
+            :class="{ 'is-invalid': touched.contact && errors.contact }"
+            :placeholder="t('contact.contactPlaceholder')"
+            autocomplete="tel"
+            :maxlength="FEEDBACK_LIMITS.contact"
+            :aria-invalid="touched.contact && errors.contact ? 'true' : undefined"
+            :aria-describedby="touched.contact && errors.contact ? contactErrorId : undefined"
+          />
+          <span v-if="touched.contact && errors.contact" :id="contactErrorId" class="cform__field-error" role="alert">{{ t('contact.contactRequired') }}</span>
+        </label>
+      </div>
+
+      <div class="cform__row">
+        <label class="cform__field">
+          <span class="cform__label">{{ t("contact.email") }} · {{ t('contact.optional') }}</span>
           <input
             v-model="form.email"
             type="email"
@@ -135,23 +152,24 @@ defineExpose({ reset });
             :class="{ 'is-invalid': touched.email && errors.email }"
             :placeholder="t('contact.emailPlaceholder')"
             autocomplete="email"
-            required
+            :maxlength="FEEDBACK_LIMITS.email"
             :aria-invalid="touched.email && errors.email ? 'true' : undefined"
             :aria-describedby="touched.email && errors.email ? emailErrorId : undefined"
           />
           <span v-if="touched.email && errors.email" :id="emailErrorId" class="cform__field-error" role="alert">{{ t('contact.emailInvalid') }}</span>
         </label>
-      </div>
 
-      <label class="cform__field">
-        <span class="cform__label">{{ t("contact.subject") }} · {{ t('contact.optional') }}</span>
-        <input
-          v-model="form.subject"
-          type="text"
-          class="cform__input"
-          :placeholder="t('contact.subjectPlaceholder')"
-        />
-      </label>
+        <label class="cform__field">
+          <span class="cform__label">{{ t("contact.subject") }} · {{ t('contact.optional') }}</span>
+          <input
+            v-model="form.subject"
+            type="text"
+            class="cform__input"
+            :placeholder="t('contact.subjectPlaceholder')"
+            :maxlength="FEEDBACK_LIMITS.subject"
+          />
+        </label>
+      </div>
 
       <label class="cform__field">
         <span class="cform__label">{{ t("contact.message") }} · {{ t('contact.optional') }}</span>
@@ -160,6 +178,7 @@ defineExpose({ reset });
           rows="3"
           class="cform__input cform__textarea"
           :placeholder="t('contact.messagePlaceholder')"
+          :maxlength="FEEDBACK_LIMITS.message"
         />
       </label>
 
