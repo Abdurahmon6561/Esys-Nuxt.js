@@ -55,7 +55,7 @@
   },
   "homeStudio": {
     "title": "Studiya haqida",
-    "text": "Evolution Systems — Toşkentdagi veb-studiya. Saytlar, ilovalar va CRM tizimlarini konstruktorsiz, öz kodimizda yaratamiz: Laravel va Vue. Har bir loyiha ustida jamoa işlaydi, narx va muddatlarni şartnomada belgilaymiz, işga tuşirgandan keyin ham qöllab-quvvatlaymiz.",
+    "text": "Evolution Systems — Toşkentdagi veb-studiya. Saytlar, ilovalar va CRM tizimlarini şablonlarsiz, öz kodimizda yaratamiz: Laravel va Vue. Har bir loyiha ustida jamoa işlaydi, narx va muddatlarni şartnomada belgilaymiz, işga tuşirgandan keyin ham qöllab-quvvatlaymiz.",
     "link": "Studiya haqida batafsil"
   },
   "homeAbout": {

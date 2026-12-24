@@ -55,7 +55,7 @@
   },
   "homeStudio": {
     "title": "About the studio",
-    "text": "Evolution Systems is a web studio from Tashkent. We build websites, apps and CRM systems on our own code with Laravel and Vue, no site builders. A team works on every project, the price and timeline are fixed in the contract, and we stay on to support the project after launch.",
+    "text": "Evolution Systems is a web studio from Tashkent. We build websites, apps and CRM systems on our own code with Laravel and Vue, no templates. A team works on every project, the price and timeline are fixed in the contract, and we stay on to support the project after launch.",
     "link": "More about the studio"
   },
   "homeAbout": {
