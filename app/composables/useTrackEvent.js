@@ -8,6 +8,7 @@
 //   phone_click    - tel: link clicked
 //   email_click    - mailto: link clicked
 //   telegram_click - Telegram social link clicked
+//   product_click  - own product link clicked on the homepage (product id)
 //   converter_convert   - converter used (mode + text length bucket only)
 //   converter_copy      - converter result copied
 //   converter_download  - converter result downloaded

@@ -28,9 +28,34 @@
     "all_link": "All services",
     "error": "Failed to load services. Please refresh the page."
   },
+  "homeProducts": {
+    "title": "Our products",
+    "subtitle": "Alongside client projects, we build and run services of our own.",
+    "status": {
+      "live": "Live",
+      "soon": "In development"
+    },
+    "items": {
+      "mail": {
+        "name": "ESYS Mail",
+        "text": "Business email on your company domain: webmail, Outlook and Apple Mail, plus a mobile app for managing your mailbox. Pay in UZS, get support on Telegram.",
+        "note": "from 36,000 UZS per mailbox a month, billed annually",
+        "cta": "Go to esys.email"
+      },
+      "sites": {
+        "name": "ESYS Sites",
+        "text": "An AI website builder for small businesses: a simple site the owner puts together without a developer.",
+        "note": "Getting ready for launch",
+        "cta": "Ask about the launch"
+      }
+    },
+    "art": {
+      "prompt": "Coffee shop website"
+    }
+  },
   "homeStudio": {
     "title": "About the studio",
-    "text": "Evolution Systems is a web studio from Tashkent. We build websites, apps and CRM systems on our own code with Laravel and Vue, no site builders. A team works on every project, the price and timeline are fixed in the contract, and we stay on to support the project after launch.",
+    "text": "Evolution Systems is a web studio from Tashkent. We build websites, apps and CRM systems on our own code with Laravel and Vue, no templates. A team works on every project, the price and timeline are fixed in the contract, and we stay on to support the project after launch.",
     "link": "More about the studio"
   },
   "homeAbout": {
@@ -169,7 +194,8 @@
       "privacy": "Privacy",
       "services": "Services",
       "about": "About us",
-      "tools": "Tools"
+      "tools": "Tools",
+      "products": "Products"
     },
     "serviceLinks": {
       "websites": "Website development",

@@ -20,6 +20,7 @@ useHead({ titleTemplate: "%s" });
     <Hero />
     <Portfolio />
     <HomeServices />
+    <HomeProducts />
     <HomeStudio />
     <HomeAbout />
     <HomeProcess />
@@ -36,6 +37,7 @@ useHead({ titleTemplate: "%s" });
   .home-page :deep(.reviews) { padding-block: 3.5rem; }
   .home-page :deep(.habout__inner),
   .home-page :deep(.hservices__inner),
+  .home-page :deep(.hproducts__inner),
   .home-page :deep(.hprocess__inner) { padding-block: 3.5rem; }
 }
 </style>
