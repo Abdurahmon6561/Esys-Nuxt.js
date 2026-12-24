@@ -7,7 +7,9 @@ const meshColors = computed(() =>
     : ["#05050f", "#0a0a2e", "#13244a", "#1b3a6b"],
 );
 import { ref, onMounted, onBeforeUnmount } from "vue";
+import { LIVE_PRODUCTS, productUrl } from "~/utils/products";
 
+const { locale } = useI18n();
 const localePath = useLocalePath();
 // Reopens the cookie banner so consent can be changed or withdrawn.
 const cookieBannerOpen = useState("cookie-banner-open", () => false);
@@ -173,6 +175,26 @@ onBeforeUnmount(() => {
           >
             {{ $t(link.label) }}
           </NuxtLink>
+        </nav>
+      </div>
+
+      <!-- Own products -->
+      <div class="footer__services">
+        <h3 class="footer__services-title">{{ $t("footer.links.products") }}</h3>
+        <nav
+          class="footer__services-nav"
+          :aria-label="$t('footer.links.products')"
+        >
+          <a
+            v-for="product in LIVE_PRODUCTS"
+            :key="product.id"
+            :href="productUrl(product.id, locale)"
+            target="_blank"
+            rel="noopener"
+            class="footer__link"
+          >
+            {{ $t(`homeProducts.items.${product.id}.name`) }}
+          </a>
         </nav>
       </div>
 
