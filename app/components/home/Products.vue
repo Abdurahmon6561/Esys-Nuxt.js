@@ -23,8 +23,11 @@ const items = computed(() =>
         :subtitle="$t('homeProducts.subtitle')"
       />
 
-      <UiReveal tag="div" class="hproducts__grid">
+      <div class="hproducts__grid">
         <article v-for="item in items" :key="item.id" class="hproducts__card">
+          <div class="hproducts__art">
+            <HomeProductArt :kind="item.id" />
+          </div>
           <div class="hproducts__top">
             <h3 class="hproducts__name">
               {{ $t(`homeProducts.items.${item.id}.name`) }}
@@ -66,7 +69,7 @@ const items = computed(() =>
             {{ $t(`homeProducts.items.${item.id}.cta`) }}
           </button>
         </article>
-      </UiReveal>
+      </div>
     </div>
   </section>
 </template>
@@ -101,9 +104,20 @@ const items = computed(() =>
   align-items: flex-start;
   min-width: 0;
   padding: 2rem;
+  overflow: hidden;
   border-radius: 1.25rem;
   background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
   border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
+}
+
+/* Full-bleed stage: the drawing runs to the card edges. */
+.hproducts__art {
+  align-self: stretch;
+  margin: -2rem -2rem 2rem;
+  padding: 1.25rem 1.5rem;
+  overflow: hidden;
+  background: rgba(var(--c-deep-rgb), 0.12);
+  border-bottom: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
 .hproducts__top {
@@ -180,6 +194,11 @@ const items = computed(() =>
 @media (max-width: 640px) {
   .hproducts__card {
     padding: 1.5rem;
+  }
+
+  .hproducts__art {
+    margin: -1.5rem -1.5rem 1.5rem;
+    padding: 1rem;
   }
 }
 
