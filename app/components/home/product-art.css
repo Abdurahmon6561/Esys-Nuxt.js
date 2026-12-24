@@ -1,0 +1,392 @@
+/*
+ * Own-products illustrations: HomeProductArt and its two scenes.
+ * One drawing language for both: navy sheets lit from above, 1.5px hairlines,
+ * flat offset shadows, radial glows, one cyan accent. No SVG filters: the
+ * scroll scrub repaints the scene every frame, and blur would make each
+ * frame expensive.
+ */
+.product-art {
+  --pa-edge: rgba(var(--c-fg-rgb), calc(0.16 * var(--c-line-k, 1)));
+  --pa-dim: rgba(var(--c-fg-rgb), calc(0.24 * var(--c-line-k, 1)));
+  --pa-hi: color-mix(in srgb, var(--c-panel-2) 88%, var(--c-accent));
+  --pa-lo: var(--c-panel);
+  --pa-inside: color-mix(in srgb, var(--c-panel) 78%, rgb(var(--c-shadow-rgb)));
+  --pa-paper: var(--c-panel-2);
+  --pa-block: var(--c-panel-2);
+  --pa-cast: rgba(var(--c-shadow-rgb), 0.4);
+  --pa-ground: 0.6;
+  --pa-on-accent: var(--c-ground);
+  position: relative;
+}
+
+/* On paper the light comes from the same side: white on top, tint below. */
+html[data-theme="light"] .product-art {
+  --pa-hi: var(--c-panel);
+  --pa-lo: color-mix(in srgb, var(--c-panel-2) 88%, var(--c-accent));
+  --pa-inside: color-mix(in srgb, var(--c-panel) 86%, rgb(var(--c-shadow-rgb)));
+  --pa-paper: var(--c-panel);
+  --pa-cast: rgba(var(--c-shadow-rgb), 0.14);
+  --pa-ground: 0.26;
+}
+
+.product-art .pa-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* glows and flying parts may leave the canvas; the card clips them */
+  overflow: visible;
+}
+
+/* ── Gradient stops ── */
+.product-art .pa-stop-accent { stop-color: var(--c-accent); }
+.product-art .pa-stop-teal { stop-color: var(--c-teal-2); }
+.product-art .pa-stop-hi { stop-color: var(--pa-hi); }
+.product-art .pa-stop-lo { stop-color: var(--pa-lo); }
+.product-art .pa-stop-cast { stop-color: rgb(var(--c-shadow-rgb)); }
+.product-art .pa-stop-ground { stop-opacity: var(--pa-ground); }
+
+/* ── Shared parts ── */
+.product-art .pa-paper,
+.product-art .pa-chip-body {
+  fill: var(--pa-paper);
+  stroke: var(--pa-edge);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-cast {
+  fill: var(--pa-cast);
+}
+
+.product-art .pa-edge {
+  stroke: var(--pa-edge);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-line {
+  stroke: var(--pa-dim);
+  stroke-width: 3;
+}
+
+.product-art .pa-mark {
+  stroke: var(--c-accent);
+  stroke-width: 4;
+}
+
+.product-art .pa-title {
+  stroke: var(--c-ink);
+  stroke-width: 5.5;
+}
+
+/* light catching the top edge of a sheet */
+.product-art .pa-rim {
+  stroke-width: 1.5;
+}
+
+.product-art .pa-on-accent {
+  stroke: var(--pa-on-accent);
+  stroke-width: 1.8;
+}
+
+.product-art .pa-spark {
+  fill: var(--c-accent);
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ── Mail ── */
+.product-art .pa-trail {
+  stroke-width: 1.75;
+  stroke-dasharray: 1;
+}
+
+/* a short dash that travels the route while the scene idles */
+.product-art .pa-pulse {
+  stroke: var(--c-accent);
+  stroke-width: 3;
+  stroke-dasharray: 0.06 1;
+  stroke-dashoffset: 1.06;
+  opacity: 0;
+}
+
+/* from the point where the routes meet, down into the envelope */
+.product-art .pa-drop {
+  stroke: rgba(var(--c-accent-rgb), 0.55);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 5;
+  stroke-dashoffset: 7;
+}
+
+.product-art .pa-node-dot,
+.product-art .pa-chip-dot {
+  fill: var(--c-accent);
+}
+
+.product-art .pa-node-ring {
+  stroke: var(--c-accent);
+  stroke-width: 1.25;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.product-art .pa-chip-ring {
+  stroke: var(--pa-dim);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-chip-text {
+  fill: var(--c-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-art .pa-flap-open,
+.product-art .pa-env-back {
+  fill: var(--pa-inside);
+  stroke: var(--pa-edge);
+  stroke-width: 1.5;
+}
+
+/* the finished picture is a sealed envelope: the raised flap is motion-only */
+.product-art .pa-flap-open {
+  opacity: 0;
+}
+
+.product-art .pa-env-front,
+.product-art .pa-flap-top {
+  stroke: var(--pa-edge);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-seal-rim {
+  stroke: rgba(var(--c-accent-rgb), 0.45);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-seal-mark {
+  stroke: var(--pa-on-accent);
+  stroke-width: 3.2;
+}
+
+.product-art .pa-burst {
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+/* ── Sites ── */
+.product-art .pa-window {
+  fill: var(--c-panel);
+  stroke: var(--pa-edge);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-chrome {
+  fill: rgba(var(--c-fg-rgb), 0.05);
+}
+
+.product-art .pa-dot {
+  fill: var(--pa-dim);
+}
+
+.product-art .pa-address {
+  fill: rgba(var(--c-fg-rgb), 0.08);
+}
+
+.product-art .pa-live {
+  fill: var(--c-ok);
+}
+
+.product-art .pa-domain {
+  fill: var(--c-ink-2);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.product-art .pa-ripple,
+.product-art .pa-send-ring {
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.product-art .pa-shine {
+  opacity: 0;
+}
+
+.product-art .pa-slot {
+  stroke: var(--pa-dim);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 5;
+}
+
+.product-art .pa-slot--add {
+  stroke: rgba(var(--c-accent-rgb), 0.75);
+}
+
+.product-art .pa-plus {
+  stroke: var(--c-accent);
+  stroke-width: 2;
+}
+
+.product-art .pa-block .pa-paper {
+  fill: var(--pa-block);
+}
+
+/* a block is charged with accent while it flies and cools down on landing */
+.product-art .pa-flash {
+  fill: rgba(var(--c-accent-rgb), 0.22);
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.product-art .pa-button,
+.product-art .pa-ai-star {
+  fill: var(--c-accent);
+}
+
+.product-art .pa-icon {
+  fill: rgba(var(--c-accent-rgb), 0.32);
+}
+
+.product-art .pa-cup {
+  fill: var(--pa-block);
+  stroke: var(--c-ink);
+  stroke-width: 1.8;
+}
+
+.product-art .pa-cup-line {
+  stroke: var(--c-ink);
+  stroke-width: 1.8;
+}
+
+.product-art .pa-wisp {
+  stroke: var(--c-accent);
+  stroke-width: 1.8;
+  opacity: 0.9;
+}
+
+.product-art .pa-bar {
+  fill: var(--c-panel);
+  stroke-width: 1.5;
+}
+
+.product-art .pa-prompt-text {
+  fill: var(--c-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.product-art .pa-caret {
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.product-art .pa-ai {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.product-art .pa-cursor-arrow {
+  fill: var(--c-strong);
+  stroke: var(--c-ground);
+  stroke-width: 1.5;
+}
+
+/*
+ * ── Motion ──
+ * Scroll assembly is GSAP's (utils/productArt.js). CSS owns two things that
+ * never touch a GSAP-driven element: the pointer shift of whole layers and
+ * the idle loops.
+ */
+.product-art .pa-ground {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* --px / --py come from usePointerShift on the card; --k is the layer depth */
+  .product-art .pa-depth {
+    transform: translate(
+      calc(var(--px, 0) * var(--k) * 1px),
+      calc(var(--py, 0) * var(--k) * 1px)
+    );
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /*
+   * Idle loops exist only on a scene that is assembled and on screen
+   * (.is-idle). Each starts from the resting pose, and taking the class away
+   * drops the animation, so a part snaps back to rest instead of freezing
+   * mid-loop over a scene that is being scrubbed apart.
+   */
+  .product-art.is-idle .pa-bob { animation: pa-bob 5.2s ease-in-out infinite; }
+  .product-art.is-idle .pa-ground { animation: pa-ground 5.2s ease-in-out infinite; }
+  .product-art.is-idle .pa-breathe { animation: pa-breathe 3.4s ease-in-out infinite; }
+  .product-art.is-idle .pa-add { animation: pa-breathe 2.6s ease-in-out infinite; }
+  .product-art.is-idle .pa-node-ring { animation: pa-ping 1.6s ease-out infinite; }
+  .product-art.is-idle .pa-drop { animation: pa-flow 0.9s linear infinite; }
+  .product-art.is-idle .pa-ai { animation: pa-ai 3.2s ease-in-out infinite; }
+  .product-art.is-idle .pa-spark {
+    animation: pa-twinkle 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0) * 0.9s);
+  }
+  .product-art.is-idle .pa-wisp {
+    animation: pa-steam 3s ease-in-out infinite;
+    animation-delay: calc(var(--d, 0) * 1.3s);
+  }
+  /* one pulse reaches the envelope every 0.8s, address by address */
+  .product-art.is-idle .pa-pulse {
+    animation: pa-pulse 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite backwards;
+    animation-delay: calc(var(--d, 0) * 0.8s);
+  }
+}
+
+@keyframes pa-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes pa-ground {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.9); opacity: 0.7; }
+}
+
+@keyframes pa-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pa-ping {
+  0% { transform: scale(1); opacity: 0.45; }
+  75%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes pa-flow {
+  0% { stroke-dashoffset: 7; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes pa-ai {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(0.8) rotate(20deg); }
+}
+
+@keyframes pa-twinkle {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(0.45); opacity: 0.3; }
+}
+
+@keyframes pa-steam {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-3px); opacity: 0.25; }
+}
+
+@keyframes pa-pulse {
+  0% { stroke-dashoffset: 1.06; opacity: 0; }
+  10%, 55% { opacity: 1; }
+  65%, 100% { stroke-dashoffset: 0.06; opacity: 0; }
+}

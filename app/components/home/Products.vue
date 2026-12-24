@@ -6,6 +6,8 @@ import { PRODUCTS, productUrl } from "~/utils/products";
 const { locale } = useI18n();
 const { open: openContact } = useContactModal();
 const track = useTrackEvent();
+// Layers of the card illustration lean toward the mouse (product-art.css).
+const { onPointerMove, onPointerLeave } = usePointerShift();
 
 const items = computed(() =>
   PRODUCTS.map((product) => ({
@@ -24,7 +26,13 @@ const items = computed(() =>
       />
 
       <div class="hproducts__grid">
-        <article v-for="item in items" :key="item.id" class="hproducts__card">
+        <article
+          v-for="item in items"
+          :key="item.id"
+          class="hproducts__card"
+          @pointermove="onPointerMove"
+          @pointerleave="onPointerLeave"
+        >
           <div class="hproducts__art">
             <HomeProductArt :kind="item.id" />
           </div>
@@ -110,14 +118,28 @@ const items = computed(() =>
   border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
 }
 
-/* Full-bleed stage: the drawing runs to the card edges. */
+/* Full-bleed stage: the drawing runs to the card edges. Behind it, light
+   rises from the bottom edge and a dot grid fades out toward the sides. */
 .hproducts__art {
+  position: relative;
   align-self: stretch;
   margin: -2rem -2rem 2rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.25rem 1.5rem 1rem;
   overflow: hidden;
-  background: rgba(var(--c-deep-rgb), 0.12);
+  background:
+    radial-gradient(85% 60% at 50% 108%, rgba(var(--c-accent-rgb), 0.16), transparent 72%),
+    rgba(var(--c-deep-rgb), 0.12);
   border-bottom: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
+}
+
+.hproducts__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(var(--c-fg-rgb), 0.18) 1px, transparent 1.5px) center / 22px 22px;
+  -webkit-mask-image: radial-gradient(80% 85% at 50% 45%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(80% 85% at 50% 45%, #000 15%, transparent 78%);
+  pointer-events: none;
 }
 
 .hproducts__top {

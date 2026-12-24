@@ -191,7 +191,7 @@ html[data-theme="light"] {
  * winning (their :hover selectors are more specific).
  */
 html[data-theme="light"]
-  :is(.card, .hservices__card, .hprocess__timeline-wrap, .faq__item, .faq__details,
+  :is(.card, .hservices__card, .hproducts__card, .hprocess__timeline-wrap, .faq__item, .faq__details,
       .scard, .ucard, .value, .tool, .review, .contact__info-item, .compare__card,
       .contact__form-card, .results__item, .case__review, .case__contact) {
   box-shadow:

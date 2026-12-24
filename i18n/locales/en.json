@@ -48,6 +48,9 @@
         "note": "Getting ready for launch",
         "cta": "Ask about the launch"
       }
+    },
+    "art": {
+      "prompt": "Coffee shop website"
     }
   },
   "homeStudio": {
