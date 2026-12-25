@@ -557,6 +557,23 @@ useHead(() => ({
   text-underline-offset: 2px;
 }
 
+.case__text :deep(figure) {
+  margin: 2rem 0;
+}
+
+.case__text :deep(figure img) {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.case__text :deep(figcaption) {
+  margin-top: 0.75rem;
+  color: var(--c-ink-4);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
 .case__text :deep(img) {
   max-width: 100%;
   height: auto;
