@@ -567,6 +567,18 @@ useHead(() => ({
   margin: 0;
 }
 
+/* several images in one figure (phone screens, before/after): a row that wraps to two on phones */
+.case__text :deep(figure:has(> img + img)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 40%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.case__text :deep(figure > figcaption) {
+  grid-column: 1 / -1;
+}
+
 .case__text :deep(figcaption) {
   margin-top: 0.75rem;
   color: var(--c-ink-4);
