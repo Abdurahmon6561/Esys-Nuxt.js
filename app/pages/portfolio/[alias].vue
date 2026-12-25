@@ -567,16 +567,23 @@ useHead(() => ({
   margin: 0;
 }
 
-/* several images in one figure (phone screens, before/after): a row that wraps to two on phones */
+/* several images in one figure (phone screens, before/after) share one row, caption below */
 .case__text :deep(figure:has(> img + img)) {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 40%), 1fr));
-  gap: 1rem;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  align-items: flex-start;
 }
 
-.case__text :deep(figure > figcaption) {
-  grid-column: 1 / -1;
+.case__text :deep(figure > img + img),
+.case__text :deep(figure > img:has(+ img)) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.case__text :deep(figure:has(> img + img) > figcaption) {
+  flex: 0 0 100%;
+  margin-top: 0;
 }
 
 .case__text :deep(figcaption) {
