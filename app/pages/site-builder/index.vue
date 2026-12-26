@@ -255,7 +255,8 @@ useHead(() => ({
 <style scoped>
 /* Hero */
 .sb-hero {
-  padding-block: 6.5rem 3.5rem;
+  /* Air under the pinned menu: more on a tall screen, less where the example would leave the first view. */
+  padding-block: clamp(8rem, 16svh, 11rem) 3.5rem;
 }
 
 /* The title on one side, what to do about it on the other; the example takes the full width below. */
