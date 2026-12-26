@@ -18,7 +18,7 @@ const GUIDES = [
 const { t, tm, rt, locale } = useI18n();
 const localePath = useLocalePath();
 const siteUrl = useRuntimeConfig().public.siteUrl || "https://esys.pro";
-const ogImage = computed(() => `${siteUrl}/images/site-builder/og-${locale.value}.jpg`);
+const ogImage = computed(() => `${siteUrl}/images/site-builder/og-${locale.value}.jpg?v=2`);
 
 const list = (key) => tm(key).map((item) => rt(item));
 const included = computed(() =>
@@ -112,7 +112,7 @@ useHead(() => ({
       key: "site-builder-example",
       rel: "preload",
       as: "image",
-      href: exampleImage(SITE_BUILDER_EXAMPLES[defaultExample(locale.value)].id, "page"),
+      href: exampleImage(SITE_BUILDER_EXAMPLES[defaultExample(locale.value)].id, "desktop"),
       media: "(min-width: 1101px)",
       fetchpriority: "high",
     },
@@ -123,27 +123,29 @@ useHead(() => ({
 
 <template>
   <main class="sb">
-    <section class="sb-inner sb-hero">
-      <div>
+    <section class="sb-hero">
+      <div class="sb-hero__copy">
         <h1 class="sb-hero__title">{{ $t("siteBuilder.hero.title") }}</h1>
-        <p class="sb-hero__text">{{ $t("siteBuilder.hero.text") }}</p>
-        <div class="sb-hero__actions">
-          <a href="#early-access" class="sb-btn" @click="jump($event, 'early-access', true)">
-            {{ $t("siteBuilder.hero.cta") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m12 5 7 7-7 7" />
-            </svg>
-          </a>
-          <a href="#how" class="sb-hero__how" @click="jump($event, 'how')">
-            {{ $t("siteBuilder.hero.how") }}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 5v14" />
-              <path d="m19 12-7 7-7-7" />
-            </svg>
-          </a>
+        <div>
+          <p class="sb-hero__text">{{ $t("siteBuilder.hero.text") }}</p>
+          <div class="sb-hero__actions">
+            <a href="#early-access" class="sb-btn" @click="jump($event, 'early-access', true)">
+              {{ $t("siteBuilder.hero.cta") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#how" class="sb-hero__how" @click="jump($event, 'how')">
+              {{ $t("siteBuilder.hero.how") }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+          <p class="sb-hero__note">{{ $t("siteBuilder.hero.note") }}</p>
         </div>
-        <p class="sb-hero__note">{{ $t("siteBuilder.hero.note") }}</p>
       </div>
       <SiteBuilderDemo class="sb-hero__demo" />
     </section>
@@ -253,11 +255,17 @@ useHead(() => ({
 <style scoped>
 /* Hero */
 .sb-hero {
+  padding-block: 6.5rem 3.5rem;
+}
+
+/* The title on one side, what to do about it on the other; the example takes the full width below. */
+.sb-hero__copy {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 3rem;
-  align-items: center;
-  padding-block: 8rem 3.5rem;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: start;
+  width: min(100% - 3rem, 84rem); /* as wide as the example below */
+  margin-inline: auto;
 }
 
 .sb-hero__title {
@@ -272,7 +280,7 @@ useHead(() => ({
 
 .sb-hero__text {
   max-width: 46ch;
-  margin: 1.5rem 0 0;
+  margin: 0.375rem 0 0;
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--c-ink-1);
@@ -283,8 +291,8 @@ useHead(() => ({
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem 1.5rem;
-  margin-top: 2rem;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
 }
 
 .sb-hero__how {
@@ -314,9 +322,9 @@ useHead(() => ({
 }
 
 .sb-hero__note {
-  max-width: 44ch;
-  margin: 1.25rem 0 0;
-  font-size: 0.9375rem;
+  max-width: 58ch;
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--c-ink-2);
 }
@@ -510,15 +518,14 @@ useHead(() => ({
   padding-bottom: 7rem;
 }
 
-@media (max-width: 1100px) {
-  .sb-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
-    padding-block: 7.5rem 2.5rem;
-  }
+.sb-hero__demo {
+  margin-top: 2.5rem;
+}
 
-  .sb-hero__demo {
-    max-width: 40rem;
+@media (max-width: 900px) {
+  .sb-hero__copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 }
 

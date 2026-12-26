@@ -36,9 +36,9 @@ test("titles keep the brand suffix and descriptions fit a search snippet", () =>
   }
 });
 
-test("every example has its three images and its texts in every locale", () => {
+test("every example has its images and its texts in every locale", () => {
   for (const { id, rows } of SITE_BUILDER_EXAMPLES) {
-    for (const part of ["page", "top", "bar"]) {
+    for (const part of ["page", "top", "bar", "desktop"]) {
       assert.ok(existsSync(new URL(`../public${exampleImage(id, part)}`, import.meta.url)), `${id}-${part}`);
     }
     for (const locale of ["ru", "uz", "en"]) {

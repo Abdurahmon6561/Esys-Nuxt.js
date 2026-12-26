@@ -1,6 +1,6 @@
 <script setup>
 // The page's one demonstration: what an owner answered next to the site the
-// builder made from it. Choosing an answer scrolls the phone to the section it
+// builder made from it, on a stage in the colour of that site. Choosing an answer scrolls the phone to the section it
 // became and dims the rest. The server renders the first example complete;
 // scripts add the opening tour, the hover preview and the other examples.
 // On a narrow screen the answers are shown one at a time with a stepper, so
@@ -19,6 +19,7 @@ const TOUR_DELAY = 400;
 const TOUR_STEP = 950;
 const SERVICES_SHOWN = 3;
 const PARTS = ["page", "top", "bar"];
+const WIDE = "(min-width: 1101px)"; // where the computer is shown, see the styles
 
 const { t, locale } = useI18n();
 const uid = useId();
@@ -67,6 +68,11 @@ const rows = computed(() =>
     view: sectionView(example.value, row.target),
   })),
 );
+const stage = computed(() => ({
+  "--sbd-field": example.value.stage.field,
+  "--sbd-ink": example.value.stage.ink,
+  "--sbd-mark": example.value.stage.mark,
+}));
 const view = computed(() => rows.value[active.value].view);
 const percent = (share) => `${(share * 100).toFixed(2)}%`;
 
@@ -117,7 +123,8 @@ const loadImage = (src) =>
   });
 
 const loadExample = async (id) => {
-  const loaded = await Promise.all(PARTS.map((part) => loadImage(exampleImage(id, part))));
+  const parts = window.matchMedia(WIDE).matches ? [...PARTS, "desktop"] : PARTS;
+  const loaded = await Promise.all(parts.map((part) => loadImage(exampleImage(id, part))));
   return loaded.every(Boolean);
 };
 
@@ -180,8 +187,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="sbd" :class="{ 'is-live': live }" @pointerdown="stopTour" @keydown="stopTour">
-    <div class="sbd__side">
+  <div class="sbd" :class="{ 'is-live': live }" :style="stage" @pointerdown="stopTour" @keydown="stopTour">
+    <div class="sbd__head">
       <div class="sbd__tabs" role="tablist" :aria-label="t('siteBuilder.demo.examples')" @pointerenter="warmUp">
         <button
           v-for="(item, index) in SITE_BUILDER_EXAMPLES"
@@ -203,6 +210,9 @@ onBeforeUnmount(() => {
       </div>
       <p class="sbd__small">{{ t("siteBuilder.demo.disclosure") }}</p>
 
+    </div>
+
+    <div class="sbd__body">
       <div
         :id="`${uid}-brief`"
         class="sbd__brief"
@@ -242,222 +252,308 @@ onBeforeUnmount(() => {
             </svg>
           </button>
         </div>
+        <p v-if="failed" class="sbd__small sbd__small--failed" role="status">{{ t("siteBuilder.demo.failed") }}</p>
       </div>
-      <p v-if="failed" class="sbd__small sbd__small--failed" role="status">{{ t("siteBuilder.demo.failed") }}</p>
-    </div>
 
-    <figure :id="`${uid}-phone`" ref="phone" class="sbd__phone">
-      <div class="sbd__device">
-        <div class="sbd__screen" :class="{ 'is-busy': busy }">
-          <div :key="example.id" class="sbd__site" :class="{ 'is-redrawn': redrawn }">
-            <div class="sbd__page" :style="{ '--pan': view.pan.toFixed(4) }">
-              <img
-                :src="exampleImage(example.id, 'page')"
-                :alt="t(`siteBuilder.demo.alt.${example.id}`)"
-                :width="example.image.width"
-                :height="example.image.height"
-                decoding="async"
-              >
-              <!-- The section an answer became stays lit; the page above and below it dims. -->
-              <span v-if="lit" :key="active" class="sbd__focus">
-                <span class="sbd__shade" :style="{ top: 0, height: percent(view.top) }" />
-                <span class="sbd__shade" :style="{ top: percent(view.top + view.size), bottom: 0 }" />
-                <span class="sbd__ring" :style="{ top: percent(view.top), height: percent(view.size) }" />
-              </span>
-            </div>
-            <img class="sbd__top" :src="exampleImage(example.id, 'top')" alt="" width="600" height="108" decoding="async">
-            <img class="sbd__bar" :src="exampleImage(example.id, 'bar')" alt="" width="600" height="113" decoding="async">
+      <figure :id="`${uid}-phone`" ref="phone" class="sbd__show">
+        <div class="sbd__window" :class="{ 'is-busy': busy }">
+          <p class="sbd__address" aria-hidden="true">{{ example.address }}</p>
+          <div :key="example.id" class="sbd__view" :class="{ 'is-redrawn': redrawn }">
+            <!-- Lazy, so that a narrow screen, where the window is hidden, does not load it. -->
+            <img
+              :src="exampleImage(example.id, 'desktop')"
+              alt=""
+              width="1280"
+              height="860"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
         </div>
-      </div>
-      <figcaption class="sbd__small">{{ t("siteBuilder.demo.result") }}</figcaption>
-    </figure>
-  </div>
+        <div class="sbd__device">
+          <div class="sbd__screen" :class="{ 'is-busy': busy }">
+            <div :key="example.id" class="sbd__site" :class="{ 'is-redrawn': redrawn }">
+              <div class="sbd__page" :style="{ '--pan': view.pan.toFixed(4) }">
+                <img
+                  :src="exampleImage(example.id, 'page')"
+                  :alt="t(`siteBuilder.demo.alt.${example.id}`)"
+                  :width="example.image.width"
+                  :height="example.image.height"
+                  decoding="async"
+                >
+                <!-- The section an answer became stays lit; the page above and below it dims. -->
+                <span v-if="lit" :key="active" class="sbd__focus">
+                  <span class="sbd__shade" :style="{ top: 0, height: percent(view.top) }" />
+                  <span class="sbd__shade" :style="{ top: percent(view.top + view.size), bottom: 0 }" />
+                  <span class="sbd__ring" :style="{ top: percent(view.top), height: percent(view.size) }" />
+                </span>
+              </div>
+              <img class="sbd__top" :src="exampleImage(example.id, 'top')" alt="" width="600" height="108" decoding="async">
+              <img class="sbd__bar" :src="exampleImage(example.id, 'bar')" alt="" width="600" height="113" decoding="async">
+            </div>
+          </div>
+        </div>
+        <figcaption class="sbd__caption">{{ t("siteBuilder.demo.result") }}</figcaption>
+      </figure>
+    </div>
+    </div>
 </template>
 
 <style scoped>
+/* The stage wears the colour of the site it shows, so nothing here follows the page theme. */
 .sbd {
-  /* Drawn over screenshots, so these three do not follow the page theme. */
-  --sbd-mark: #46e6e1;
+  --sbd-soft: color-mix(in srgb, var(--sbd-ink) 82%, var(--sbd-field));
+  --sbd-line: color-mix(in srgb, var(--sbd-ink) 32%, transparent);
+  --sbd-paper: #ffffff;
+  --sbd-paper-ink: #10151f;
+  --sbd-paper-soft: #4a5468;
   --sbd-shade: rgba(5, 5, 26, 0.56);
-  --sbd-bezel: #0c1226;
+  --sbd-bezel: #0b0d12;
+  --sbd-drop: 0 1.75rem 3rem -1rem rgba(6, 8, 16, 0.5);
   --sbd-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 1.5rem;
-  align-items: center;
-  min-width: 0;
+  box-sizing: border-box;
+  width: min(100% - 3rem, 84rem);
+  margin-inline: auto;
+  padding: 1.5rem 2rem 2.25rem;
+  border-radius: 2rem;
+  background: var(--sbd-field);
+  color: var(--sbd-ink);
+  transition: background-color 0.6s var(--sbd-ease), color 0.3s ease;
 }
 
-.sbd__side {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
+.sbd__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
 }
 
 .sbd__small {
   margin: 0;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--c-ink-2);
+  color: var(--sbd-soft);
   text-wrap: pretty;
 }
 
 .sbd__small--failed {
-  color: var(--c-danger);
+  padding: 0.75rem 1rem;
+  color: var(--sbd-ink);
+  font-weight: 600;
 }
 
-/* Examples: two by two, so all four are in view at any width */
+/* Examples */
 .sbd__tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+  margin-left: -1rem;
 }
 
 .sbd__tab {
   min-width: 0;
   min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid rgba(var(--c-fg-rgb), calc(0.16 * var(--c-line-k)));
+  padding: 0.5rem 1rem;
+  border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--c-ink-1);
+  color: var(--sbd-soft);
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sbd__tab:hover {
-  border-color: rgba(var(--c-fg-rgb), calc(0.34 * var(--c-line-k)));
-  color: var(--c-strong);
+  color: var(--sbd-ink);
+  background: color-mix(in srgb, var(--sbd-ink) 10%, transparent);
 }
 
 .sbd__tab.is-selected {
-  border-color: rgba(var(--c-accent-rgb), 0.7);
-  background: rgba(var(--c-accent-rgb), 0.12);
-  color: var(--c-strong);
+  background: var(--sbd-ink);
+  color: var(--sbd-field);
 }
 
 .sbd__tab:focus-visible,
 .sbd__row:focus-visible,
 .sbd__step:focus-visible {
-  outline: 2px solid var(--c-accent);
+  outline: 2px solid var(--sbd-ink);
   outline-offset: 2px;
 }
 
-/* Answers */
+.sbd__body {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* Answers: the chosen one lies on paper in full, the others keep to one line */
 .sbd__brief {
+  align-self: start;
   min-width: 0;
-  padding: 0.5rem;
-  border: 1px solid rgba(var(--c-fg-rgb), calc(0.08 * var(--c-line-k)));
-  border-radius: 1.25rem;
-  background: rgba(var(--c-card-rgb), calc(0.38 + var(--c-card-boost)));
 }
 
 .sbd__title,
 .sbd__hint {
   margin: 0;
-  padding-inline: 0.875rem;
-  font-size: 0.8125rem;
   line-height: 1.45;
 }
 
 .sbd__title {
-  padding-top: 0.625rem;
+  font-size: 1.125rem;
   font-weight: 600;
-  color: var(--c-ink);
 }
 
 .sbd__hint {
-  padding-block: 0.125rem 0.625rem;
-  color: var(--c-ink-2);
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--sbd-soft);
 }
 
 .sbd__rows {
   display: grid;
-  gap: 0.125rem;
-  margin: 0;
+  gap: 0.25rem;
+  margin: 1rem -1rem 0;
   padding: 0;
   list-style: none;
 }
 
+.sbd__rows li {
+  min-width: 0;
+}
+
 .sbd__row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  gap: 0.25rem;
+  gap: 0.125rem;
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid transparent;
-  border-radius: 0.875rem;
+  padding: 0.625rem 1rem;
+  border: 0;
+  border-radius: 1rem;
   background: none;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .sbd__row:hover {
-  background: rgba(var(--c-fg-rgb), 0.04);
-}
-
-.sbd__row.is-lit {
-  border-color: rgba(var(--c-accent-rgb), 0.5);
-  background: rgba(var(--c-accent-rgb), 0.1);
+  background: color-mix(in srgb, var(--sbd-ink) 10%, transparent);
 }
 
 .sbd__question {
   font-size: 0.8125rem;
-  line-height: 1.35;
-  color: var(--c-ink-2);
-  transition: color 0.2s ease;
-}
-
-.sbd__row.is-lit .sbd__question {
-  color: var(--c-accent);
+  line-height: 1.4;
+  color: var(--sbd-soft);
 }
 
 .sbd__answer {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.125rem;
+  min-width: 0;
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.4;
-  color: var(--c-ink);
   overflow-wrap: anywhere;
+}
+
+.sbd.is-live .sbd__row:not(.is-active) .sbd__answer span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sbd.is-live .sbd__row:not(.is-active) .sbd__answer span + span {
+  display: none;
+}
+
+.sbd.is-live .sbd__row.is-active {
+  padding-block: 0.875rem;
+  background: var(--sbd-paper);
+  color: var(--sbd-paper-ink);
+  box-shadow: 0 1rem 1.75rem -1rem rgba(6, 8, 16, 0.45);
+}
+
+.sbd.is-live .sbd__row.is-active .sbd__question {
+  color: var(--sbd-paper-soft);
 }
 
 .sbd__stepper {
   display: none;
 }
 
-/* Phone */
-.sbd__phone {
+/* The site on a computer, and on the phone in front of it */
+.sbd__show {
   display: grid;
-  justify-items: center;
-  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  min-width: 0;
   margin: 0;
 }
 
-.sbd__device {
-  width: clamp(15rem, 21vw, 17rem);
-  padding: 0.5rem;
-  border-radius: 2.25rem;
+.sbd__window {
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
   background: var(--sbd-bezel);
-  box-shadow:
-    0 0 0 1px rgba(var(--c-fg-rgb), calc(0.16 * var(--c-line-k))),
-    0 2.5rem 3.5rem -2rem rgba(var(--c-shadow-rgb), calc(0.8 * var(--c-shadow-k)));
+  box-shadow: var(--sbd-drop);
+}
+
+.sbd__address {
+  margin: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #c9ced8;
+}
+
+.sbd__view {
+  aspect-ratio: 1280 / 860;
+  overflow: hidden;
+  background: #fff;
+}
+
+.sbd__view img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity 0.2s ease 0.15s;
+}
+
+.sbd__device {
+  position: relative;
+  width: clamp(14rem, 17.5vw, 15.5rem);
+  margin-left: -5rem;
+  padding: 0.4375rem;
+  border-radius: 2.125rem;
+  background: var(--sbd-bezel);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), var(--sbd-drop);
+}
+
+.sbd__caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .sbd__screen {
   position: relative;
   aspect-ratio: 360 / 760;
   overflow: hidden;
-  border-radius: 1.75rem;
+  border-radius: 1.6875rem;
   background: #fff;
   isolation: isolate;
 }
@@ -469,11 +565,12 @@ onBeforeUnmount(() => {
 }
 
 /* The next example is loading: the current one steps back until it arrives. */
-.sbd__screen.is-busy .sbd__site {
+.sbd__screen.is-busy .sbd__site,
+.sbd__window.is-busy img {
   opacity: 0.55;
 }
 
-.sbd__site.is-redrawn {
+.is-redrawn {
   animation: sbd-draw 0.7s var(--sbd-ease) both;
 }
 
@@ -545,29 +642,69 @@ onBeforeUnmount(() => {
   }
 }
 
+/* The computer needs room: below this the phone alone shows the site. Keep in step with WIDE. */
+@media (max-width: 1100px) {
+  .sbd__window {
+    display: none;
+  }
+
+  .sbd__show {
+    grid-template-columns: auto;
+    justify-content: center;
+  }
+
+  .sbd__device {
+    width: 16.5rem;
+    margin-left: 0;
+  }
+
+  .sbd__body {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
 @media (max-width: 640px) {
   .sbd {
+    width: calc(100% - 1.5rem);
+    padding: 1rem 1rem 1.75rem;
+    border-radius: 1.5rem;
+  }
+
+  /* Two by two, so all four are in view */
+  .sbd__tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .sbd__small {
+    padding-inline: 0.25rem;
+  }
+
+  .sbd__body {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .sbd__title,
+  .sbd__hint {
+    padding-inline: 0.25rem;
+  }
+
+  .sbd__rows {
+    margin: 0.75rem 0 0;
   }
 
   /* With scripts running: one answer at a time, and the space of the longest
      one is kept so the phone does not jump. Without them every answer stays open. */
   .sbd.is-live .sbd__row {
-    min-height: 8.75rem;
+    min-height: 8.5rem;
   }
 
   .sbd.is-live .sbd__row:not(.is-active) {
     display: none;
-  }
-
-  .sbd.is-live .sbd__row.is-lit,
-  .sbd.is-live .sbd__row:hover {
-    border-color: transparent;
-    background: none;
-  }
-
-  .sbd.is-live .sbd__row .sbd__question {
-    color: var(--c-accent);
   }
 
   .sbd.is-live .sbd__stepper {
@@ -575,7 +712,7 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0 0.375rem 0.25rem;
+    margin-top: 0.75rem;
   }
 
   .sbd__step {
@@ -583,15 +720,15 @@ onBeforeUnmount(() => {
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid rgba(var(--c-fg-rgb), calc(0.16 * var(--c-line-k)));
+    border: 1px solid var(--sbd-line);
     border-radius: 50%;
     background: none;
-    color: var(--c-ink);
+    color: var(--sbd-ink);
     cursor: pointer;
   }
 
   .sbd__step:active {
-    background: rgba(var(--c-accent-rgb), 0.14);
+    background: color-mix(in srgb, var(--sbd-ink) 14%, transparent);
   }
 
   .sbd__step svg {
@@ -602,7 +739,6 @@ onBeforeUnmount(() => {
   .sbd__count {
     font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--c-ink-2);
     font-variant-numeric: tabular-nums;
   }
 
@@ -612,15 +748,16 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sbd,
   .sbd__tab,
   .sbd__row,
-  .sbd__question,
   .sbd__site,
+  .sbd__view img,
   .sbd__page {
     transition: none;
   }
 
-  .sbd__site.is-redrawn,
+  .is-redrawn,
   .sbd__focus {
     animation: none;
   }

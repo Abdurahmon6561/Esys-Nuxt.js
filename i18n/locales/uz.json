@@ -1320,7 +1320,7 @@
       "examples": "Sayt namunalari",
       "brief": "«{name}» egasining javoblari",
       "result": "Konstruktor yiğgan sayt",
-      "disclosure": "Kompaniyalar öylab topilgan, anketalar va saytlar haqiqiy.",
+      "disclosure": "Kompaniyalar va fotosuratlar öylab topilgan, saytlar konstruktorda yiğilgan.",
       "hint": "Javobni tanlang: telefon uning saytda nimaga aylanganini körsatadi.",
       "language": {
         "ru": "rus tilida",
