@@ -15,6 +15,13 @@ test("never on the SEO checker: the tool has its own call to action", () => {
   }
 });
 
+test("never on the site builder landing: the bubble covered its demonstration", () => {
+  for (const path of ["/site-builder", "/uz/site-builder/", "/en/site-builder"]) {
+    assert.equal(shouldShowConsultantInvite({ ...base, path }), false, path);
+  }
+  assert.equal(shouldShowConsultantInvite({ ...base, path: "/site-builder/report" }), true);
+});
+
 test("not while the visitor is typing", () => {
   for (const focusedTag of ["INPUT", "TEXTAREA", "SELECT"]) {
     assert.equal(shouldShowConsultantInvite({ ...base, focusedTag }), false, focusedTag);

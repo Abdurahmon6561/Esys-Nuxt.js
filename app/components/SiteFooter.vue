@@ -7,10 +7,14 @@ const meshColors = computed(() =>
     : ["#05050f", "#0a0a2e", "#13244a", "#1b3a6b"],
 );
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { LIVE_PRODUCTS, productUrl } from "~/utils/products";
+import { FOOTER_PRODUCTS, productUrl } from "~/utils/products";
 
 const { locale } = useI18n();
 const localePath = useLocalePath();
+// A page that ends with its own call to action (route meta `footerCta: false`)
+// is not followed by the studio's one.
+const route = useRoute();
+const showCta = computed(() => route.meta.footerCta !== false);
 // Reopens the cookie banner so consent can be changed or withdrawn.
 const cookieBannerOpen = useState("cookie-banner-open", () => false);
 const openCookieSettings = () => {
@@ -126,7 +130,7 @@ onBeforeUnmount(() => {
 
     <div class="footer__inner">
       <!-- CTA scene -->
-      <div class="footer__cta">
+      <div v-if="showCta" class="footer__cta">
         <p class="footer__eyebrow">{{ $t("footer.ctaEyebrow") }}</p>
         <h2 class="footer__prompt">{{ $t("footer.prompt") }}</h2>
         <div class="footer__actions">
@@ -185,16 +189,20 @@ onBeforeUnmount(() => {
           class="footer__services-nav"
           :aria-label="$t('footer.links.products')"
         >
-          <a
-            v-for="product in LIVE_PRODUCTS"
-            :key="product.id"
-            :href="productUrl(product.id, locale)"
-            target="_blank"
-            rel="noopener"
-            class="footer__link"
-          >
-            {{ $t(`homeProducts.items.${product.id}.name`) }}
-          </a>
+          <template v-for="product in FOOTER_PRODUCTS" :key="product.id">
+            <a
+              v-if="productUrl(product.id, locale)"
+              :href="productUrl(product.id, locale)"
+              target="_blank"
+              rel="noopener"
+              class="footer__link"
+            >
+              {{ $t(`homeProducts.items.${product.id}.name`) }}
+            </a>
+            <NuxtLink v-else :to="localePath(product.page)" class="footer__link">
+              {{ $t(`homeProducts.items.${product.id}.name`) }}
+            </NuxtLink>
+          </template>
         </nav>
       </div>
 

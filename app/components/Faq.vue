@@ -5,6 +5,8 @@ const props = defineProps({
   items: { type: Array, default: null },
   title: { type: String, default: null },
   subtitle: { type: String, default: null },
+  // Only the list, for a page that draws the heading and spacing itself.
+  bare: { type: Boolean, default: false },
   schema: { type: Boolean, default: true },
 });
 const emit = defineEmits(["open"]);
@@ -48,9 +50,10 @@ useHead(() => ({
 </script>
 
 <template>
-  <section class="faq">
+  <component :is="bare ? 'div' : 'section'" class="faq" :class="{ 'faq--bare': bare }">
     <div class="faq__inner">
       <UiSectionHead
+        v-if="!bare"
         :eyebrow="$t('faq.eyebrow')"
         :title="title ?? $t('faq.title')"
         :subtitle="subtitle ?? $t('faq.subtitle')"
@@ -98,7 +101,7 @@ useHead(() => ({
         </div>
       </UiReveal>
     </div>
-  </section>
+  </component>
 </template>
 
 <style scoped>
@@ -111,6 +114,15 @@ useHead(() => ({
   max-width: 900px;
   margin: 0 auto;
   padding: 5rem 1.5rem 7rem;
+}
+
+.faq--bare {
+  background: none;
+}
+
+.faq--bare .faq__inner {
+  max-width: none;
+  padding: 0;
 }
 
 .faq__list {

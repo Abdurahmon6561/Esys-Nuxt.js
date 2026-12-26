@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LIVE_PRODUCTS, PRODUCTS, productUrl } from "../app/utils/products.ts";
+import { FOOTER_PRODUCTS, LIVE_PRODUCTS, PRODUCTS, productUrl } from "../app/utils/products.ts";
 
 const LOCALES = ["ru", "uz", "en"];
 const messages = (locale: string) =>
@@ -17,9 +17,14 @@ test("productUrl falls back to the default landing for an unknown locale", () =>
   assert.equal(productUrl("mail", "de"), "https://esys.email");
 });
 
-test("a product in development has no public link and stays out of the footer", () => {
+test("a product in development has no outside link and is not listed as live", () => {
   assert.equal(productUrl("sites", "ru"), null);
   assert.deepEqual(LIVE_PRODUCTS.map((product) => product.id), ["mail"]);
+});
+
+test("the footer links live products and those with a page on this site", () => {
+  assert.deepEqual(FOOTER_PRODUCTS.map((product) => product.id), ["mail", "sites"]);
+  for (const product of FOOTER_PRODUCTS) assert.ok(productUrl(product.id, "ru") || product.page, product.id);
 });
 
 test("every product has complete copy in every locale", () => {

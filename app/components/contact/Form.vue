@@ -308,6 +308,12 @@ defineExpose({ reset });
   background: rgba(var(--c-ink-rgb), 0.08);
 }
 
+/* Keyboard focus gets a ring: the border tint alone is lost in forced colours. */
+.cform__input:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
 .cform__input.is-invalid {
   border-color: rgba(var(--c-danger-rgb), 0.6);
 }

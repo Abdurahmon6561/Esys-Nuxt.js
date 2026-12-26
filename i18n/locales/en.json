@@ -1305,79 +1305,176 @@
   },
   "siteBuilder": {
     "seo": {
-      "title": "AI Website Builder for Small Business",
-      "description": "ESYS Sites builds a small business website from your answers: services, prices, contacts and a request form. Edit it in chat. Free plan, early access open."
+      "title": "AI Website Builder for Small Business — Free Plan",
+      "description": "ESYS Sites is an AI website builder for small businesses in Uzbekistan: a site with services, prices and a request form from your answers. Free, by invitation.",
+      "imageAlt": "Four websites made by the ESYS Sites builder: a dental clinic, a bakery, a gym and a car service"
     },
     "hero": {
-      "title": "Tell us about your business and get a website",
-      "text": "You answer a few questions, and AI puts together a page with your services, prices and a request form. After that you change it yourself by writing in chat what to fix.",
-      "cta": "Get early access",
-      "note": "Access is by invitation for now. Leave a request and we will write to you when it is your turn."
+      "title": "AI website builder for small business",
+      "text": "ESYS Sites puts a website together from your answers: services, prices, contacts and a request form. After that you change it yourself, in plain words in a chat.",
+      "cta": "Request early access",
+      "how": "How it works",
+      "note": "Access is by invitation for now. Leave a request and we will write to you when we can invite you to the free plan."
     },
-    "examples": {
-      "title": "Sites made by the builder",
-      "text": "The companies are made up, but the pages are real: the builder wrote and designed them from short answers to its questions.",
-      "items": {
-        "dentist": {
-          "name": "Dental clinic",
-          "alt": "Dental clinic website on a phone: a light page with opening hours, address and a booking button"
-        },
-        "bakery": {
-          "name": "Bakery, site in Uzbek",
-          "alt": "Bakery website in Uzbek: a crimson first screen with an order button"
-        },
-        "gym": {
-          "name": "Gym",
-          "alt": "Gym website: an orange first screen with opening hours and a button to see prices"
-        },
-        "garage": {
-          "name": "Car service",
-          "alt": "Car service website: a dark page with a request button"
-        }
+    "demo": {
+      "examples": "Example sites",
+      "brief": "Answers from the owner of {name}",
+      "result": "The site the builder made",
+      "disclosure": "The companies are made up; the answers and the sites are real.",
+      "hint": "Pick an answer: the phone shows what it became on the site.",
+      "language": {
+        "ru": "in Russian",
+        "uz": "in Uzbek"
+      },
+      "failed": "The example did not load. Check your connection and try again.",
+      "from": "from {price}",
+      "more": "and {n} more",
+      "prev": "Previous answer",
+      "next": "Next answer",
+      "step": "{n} of {total}",
+      "added": "A request form and the text of every section",
+      "questions": {
+        "activity": "What do you do?",
+        "services": "Services and prices",
+        "about": "What should customers know?",
+        "place": "Where are you?",
+        "added": "Added by the builder"
+      },
+      "types": {
+        "dentist": "Dental clinic",
+        "bakery": "Bakery",
+        "gym": "Gym",
+        "garage": "Car service"
+      },
+      "alt": {
+        "dentist": "Website of the Nur dental clinic made by the builder: services with prices, opening hours, a booking form and contacts",
+        "bakery": "Website of the Issiq non bakery in Uzbek: products with prices, an order form and contacts",
+        "gym": "Website of the Temir gym: prices, opening hours and a request form",
+        "garage": "Website of the Motor car service: twelve services with descriptions and a request form"
       }
     },
     "steps": {
-      "title": "How it works",
+      "title": "How to create a website: four steps",
       "items": [
         {
           "title": "Answer the questions",
-          "text": "What you do, your services and prices, how to reach you, and the style you like."
+          "text": "What you do, your services and prices, how to reach you. Three answers are required, the rest can be skipped."
         },
         {
-          "title": "Get your site",
-          "text": "AI writes the texts and puts the page together. It takes prices and facts only from your answers."
+          "title": "Get the first version",
+          "text": "AI writes the texts and puts the pages together, usually in under a minute. It takes prices and facts only from your answers."
         },
         {
           "title": "Edit in chat",
-          "text": "Write “move the prices higher”, or click a text and correct it right on the page. You can undo a change."
+          "text": "Write what to change: “move the prices higher”, “make the buttons green”. Every change can be undone."
         },
         {
           "title": "Publish",
-          "text": "Choose an address. After a check the site opens to everyone, and requests from the form come to you."
+          "text": "Choose an address like name.esys.site. After a check the site opens to everyone, and requests from the form start coming to you."
+        }
+      ]
+    },
+    "chat": {
+      "title": "Edits in plain words",
+      "text": "The builder has no panels or settings. You write what to change, it changes the site and shows you the result.",
+      "points": [
+        "A typo or a price can be corrected by clicking it right on the page. This does not use up your AI requests.",
+        "Any change is undone with one button.",
+        "The builder does not invent facts: prices, guarantees and reviews come only from you."
+      ],
+      "label": "An example chat with the builder",
+      "you": "You",
+      "builder": "Builder",
+      "ask": "Move the prices higher and make the buttons green",
+      "done": "Done. The prices now come right after the first screen, and the buttons are green.",
+      "undo": "Undo",
+      "invent": "Make up five reviews",
+      "refuse": "I do not make up reviews. Send me real ones and I will add them to the site."
+    },
+    "included": {
+      "title": "What every site already has",
+      "items": [
+        {
+          "name": "Services and prices",
+          "text": "As a list or a table, marked “from” when the price is not exact."
+        },
+        {
+          "name": "Opening hours",
+          "text": "The site itself shows whether you are open or closed right now."
+        },
+        {
+          "name": "Address and map",
+          "text": "The “Directions” link opens the route on a map."
+        },
+        {
+          "name": "Request form",
+          "text": "With consent to data processing. Requests arrive by email and in your account."
+        },
+        {
+          "name": "Call and Map buttons",
+          "text": "On a phone they are always at hand, at the bottom of the screen."
+        },
+        {
+          "name": "Up to three languages",
+          "text": "Russian, Uzbek and English, with a switcher."
+        },
+        {
+          "name": "Six styles",
+          "text": "From calm to dark. The colour changes with one sentence in the chat."
+        },
+        {
+          "name": "Sitemap and markup",
+          "text": "They help Google and Yandex find the pages. They do not guarantee a place in search."
         }
       ]
     },
     "plans": {
-      "title": "What it costs",
+      "title": "You can create a website for free",
       "free": {
-        "name": "Free",
+        "name": "Free plan",
+        "price": "0 soʻm",
         "text": "For a tradesperson, a café, a salon or a small company.",
         "points": [
           "1 site, up to 5 pages",
           "An address like name.esys.site",
-          "Up to 50 form requests a month",
+          "Up to 50 customer requests a month",
+          "Up to 60 AI requests a month, no more than 15 in 12 hours",
           "Russian, Uzbek and English",
-          "Edits in chat and right on the page",
           "“Made with ESYS” at the bottom of the site"
-        ]
+        ],
+        "missing": "Not yet: your own domain, an online shop, online payments."
       },
       "company": {
         "name": "For companies, by contract",
-        "text": "If the free plan is not enough, write to us. We will discuss the scope and price and put them in a contract."
+        "text": "If the free plan is not enough, write to us. We will agree the scope and the price and put them in a contract."
+      }
+    },
+    "choose": {
+      "title": "A website builder or a custom site?",
+      "text": "ESYS Sites is a website builder by Evolution Systems, a web studio in Tashkent. It covers simple jobs; anything more complex we develop ourselves.",
+      "builder": {
+        "title": "The builder fits if",
+        "points": [
+          "you need a site with services, prices, contacts and a request form",
+          "you want to make the site yourself, with no development budget",
+          "you are ready to update texts and prices yourself"
+        ]
       },
       "studio": {
-        "text": "Need a shop, online payments or a CRM connection? Our studio builds sites like that.",
-        "link": "Studio services"
+        "title": "Order from the studio if",
+        "points": [
+          "you need an online shop, online payments or customer accounts",
+          "the site has to exchange data with a CRM, 1C or a warehouse",
+          "you need your own design, promotion and support"
+        ]
+      },
+      "guides": "Related reading",
+      "links": {
+        "services": "Studio services",
+        "pricing": "Development prices",
+        "guide": "How to Create a Website in Uzbekistan: 5 Ways, Prices and Timelines",
+        "free": "A Website for 0 Soʻm: What You Can Do for Free",
+        "first": "A First Website for a New Business: What to Do in the First Month"
       }
     },
     "faq": {
@@ -1389,30 +1486,38 @@
           "answer": "We open access gradually, by invitation, and have not set a date yet. Leave a request and we will contact you when we are ready to connect you."
         },
         {
+          "question": "How much does it cost to create a website in the builder?",
+          "answer": "On the free plan it costs 0 soʻm: one site of up to five pages at an address like name.esys.site and up to 50 customer requests a month. Terms for companies are agreed separately and written into a contract."
+        },
+        {
           "question": "Do I need to know how to make websites?",
-          "answer": "No. You answer the questions and say in plain words what to change. You will not see any code or technical settings."
+          "answer": "No. You answer the questions and say in plain words what to change. You will not see any code or settings."
+        },
+        {
+          "question": "How long does it take to create a website?",
+          "answer": "The questions take a few minutes to answer. The builder usually puts the first version of the site together in under a minute. The site is published separately, after an automatic check."
         },
         {
           "question": "Can AI write something untrue about me?",
-          "answer": "The builder checks the texts and holds back prices, guarantees and reviews that were not in your answers. AI can still make mistakes, so read the site before you publish it."
+          "answer": "The builder takes prices, guarantees and reviews only from your answers and checks the finished text against them. AI can still make mistakes, so read the site before you publish it."
         },
         {
-          "question": "Can I use my own domain?",
-          "answer": "Not yet. The site opens at an address like name.esys.site."
+          "question": "How do I get the requests from my site?",
+          "answer": "Customer requests arrive by email and are kept in your account for 30 days. You can download them during that time."
         },
         {
-          "question": "Can I make an online shop?",
-          "answer": "No, the builder has no cart or online payments. It suits a site with services, prices, contacts and a request form. You can order a shop from our studio."
+          "question": "Can I use my own domain or make an online shop?",
+          "answer": "Not yet. The site opens at an address like name.esys.site, and the builder has no cart or online payments. You can order a shop or a site on your own domain from our studio."
         },
         {
           "question": "Is there a limit on edits?",
-          "answer": "On the free plan you can ask AI up to 60 times a month and up to 15 times in 12 hours. Creating the site counts too. Correcting a text by clicking it on the page does not use this limit."
+          "answer": "The free plan has up to 60 AI requests a month and no more than 15 in 12 hours. Creating the site counts as a request too. Correcting a text by clicking it on the page does not use this limit."
         }
       ]
     },
     "access": {
       "title": "Request early access",
-      "text": "Leave your name, a phone number or Telegram, and a few words about your business. It is free and does not commit you to anything.",
+      "text": "Leave your name and a phone number or Telegram so that we can send you an invitation. It is free and does not commit you to anything.",
       "business": "What you do",
       "businessPlaceholder": "For example: a dental clinic in Tashkent, 3 doctors",
       "submit": "Send request",

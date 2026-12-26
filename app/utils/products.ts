@@ -26,6 +26,9 @@ export const PRODUCTS: readonly Product[] = [
 
 export const LIVE_PRODUCTS = PRODUCTS.filter((product) => product.status === "live");
 
+// Products the footer links to: live ones and those with a page on this site.
+export const FOOTER_PRODUCTS = PRODUCTS.filter((product) => product.status === "live" || product.page);
+
 export const productUrl = (id: Product["id"], locale: string): string | null => {
   const urls = PRODUCTS.find((product) => product.id === id)?.urls;
   return urls ? (urls[locale] ?? urls.ru ?? null) : null;
