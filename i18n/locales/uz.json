@@ -1302,5 +1302,121 @@
       "question": "Frilanserning örniga veb-studiyani tanlaş nega foydali?",
       "answer": "Studiya - bu jamoa: loyiha ustida tahlilçi, dizayner va dasturçilar işlaydi, muddatlar va natija şartnoma bilan mustahkamlanadi, qöllab-quvvatlaş esa bitta odamning taʼtiliga boğliq bölmaydi."
     }
+  },
+  "siteBuilder": {
+    "seo": {
+      "title": "Biznes uchun AI sayt konstruktori",
+      "description": "ESYS Sites javoblaringiz asosida kichik biznes uchun sayt yaratadi: xizmatlar, narxlar, kontaktlar va ariza shakli. Chatda tahrirlash, bepul tarif."
+    },
+    "hero": {
+      "title": "Biznesingiz haqida aytib bering va sayt oling",
+      "text": "Siz bir neçta savolga javob berasiz, sun’iy intellekt esa xizmatlar, narxlar va ariza şakli bor tayyor sahifani yiğadi. Keyin saytni özingiz özgartirasiz: nimani tuzatiş kerakligini çatga yozasiz.",
+      "cta": "Erta kirişni söraş",
+      "note": "Hozirça taklif orqali oçyapmiz. Ariza qoldiring, navbatingiz kelganda sizga yozamiz."
+    },
+    "examples": {
+      "title": "Konstruktor yiğgan saytlar",
+      "text": "Kompaniyalar öylab topilgan, sahifalar esa haqiqiy: ularning matni va körinişini konstruktorning özi anketadagi qisqa javoblar asosida yaratgan.",
+      "items": {
+        "dentist": {
+          "name": "Stomatologiya",
+          "alt": "Telefondagi stomatologiya sayti: iş vaqti, manzil va yoziliş tugmasi bor yoruğ sahifa"
+        },
+        "bakery": {
+          "name": "Nonvoyxona",
+          "alt": "Nonvoyxona sayti: buyurtma tugmasi bor töq qizil birinçi ekran"
+        },
+        "gym": {
+          "name": "Sport zali, sayt rus tilida",
+          "alt": "Sport zali sayti: iş vaqti va narxlar tugmasi bor töq sariq birinçi ekran"
+        },
+        "garage": {
+          "name": "Avtoservis",
+          "alt": "Avtoservis sayti: ariza tugmasi bor qora fonli sahifa"
+        }
+      }
+    },
+    "steps": {
+      "title": "Bu qanday işlaydi",
+      "items": [
+        {
+          "title": "Savollarga javob bering",
+          "text": "Nima bilan şuğullanasiz, xizmat va narxlaringiz, siz bilan qanday boğlaniş mumkin, qaysi uslub yoqadi."
+        },
+        {
+          "title": "Saytni oling",
+          "text": "Sun’iy intellekt matnlarni yozadi va sahifani yiğadi. Narx va faktlarni faqat sizning javoblaringizdan oladi."
+        },
+        {
+          "title": "Çatda tuzating",
+          "text": "“Narxlarni yuqoriga köçir” deb yozing yoki matnni bosib, sahifaning özida tuzating. Özgarişni bekor qiliş mumkin."
+        },
+        {
+          "title": "E’lon qiling",
+          "text": "Manzil tanlang. Tekşiruvdan söng sayt hamma uçun oçiladi, şakldan kelgan arizalar esa sizga yuboriladi."
+        }
+      ]
+    },
+    "plans": {
+      "title": "Narxi qança",
+      "free": {
+        "name": "Bepul",
+        "text": "Usta, kafe, salon yoki kiçik kompaniya uçun.",
+        "points": [
+          "1 ta sayt, 5 tagaça sahifa",
+          "nom.esys.site körinişidagi manzil",
+          "Oyiga 50 tagaça ariza",
+          "Özbek, rus va ingliz tillari",
+          "Çatda va sahifaning özida tahrirlaş",
+          "Sayt pastida “ESYSda yaratilgan” yozuvi"
+        ]
+      },
+      "company": {
+        "name": "Kompaniyalar uçun, şartnoma asosida",
+        "text": "Bepul şartlar yetmasa, bizga yozing. Hajm va narxni kelişib, şartnomada belgilaymiz."
+      },
+      "studio": {
+        "text": "Dökon, onlayn tölov yoki CRM bilan boğlaniş kerakmi? Bunday saytni studiyamiz yaratadi.",
+        "link": "Studiya xizmatlari"
+      }
+    },
+    "faq": {
+      "title": "Savol va javoblar",
+      "subtitle": "Konstruktor hozir nimalarni qila oladi va nimalar hali yöq.",
+      "items": [
+        {
+          "question": "Qaçon boşlay olaman?",
+          "answer": "Kirişni taklif orqali, asta-sekin oçyapmiz. Aniq sanani hozirça aytmaymiz. Ariza qoldiring, sizni ulaşga tayyor bölganda boğlanamiz."
+        },
+        {
+          "question": "Sayt yaratişni biliş kerakmi?",
+          "answer": "Yöq. Anketadagi savollarga javob beriş va nimani özgartiriş kerakligini oddiy sözlar bilan yoziş kifoya. Kod va texnik sozlamalarni körmaysiz."
+        },
+        {
+          "question": "Sun’iy intellekt men haqimda notöğri narsa yozişi mumkinmi?",
+          "answer": "Konstruktor matnlarni tekşiradi va javoblaringizda bölmagan narx, kafolat va fikrlarni ötkazmaydi. Lekin sun’iy intellekt xato qilişi mumkin, şuning uçun e’lon qilişdan oldin saytni öqib çiqing."
+        },
+        {
+          "question": "Öz domenimni ulasam böladimi?",
+          "answer": "Hozirça yöq. Sayt nom.esys.site körinişidagi manzilda oçiladi."
+        },
+        {
+          "question": "Internet-dökon yaratsa böladimi?",
+          "answer": "Yöq, konstruktorda savat va onlayn tölov yöq. U xizmatlar, narxlar, kontaktlar va ariza şakli bor sayt uçun mos. Dökonni studiyamizga buyurtma qiliş mumkin."
+        },
+        {
+          "question": "Tahrirlaşga çeklov bormi?",
+          "answer": "Bepul tarifda sun’iy intellektga oyiga 60 martagaça va 12 soatda 15 martagaça murojaat qiliş mumkin. Sayt yaratiş ham hisobga kiradi. Sahifadagi matnni bosib tuzatiş bu limitga kirmaydi."
+        }
+      ]
+    },
+    "access": {
+      "title": "Erta kiriş uçun ariza",
+      "text": "Ismingiz, telefon yoki Telegram va biznesingiz haqida bir-ikki söz qoldiring. Bu bepul va sizni heç narsaga majburlamaydi.",
+      "business": "Nima bilan şuğullanasiz",
+      "businessPlaceholder": "Masalan: Toşkentdagi stomatologiya, 3 şifokor",
+      "submit": "Ariza yuboriş",
+      "success": "Ariza qabul qilindi. Kirişni oçganimizda sizga yozamiz."
+    }
   }
 }

@@ -2,10 +2,13 @@
 // `urls` holds the public landing per locale. A product without a public
 // landing stays "soon": its card opens the contact modal instead of linking,
 // and the footer skips it. To launch one, set status "live" and add `urls`.
+// `page` is an unprefixed route on this site: a product that is not live yet
+// can have one to collect early-access requests.
 type Product = {
   id: "mail" | "sites";
   status: "live" | "soon";
   urls: Readonly<Record<string, string>> | null;
+  page?: string;
 };
 
 export const PRODUCTS: readonly Product[] = [
@@ -18,7 +21,7 @@ export const PRODUCTS: readonly Product[] = [
       en: "https://esys.email/en",
     },
   },
-  { id: "sites", status: "soon", urls: null },
+  { id: "sites", status: "soon", urls: null, page: "/site-builder" },
 ];
 
 export const LIVE_PRODUCTS = PRODUCTS.filter((product) => product.status === "live");

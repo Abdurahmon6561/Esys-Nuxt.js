@@ -1,9 +1,10 @@
 <script setup>
-// The studio's own products. A live product links to its landing; one still in
-// development opens the contact modal, so no card leads to a dead end.
+// The studio's own products. A live product links to its landing, one still in
+// development to its early-access page here, or opens the contact modal.
 import { PRODUCTS, productUrl } from "~/utils/products";
 
 const { locale } = useI18n();
+const localePath = useLocalePath();
 const { open: openContact } = useContactModal();
 const track = useTrackEvent();
 // Layers of the card illustration lean toward the mouse (product-art.css).
@@ -73,6 +74,14 @@ const items = computed(() =>
               />
             </svg>
           </a>
+          <NuxtLink
+            v-else-if="item.page"
+            :to="localePath(item.page)"
+            class="hproducts__cta"
+            @click="track('product_click', { product: item.id })"
+          >
+            {{ $t(`homeProducts.items.${item.id}.cta`) }}
+          </NuxtLink>
           <button v-else type="button" class="hproducts__cta" @click="openContact">
             {{ $t(`homeProducts.items.${item.id}.cta`) }}
           </button>

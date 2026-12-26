@@ -1,8 +1,18 @@
 <script setup>
 // Contact form - posts to the backend `feedback` endpoint
 // (PageController@feedback → { name, contact, email, subject, message }).
-// Used both inside ContactModal and on the /contact page.
+// Used inside ContactModal, on /contact and, as the `compact` variant (no
+// email or subject field, the subject is fixed), on product landings.
 import { ref, reactive, computed } from "vue";
+
+const props = defineProps({
+  compact: { type: Boolean, default: false },
+  subject: { type: String, default: "" },
+  messageLabel: { type: String, default: "" },
+  messagePlaceholder: { type: String, default: "" },
+  submitLabel: { type: String, default: "" },
+  successText: { type: String, default: "" },
+});
 
 const { api } = useApiService();
 const { t } = useI18n();
@@ -59,7 +69,7 @@ const handleSubmit = async () => {
       name: form.name.trim(),
       contact: form.contact.trim(),
       email: form.email.trim(),
-      subject: form.subject.trim(),
+      subject: props.subject || form.subject.trim(),
       message: form.message.trim(),
     });
     status.value = "success";
@@ -103,7 +113,7 @@ defineExpose({ reset });
           stroke-linejoin="round"
         />
       </svg>
-      <p>{{ t("contact.success") }}</p>
+      <p>{{ successText || t("contact.success") }}</p>
     </div>
 
     <form v-else ref="formEl" class="cform__form" novalidate :aria-busy="status === 'sending'" @submit.prevent="handleSubmit">
@@ -142,7 +152,7 @@ defineExpose({ reset });
         </label>
       </div>
 
-      <div class="cform__row">
+      <div v-if="!compact" class="cform__row">
         <label class="cform__field">
           <span class="cform__label">{{ t("contact.email") }} · {{ t('contact.optional') }}</span>
           <input
@@ -172,12 +182,12 @@ defineExpose({ reset });
       </div>
 
       <label class="cform__field">
-        <span class="cform__label">{{ t("contact.message") }} · {{ t('contact.optional') }}</span>
+        <span class="cform__label">{{ messageLabel || t("contact.message") }} · {{ t('contact.optional') }}</span>
         <textarea
           v-model="form.message"
           rows="3"
           class="cform__input cform__textarea"
-          :placeholder="t('contact.messagePlaceholder')"
+          :placeholder="messagePlaceholder || t('contact.messagePlaceholder')"
           :maxlength="FEEDBACK_LIMITS.message"
         />
       </label>
@@ -238,7 +248,7 @@ defineExpose({ reset });
         class="cform__submit"
         :disabled="status === 'sending'"
       >
-        {{ status === "sending" ? t("contact.sending") : t("contact.submit") }}
+        {{ status === "sending" ? t("contact.sending") : (submitLabel || t("contact.submit")) }}
       </button>
     </form>
   </div>

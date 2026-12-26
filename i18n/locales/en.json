@@ -1302,5 +1302,121 @@
       "question": "Why choose a web studio over a freelancer?",
       "answer": "A studio is a team: an analyst, a designer and developers all work on your project, deadlines and results are backed by a contract, and support doesn't depend on one person's vacation or workload."
     }
+  },
+  "siteBuilder": {
+    "seo": {
+      "title": "AI Website Builder for Small Business",
+      "description": "ESYS Sites builds a small business website from your answers: services, prices, contacts and a request form. Edit it in chat. Free plan, early access open."
+    },
+    "hero": {
+      "title": "Tell us about your business and get a website",
+      "text": "You answer a few questions, and AI puts together a page with your services, prices and a request form. After that you change it yourself by writing in chat what to fix.",
+      "cta": "Get early access",
+      "note": "Access is by invitation for now. Leave a request and we will write to you when it is your turn."
+    },
+    "examples": {
+      "title": "Sites made by the builder",
+      "text": "The companies are made up, but the pages are real: the builder wrote and designed them from short answers to its questions.",
+      "items": {
+        "dentist": {
+          "name": "Dental clinic",
+          "alt": "Dental clinic website on a phone: a light page with opening hours, address and a booking button"
+        },
+        "bakery": {
+          "name": "Bakery, site in Uzbek",
+          "alt": "Bakery website in Uzbek: a crimson first screen with an order button"
+        },
+        "gym": {
+          "name": "Gym",
+          "alt": "Gym website: an orange first screen with opening hours and a button to see prices"
+        },
+        "garage": {
+          "name": "Car service",
+          "alt": "Car service website: a dark page with a request button"
+        }
+      }
+    },
+    "steps": {
+      "title": "How it works",
+      "items": [
+        {
+          "title": "Answer the questions",
+          "text": "What you do, your services and prices, how to reach you, and the style you like."
+        },
+        {
+          "title": "Get your site",
+          "text": "AI writes the texts and puts the page together. It takes prices and facts only from your answers."
+        },
+        {
+          "title": "Edit in chat",
+          "text": "Write “move the prices higher”, or click a text and correct it right on the page. You can undo a change."
+        },
+        {
+          "title": "Publish",
+          "text": "Choose an address. After a check the site opens to everyone, and requests from the form come to you."
+        }
+      ]
+    },
+    "plans": {
+      "title": "What it costs",
+      "free": {
+        "name": "Free",
+        "text": "For a tradesperson, a café, a salon or a small company.",
+        "points": [
+          "1 site, up to 5 pages",
+          "An address like name.esys.site",
+          "Up to 50 form requests a month",
+          "Russian, Uzbek and English",
+          "Edits in chat and right on the page",
+          "“Made with ESYS” at the bottom of the site"
+        ]
+      },
+      "company": {
+        "name": "For companies, by contract",
+        "text": "If the free plan is not enough, write to us. We will discuss the scope and price and put them in a contract."
+      },
+      "studio": {
+        "text": "Need a shop, online payments or a CRM connection? Our studio builds sites like that.",
+        "link": "Studio services"
+      }
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "subtitle": "What the builder can do now, and what it cannot do yet.",
+      "items": [
+        {
+          "question": "When can I start?",
+          "answer": "We open access gradually, by invitation, and have not set a date yet. Leave a request and we will contact you when we are ready to connect you."
+        },
+        {
+          "question": "Do I need to know how to make websites?",
+          "answer": "No. You answer the questions and say in plain words what to change. You will not see any code or technical settings."
+        },
+        {
+          "question": "Can AI write something untrue about me?",
+          "answer": "The builder checks the texts and holds back prices, guarantees and reviews that were not in your answers. AI can still make mistakes, so read the site before you publish it."
+        },
+        {
+          "question": "Can I use my own domain?",
+          "answer": "Not yet. The site opens at an address like name.esys.site."
+        },
+        {
+          "question": "Can I make an online shop?",
+          "answer": "No, the builder has no cart or online payments. It suits a site with services, prices, contacts and a request form. You can order a shop from our studio."
+        },
+        {
+          "question": "Is there a limit on edits?",
+          "answer": "On the free plan you can ask AI up to 60 times a month and up to 15 times in 12 hours. Creating the site counts too. Correcting a text by clicking it on the page does not use this limit."
+        }
+      ]
+    },
+    "access": {
+      "title": "Request early access",
+      "text": "Leave your name, a phone number or Telegram, and a few words about your business. It is free and does not commit you to anything.",
+      "business": "What you do",
+      "businessPlaceholder": "For example: a dental clinic in Tashkent, 3 doctors",
+      "submit": "Send request",
+      "success": "We have your request. We will write to you when we open access."
+    }
   }
 }

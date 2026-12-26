@@ -17,6 +17,7 @@ const staticSeo = {
   blog: uz.blog.seo,
   tools: uz.tools.hub.seo,
   audit: uz.tools.audit.seo,
+  siteBuilder: uz.siteBuilder.seo,
 };
 
 test("Uzbek static SEO strings use the old Latin alphabet", () => {

@@ -5,9 +5,9 @@ import {
   staticPageEntries,
 } from "../server/utils/static-page-lastmod.ts";
 
-test("covers all 15 static pages across the 3 locales", () => {
-  assert.equal(staticPageEntries().length, 15);
-  assert.equal(Object.keys(STATIC_PAGE_LASTMOD).length, 15);
+test("covers all 18 static pages across the 3 locales", () => {
+  assert.equal(staticPageEntries().length, 18);
+  assert.equal(Object.keys(STATIC_PAGE_LASTMOD).length, 18);
 });
 
 test("every loc starts with a slash and has no trailing slash", () => {
